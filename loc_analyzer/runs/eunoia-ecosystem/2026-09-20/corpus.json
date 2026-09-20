@@ -1,0 +1,221 @@
+{
+  "exclude": [],
+  "files_digest": "cdbe513d2fc8dcb1500acb1f369e56e1dbf1e4dc98f4efc7091535db7b50d523",
+  "recorded_at": "2026-09-20T14:09:31+00:00",
+  "rules": {
+    "binary": "files containing NUL bytes or not decodable as UTF-8 are skipped",
+    "documentation": "text under any docs/, prompts/ or licenses/ directory, documentation suffixes, or README/license-style filenames",
+    "documentation_directories": [
+      "docs",
+      "prompts",
+      "licenses"
+    ],
+    "documentation_names": [
+      "readme",
+      "license",
+      "licence",
+      "copying",
+      "authors",
+      "changelog",
+      "news",
+      "install",
+      "thanks"
+    ],
+    "documentation_suffixes": [
+      ".md",
+      ".markdown",
+      ".mdx",
+      ".rst",
+      ".tex",
+      ".bib",
+      ".sty",
+      ".cls",
+      ".adoc"
+    ],
+    "ignored": "JSON/JSONL anywhere, .github/ contents, repository metadata, and other data/configuration or unrecognized text",
+    "implementation": "recognized source/build filenames, path patterns and suffixes, including tests; extensionless scripts with recognized shebangs",
+    "links": "symlinks and submodules are recorded but not followed or counted",
+    "metadata_names": [
+      ".gitignore",
+      ".gitattributes",
+      ".gitmodules",
+      ".gitkeep",
+      ".editorconfig"
+    ],
+    "policy": "assume the shared Eunoia repository layout, including nested tool directories",
+    "precedence": "explicit exclusions; links; binary detection; JSON/metadata; documentation; source/scripts; other text",
+    "scope": "tracked files at the recorded commit; working-tree changes are not read; generated and vendored source follows the same rules",
+    "script_interpreters": {
+      "bash": "Shell",
+      "dash": "Shell",
+      "fish": "Shell",
+      "ksh": "Shell",
+      "node": "JavaScript",
+      "nodejs": "JavaScript",
+      "perl": "Perl",
+      "python": "Python",
+      "python2": "Python",
+      "python3": "Python",
+      "ruby": "Ruby",
+      "sh": "Shell",
+      "zsh": "Shell"
+    },
+    "source_filenames": [
+      "CMakeLists.txt",
+      "Dockerfile",
+      "GNUmakefile",
+      "Makefile",
+      "makefile"
+    ],
+    "source_path_patterns": {
+      "src/theory/*/rewrites": "Rewrite rules",
+      "src/theory/*/rewrites-*": "Rewrite rules"
+    },
+    "source_suffixes": [
+      ".ax",
+      ".bash",
+      ".c",
+      ".c++",
+      ".cc",
+      ".cjs",
+      ".cmake",
+      ".cpc",
+      ".cpp",
+      ".css",
+      ".cxx",
+      ".el",
+      ".eo",
+      ".eos",
+      ".fish",
+      ".go",
+      ".h",
+      ".hh",
+      ".hpp",
+      ".htm",
+      ".html",
+      ".hxx",
+      ".ipp",
+      ".java",
+      ".js",
+      ".jsx",
+      ".lean",
+      ".mjs",
+      ".mk",
+      ".p",
+      ".pl",
+      ".plf",
+      ".pm",
+      ".proof",
+      ".pxd",
+      ".pxi",
+      ".py",
+      ".pyi",
+      ".pyw",
+      ".pyx",
+      ".ql",
+      ".qll",
+      ".rb",
+      ".rs",
+      ".sh",
+      ".smt",
+      ".smt2",
+      ".sy",
+      ".tpp",
+      ".ts",
+      ".tsx",
+      ".zsh"
+    ],
+    "templates": "strip trailing .in and .template suffixes before applying JSON, metadata, documentation and source rules",
+    "unit": "physical lines, including blank lines and comments; final unterminated line counts",
+    "version": 2
+  },
+  "run": "2026-09-20",
+  "schema_version": 2,
+  "sources": [
+    {
+      "commit": "262c93d2c0bab8b527ab65bc7b63e44ac40a3524",
+      "id": "aisthesis",
+      "origin": "https://github.com/ajreynol/aisthesis",
+      "ref": "main"
+    },
+    {
+      "commit": "0b6ec541573d893e41e55f3c5a1a7a55baa32962",
+      "id": "anoieu",
+      "origin": "https://github.com/ajreynol/anoieu",
+      "ref": "main"
+    },
+    {
+      "commit": "dbf176dfb71b272ffbfdee06888dace73fee5aa8",
+      "id": "cvc5",
+      "origin": "https://github.com/cvc5/cvc5",
+      "ref": "main"
+    },
+    {
+      "commit": "de0f1b91af8a1f549725db86dc5565d41220a05b",
+      "id": "dokimasia",
+      "origin": "https://github.com/ajreynol/dokimasia",
+      "ref": "main"
+    },
+    {
+      "commit": "aa6c5ef76d35603a74e9bd5743714813f8da9158",
+      "id": "epikrisis",
+      "origin": "https://github.com/ajreynol/epikrisis",
+      "ref": "main"
+    },
+    {
+      "commit": "6ab0c069c3bba46bd038360a1f687a0bb153b5be",
+      "id": "eschaton",
+      "origin": "https://github.com/ajreynol/eschaton",
+      "ref": "main"
+    },
+    {
+      "commit": "04a9b4d41508fb0282567c5ad47b35f67afd48f7",
+      "id": "ethos",
+      "origin": "https://github.com/cvc5/ethos",
+      "ref": "main"
+    },
+    {
+      "commit": "e72282162dc3d824eb22252b6fc609fb56e0778a",
+      "id": "eudaimonia",
+      "origin": "https://github.com/ajreynol/eudaimonia",
+      "ref": "main"
+    },
+    {
+      "commit": "39928896e3201a4ada44c58f86bec7a0ab966def",
+      "id": "eunoia",
+      "origin": "https://github.com/ajreynol/eunoia",
+      "ref": "main"
+    },
+    {
+      "commit": "81d48e94d9a5dca1b80336446615159234835164",
+      "id": "kanon",
+      "origin": "https://github.com/ajreynol/kanon",
+      "ref": "main"
+    },
+    {
+      "commit": "a5df029607a3a36646f2c886c706141a361c5d3f",
+      "id": "koine",
+      "origin": "https://github.com/ajreynol/koine",
+      "ref": "main"
+    },
+    {
+      "commit": "c8165b2afd321ce8d4b168c270b1fb53388e16da",
+      "id": "logos",
+      "origin": "https://github.com/cvc5/logos",
+      "ref": "main"
+    },
+    {
+      "commit": "22ab9e1b919a33549fe5b912381135c83d1de90c",
+      "id": "paideia",
+      "origin": "https://github.com/ajreynol/paideia",
+      "ref": "main"
+    },
+    {
+      "commit": "7b986bb2e6781e52035afe4493a36fd843e3b326",
+      "id": "tachyon",
+      "origin": "https://github.com/ajreynol/tachyon",
+      "ref": "main"
+    }
+  ],
+  "subject": "eunoia-ecosystem"
+}

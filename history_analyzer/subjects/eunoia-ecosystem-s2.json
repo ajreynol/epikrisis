@@ -7,16 +7,16 @@
     "rule": "status in {member, president}, plus explicitly requested project coverage",
     "by": "history_analyzer/subjects/derive_sources.py",
     "count": 12,
-    "member_count": 10,
-    "register_digest": "2210d94f1864eda1cfc63dc77d5552085455e6b59b63beaf9b4ebdf6294bf90d",
+    "member_count": 12,
+    "register_digest": "3a396c877120937efda80f0e1bdf1c5ef7879e0ff10736c43b2c64a43ae58fa6",
     "explicit_inclusions": [
       {
         "id": "eunoia",
-        "registered_status": "unlisted"
+        "registered_status": "member"
       },
       {
         "id": "paideia",
-        "registered_status": "candidate"
+        "registered_status": "member"
       }
     ],
     "note": "Members are derived from the committed register; eunoia and paideia are explicitly requested coverage. Analysis inclusion does not establish or change a project's ecosystem footing."

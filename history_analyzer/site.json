@@ -5,12 +5,12 @@
   "lede": "Epikrisis reads the git histories of the **Eunoia ecosystem** \u2014 a group of repositories built around one proof calculus \u2014 and asks what actually happened: what was built, what stalled, and where a project's own account of itself differs from its tree. The current census includes **eunoia and paideia**, together with **cvc5 and ethos on main**. Counts and pins are recorded so anybody with the checkouts can reproduce them.",
   "highlight": {
     "subject": "eunoia-ecosystem-s2",
-    "stamp": "2026-09-19",
+    "stamp": "2026-09-20",
     "doc": "note.md",
     "eyebrow": "History analysis",
-    "title": "Fourteen repositories, at the September 19 pins",
+    "title": "Fourteen repositories, at the September 20 pins",
     "figure": "overview",
-    "blurb": "The census covers ten registered member repositories, the explicitly requested **eunoia and paideia** projects, and **cvc5 and ethos on main**. Analysis inclusion does not assign ecosystem membership. Stretch 1 covers August 29 through the September 15 handoff; the second window runs from immediately after the handoff to this snapshot. Whole-history counts include every commit reachable from each recorded main-branch pin.",
+    "blurb": "The census covers twelve registered member repositories, including **eunoia and paideia**, and **cvc5 and ethos on main**. Stretch 1 covers August 29 through the September 15 handoff; the second window runs from immediately after the handoff to this snapshot. Whole-history counts include every commit reachable from each recorded main-branch pin. The census compares these counts and LOC totals with the September 19 snapshot.",
     "stats": [
       {
         "measure": "stretch1",

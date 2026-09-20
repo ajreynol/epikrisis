@@ -125,31 +125,38 @@ class Site(unittest.TestCase):
                         self.assertIn(s["commit"], page)
 
     def test_homepage_table_tiles_and_both_chart_themes_include_tracked_repositories(self):
+        cfg = json.load(open(os.path.join(site.HERE, "site.json")))["highlight"]
+        run = os.path.join(site.HERE, "runs", cfg["subject"], cfg["stamp"])
+        corpus = json.load(open(os.path.join(run, "corpus.json")))
+        figures = json.load(open(os.path.join(run, "figures.json")))
+        sources = corpus["sources"] + corpus["commit_tracking"]["sources"]
+        tracked = {s["id"] for s in corpus["commit_tracking"]["sources"]}
+        windows = {s["id"]: dict(s["values"]) for s in figures["series"]}
+        for src in figures["context"]["repositories"]:
+            for window in windows:
+                windows[window][src["id"]] = src[window]
         idx = open(os.path.join(self.out, "index.html")).read()
         table = re.search(r'<table id="commit-overview">(.*?)</table>', idx, re.S).group(1)
-        for label, counts in [("cvc5 (main)", ["14,099", "22", "13"]),
-                              ("ethos (main)", ["1,061", "5", "1"]),
-                              ("eunoia", ["5", "0", "5"]),
-                              ("paideia", ["11", "0", "11"])]:
+        for src in sources:
+            label = src["id"] + (" (main)" if src["id"] in tracked else "")
+            counts = [f'{src["commits"]:,}'] + [
+                f'{windows[w][src["id"]]:,}' for w in ("stretch1", "stretch2")]
             row = re.search(re.escape(label) + r'</a></td>(.*?)</tr>', table, re.S).group(1)
             self.assertEqual(re.findall(r'<td>(.*?)</td>', row), counts)
-        for total in ("466", "349", "16,630"):
-            self.assertIn(f"<b>{total}</b>", idx)
-            self.assertIn(f"<strong>{total}</strong>", table)
+            self.assertIn(src["commit"], table)
+        totals = [sum(s["commits"] for s in sources)] + [
+            sum(windows[w].values()) for w in ("stretch1", "stretch2")]
+        for total in totals:
+            self.assertIn(f"<b>{total:,}</b>", idx)
+            self.assertIn(f"<strong>{total:,}</strong>", table)
         for mode in ("light", "dark"):
-            p = os.path.join(self.out, "eunoia-ecosystem-s2/2026-09-19", f"overview-{mode}.svg")
+            p = os.path.join(self.out, cfg["subject"], cfg["stamp"], f"overview-{mode}.svg")
             svg = ET.parse(p).getroot()
             labels = [el.text for el in svg.iter("{http://www.w3.org/2000/svg}text")]
-            self.assertEqual(labels.count("cvc5"), 2)
-            self.assertEqual(labels.count("ethos"), 2)
-            self.assertEqual(labels.count("eunoia"), 2)
-            self.assertEqual(labels.count("paideia"), 2)
-            self.assertIn("cvc5 22", svg.attrib["aria-label"])
-            self.assertIn("cvc5 13", svg.attrib["aria-label"])
-            self.assertIn("ethos 5", svg.attrib["aria-label"])
-            self.assertIn("ethos 1", svg.attrib["aria-label"])
-            self.assertIn("eunoia 5", svg.attrib["aria-label"])
-            self.assertIn("paideia 11", svg.attrib["aria-label"])
+            for src in sources:
+                self.assertEqual(labels.count(src["id"]), 2)
+                for window in windows.values():
+                    self.assertIn(f'{src["id"]} {window[src["id"]]}', svg.attrib["aria-label"])
 
     def test_nothing_is_dropped_from_a_source_document(self):
         for r in site.runs():

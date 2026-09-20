@@ -89,8 +89,10 @@ kanon's committed `scripts/ecosystem/ecosystem.json`; its usage is documented in
 the script. The generated subject records the register digest and pins every
 source's `main` branch. New run manifests preserve this selection provenance.
 
-The September 19 census includes both new projects in commit totals, window
-counts and event/claim evidence. Its quantitative note complements the earlier
+The September 20 census refreshes commit totals, window counts and event/claim
+evidence at verified public main pins. Eunoia and paideia are now registered
+members; the fourteen-repository coverage is unchanged from September 19.
+Its quantitative note compares the two snapshots and complements the earlier
 assessments, which remain attached to their original pins and repository sets.
 
 All supplied ecosystem subjects also track **cvc5 and ethos on `main`**. Supply

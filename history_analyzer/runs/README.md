@@ -1,14 +1,15 @@
 # Runs — committed evidence and reports
 
-**Thirteen runs are in this directory and five of them carry prose.** The rest are
+**Fourteen runs are in this directory and six of them carry prose.** The rest are
 evidence: a pin, its candidates, and nothing anybody wrote. This page exists
 because the difference is invisible from the directory listing, and opening
-thirteen folders to find the five with something to read is the cost it removes.
+fourteen folders to find the six with something to read is the cost it removes.
 
 ## Start here
 
 | what to read | what it is |
 | --- | --- |
+| **[September 20 census — refreshed history and LOC](eunoia-ecosystem-s2/2026-09-20/note.md)** | Fourteen repositories at verified public main pins, 16,706 commits, matching LOC evidence, and changes since September 19. Eunoia and paideia are now registered members. |
 | **[September 19 census — eunoia and paideia included](eunoia-ecosystem-s2/2026-09-19/note.md)** | Fourteen repositories, matching history and LOC pins, whole-history and window counts, and refreshed event/claim evidence. A quantitative census; the earlier assessments retain their original scope. |
 | **[Stretch 2 — case study](eunoia-ecosystem-s2/2026-09-18/case-study.md)** | A stress test of the analyzer at the register's full size, with the per-repository commit census for kanon's term, the nine defects the run exposed, five things worth measuring next, and advice. **Not a report**, which is what lets it carry the last two. |
 | **[Snapshot history — Stretch 1 and Stretch 2](eunoia-ecosystem-s2/2026-09-18/stretches.md)** | The two terms side by side at one pin: 439 commits across Stretch 1's eighteen days against 221 across Stretch 2's four, the eleven days Stretch 1 carried no commit at all, and the thirteen days of it that no record publishes. Every window is hand-read, because the pipeline has none. |
@@ -34,6 +35,7 @@ report exists and `check` has accepted it.
 
 | run | sources | commits | candidates | depth | stages | prose |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
+| `eunoia-ecosystem-s2/2026-09-20` | 12 | 1,545 | 707 | 1 | 1–4 | census note |
 | `eunoia-ecosystem-s2/2026-09-19` | 12 | 1,470 | 655 | 1 | 1–4 | census note |
 | `eunoia-ecosystem-s2/2026-09-18` | 10 | 1,355 | 554 | 1 | **1–6** | report + case study |
 | `eunoia-ecosystem/2026-09-02-census` | 5 | 1,019 | 253 | 1 | 1–2 | note |
@@ -69,7 +71,7 @@ for d in history_analyzer/runs/*/*/; do
 done
 ```
 
-Thirteen rows, five with prose, or this page is stale.
+Fourteen rows, six with prose, or this page is stale.
 
 ## How a run is presented
 
