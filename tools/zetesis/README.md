@@ -18,7 +18,7 @@ the parent's credibility as established results.
    them here. That review makes a limited start with the ACM Code; a broader
    standard for the ecosystem remains unestablished.
 3. Specify the evidence a particular claim would need, and record missing
-   evidence in [findings.md](findings.md). A finding should name what would
+   evidence in [findings](docs/findings.md). A finding should name what would
    settle it, rather than end with an exhortation.
 4. Test whether these assessments change a decision or improve its evidence.
    Martyria's [worked review](../martyria/docs/law-review-2026-09-20.md) is the
@@ -46,11 +46,11 @@ self-description would not.
 
 ## What it delivers and who maintains it
 
-| Artifact | Consumer and use |
-| --- | --- |
-| [Dated laws assessment](docs/laws-2026-09-20.md) | The maintainer and martyria: distinguish current obligations from our recommendations, and identify unresolved cases before acting. |
-| [Register of shortcomings](findings.md) | Readers assessing our claims: find the missing artifact and what would settle each gap. |
-| [Documentation index](docs/README.md) | Returning readers: locate the assessment and its sources. |
+The dated laws assessment helps the maintainer and martyria distinguish
+obligations from recommendations. The findings register identifies missing
+evidence and what would settle each gap. Both live under `docs/`; the
+[documentation index](docs/README.md) is the complete document list. Zetesis
+has no executable command or script data to relocate.
 
 Epikrisis's maintainer is responsible for these artifacts; agents may draft and
 revise them under human direction. Refresh an assessment when the relevant law
@@ -87,7 +87,7 @@ it does not claim to have established one for the ecosystem as a whole.
 Started by the maintainer on 2026-09-02 in anoieu, moved to kanon on
 2026-09-15, and to epikrisis on 2026-09-17 in `fbde388`. Older entries retain
 their original dates and repository context. The naming mistake and its
-human review are preserved as [X1](../martyria/witnessed.md#x1--a-name-claimed-without-looking-outside-the-register).
+human review are preserved as [X1](../martyria/docs/witnessed.md#x1--a-name-claimed-without-looking-outside-the-register).
 
 **Refreshed 2026-09-20 at the maintainer's request.** The useful work now is
 reading commitments critically and specifying evidence for decisions under

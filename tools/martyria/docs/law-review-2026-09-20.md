@@ -5,6 +5,13 @@ and declares no active `dioktes` investigation. That is a finding about our
 record, not verification of those tools or proof that nobody is investigating
 them. There is no target-specific pursuit to approve or close in this review.
 
+**Later on 2026-09-20:** the maintainer identified anoieu's and dokimasia's
+existing defect searches as dioktes. The
+[follow-up review and policy request, epikrisis-D7](../../../docs/discussion.md#d7--make-internal-public-investigation-an-explicit-membership-term)
+records the
+evidence and why today's outsider-only register does not represent it. The
+empty-register observation here must not be read as absence of real pursuits.
+
 The maintainer asked to refresh the ethics projects, read the new laws and
 assess their uses. This review answers that request using our own artifacts.
 It does not inspect an external tool's code, ask its owners for anything or
@@ -18,7 +25,7 @@ and epikrisis at
 [`447ddb1657ed55a7c974d00a5279cb07eccc1945`](https://github.com/ajreynol/epikrisis/commit/447ddb1657ed55a7c974d00a5279cb07eccc1945),
 before this refresh. The [laws assessment](../../zetesis/docs/laws-2026-09-20.md)
 records the governing text and reasoning; S5 and S6 in
-[stances.md](../stances.md) state the recommendations.
+[stances.md](stances.md) state the recommendations.
 
 | Our artifact | Observation | What remains unestablished |
 | --- | --- | --- |
@@ -26,7 +33,7 @@ records the governing text and reasoning; S5 and S6 in
 | [Status audit](https://github.com/ajreynol/kanon/blob/8aa8311ae583ef726ed1e346c713e4b02d44d6b0/tools/stathmos/audits/status_audit.py), `owner_volunteered` and `outsider_trackable` | Tests offer shape and recorded release/publication values. | A valid record is not evidence that its author had authority or that a citation covers the material to be read. This is a stated limit of the audit, not a defect verdict. |
 | Register's `dioktes` description | A string records when pursuit began and what closes it; the field is removed when investigation ends. | No structured representation of a stop request, authorizing person or continued private work. The law does not require those extra fields; our proposed review needs the supporting evidence somewhere. |
 | [Martyria charter before refresh](https://github.com/ajreynol/epikrisis/blob/447ddb1657ed55a7c974d00a5279cb07eccc1945/tools/martyria/README.md) | Describes PROTO-18 as binding and shared usefulness as a reason to graduate. | These claims are stale: the protocol was retired and the current policy permits useful children. Corrected in the charter; recorded as X3. |
-| [Historical S4](../stances.md#s4--why-handing-the-presidency-on-is-the-right-thing-in-three-reasons) | Argues for moving the presidency and separating assessment. | Moving between repositories under one maintainer does not establish independent oversight. The dated correction preserves the old argument while narrowing what it supports. |
+| [Historical S4](stances.md#s4--why-handing-the-presidency-on-is-the-right-thing-in-three-reasons) | Argues for moving the presidency and separating assessment. | Moving between repositories under one maintainer does not establish independent oversight. The dated correction preserves the old argument while narrowing what it supports. |
 
 Reproduce the register observation from a checkout containing the pinned commit:
 
@@ -85,10 +92,11 @@ register and not permission to act on a target.
 
 ## Use and limits
 
-The immediate consumers are the maintainer considering these recommendations
-and martyria's S5/S6. A next real case can use the worksheet and show whether it
-changes the decision or saves review effort. No such operational result is
-claimed yet, and no new investigation is needed merely to test the worksheet.
+The immediate consumers were the maintainer considering these recommendations
+and martyria's S5/S6. The subsequent apodeixis and pursuit assessments apply
+the distinctions to real records. They do not yet establish that the worksheet
+changed operational conduct or saved review effort; no new investigation is
+needed merely to test it.
 
 The negative result matters: a record with no declared pursuits cannot validate
 our handling of a stop request. There is no basis here for a compliance badge,

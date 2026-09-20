@@ -199,6 +199,39 @@ supersession is the point: it is recorded so that a change of regime is an
 announcement rather than something an analyser has to infer from a change in
 commit rhythm.
 
+### M5 — the maintainer identifies the existing defect searches as dioktes
+
+**What:** during the 2026-09-20 ethics review, the maintainer stated that
+anoieu and dokimasia influence bug reports on cvc5, ethos and logos and that
+we are in dioktes for that work. They proposed standing eligibility to
+investigate members and subsequently chose an end to public reporting/contact,
+with justified private work permitted, as the member stop-request rule.
+They then asked for a sublaw explicitly making any Eunoia member subject to
+internal public investigation.
+
+**Who:** the human maintainer directing this session. This entry records their
+statement, not a declaration by the assistant on its own behalf.
+
+**When:** 2026-09-20. This dates the declaration, not the start of the
+underlying campaigns.
+
+**Why it bears on our conduct:** it prevents an empty `dioktes` register from
+being mistaken for absence of actual pursuit. The
+[review in epikrisis-D7](../../../docs/discussion.md#d7--make-internal-public-investigation-an-explicit-membership-term)
+independently identifies target
+configurations and recorded reporting episodes for anoieu → cvc5/ethos/logos
+and dokimasia → cvc5. It does not infer every possible pairing from the
+maintainer's collective description.
+
+**How it could be contradicted:** the maintainer can correct the intended
+scope; dated campaign records may narrow what was active. An external owner
+can dispute any claim of their agreement. This declaration establishes
+neither external permission, an actual campaign start date, nor a closing
+condition omitted from the statement.
+
+**State:** **standing**, 2026-09-20. The policy proposal and S8 record the
+requested direction; the authoritative register has not been changed here.
+
 ## Cases
 
 **Acts, witnessed from the record.** One entry per occasion when this ecosystem
@@ -252,7 +285,7 @@ principle and one that was lazy, blocked, absent or incompetent produce
 identical negative space. Separating them needs the **stated reason** to exist,
 be dated, and predate the outcome — which is exactly what a history of outputs
 without inputs does not have. That is not a hypothetical: it is
-[`../zetesis/findings.md`](../zetesis/findings.md) `F1`, and it is the reason `C2` below is
+[`../../zetesis/docs/findings.md`](../../zetesis/docs/findings.md) `F1`, and it is the reason `C2` below is
 undetectable from the trees alone.
 
 **A second failure mode is this page.** Cases that flatter get written down at

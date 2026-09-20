@@ -23,7 +23,7 @@ guard rails, a stated position, a rule in a register — anything a reporter can
 point at, together with the place we broke it.
 
 **Not a certification against ethics in general.** Zetesis has begun a
-[limited external reading](../zetesis/docs/laws-2026-09-20.md#a-first-external-reference-with-a-narrow-scope),
+[limited external reading](../../zetesis/docs/laws-2026-09-20.md#a-first-external-reference-with-a-narrow-scope),
 but the ecosystem has not thereby adopted a general ethical standard. Keep a
 reported breach of a written commitment distinct from a criticism of that
 commitment. Both deserve consideration; only the first can be settled here by

@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Launch the retained historical working-window tool; never run it in CI.
+
+The ecosystem protocol is retired. This optional entry point preserves the
+legacy command without restoring an obligation to use it. Implementation and
+schedule belong to tools/martyria/sleep; see that child's README.md.
+"""
+
+from pathlib import Path
+import runpy
+
+
+if __name__ == "__main__":
+    implementation = Path(__file__).resolve().parents[1] / "tools/martyria/sleep/sleep.py"
+    runpy.run_path(str(implementation), run_name="__main__")

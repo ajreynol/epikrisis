@@ -3,7 +3,8 @@
 
 Historical mechanism: the ecosystem retired PROTO-18 on 2026-09-17.
 This copy is retained as evidence; its presence creates no duty to run it.
-See README.md and the dated correction to S3 in stances.md.
+See ../README.md and the dated correction to S3 in ../docs/stances.md.
+The repository-level launcher is scripts/martyria_sleep.
 
 **The end goal of this file is one sentence spoken to a person: take a break.**
 Everything else here exists to make that sentence land at the right time and to

@@ -34,6 +34,195 @@ move under one.
 **Nothing here is delivered by machine.** A person carries a topic to whoever
 owns it.
 
+## D8 — record what resolves apodeixis's pause
+
+**To:** eudaimonia
+**Kind:** request
+**Opened:** 2026-09-20
+**Settles when:** apodeixis records the state of its collaboration request and
+a disposition: a reasoned continuation with a review condition, an explicit
+charter revision, or retirement unstarted
+
+**Our assessment is that the pause respects a real commitment, but its
+continuation is inadequately recorded.** The maintainer asked us to examine
+apodeixis's progress and its position against Laws 9 and 10. We read the clean
+eudaimonia checkout at
+[`b465b9d954bb021992ff4ac6c28c9d72975f9894`](https://github.com/ajreynol/eudaimonia/commit/b465b9d954bb021992ff4ac6c28c9d72975f9894),
+not Alethe's source or unpublished material.
+
+The tracked child contains six Markdown files and `.gitignore`. Its
+`signature/` and `findings/` contain only README instructions: there is no
+tracked rendering, run result or finding. Five commits affect it: creation
+and two ethics revisions on 2026-09-01, then housekeeping on 2026-09-18 and
+layout changes on 2026-09-19. The latter are maintenance, not experimental
+results. Reproduce with:
+
+```sh
+git -C /path/to/eudaimonia ls-tree -r --name-only b465b9d954bb021992ff4ac6c28c9d72975f9894 -- tools/apodeixis
+git -C /path/to/eudaimonia log --format='%H %aI %s' --numstat b465b9d954bb021992ff4ac6c28c9d72975f9894 -- tools/apodeixis
+```
+
+The [charter's gate](https://github.com/ajreynol/eudaimonia/blob/b465b9d954bb021992ff4ac6c28c9d72975f9894/tools/apodeixis/README.md#the-gate)
+and [method](https://github.com/ajreynol/eudaimonia/blob/b465b9d954bb021992ff4ac6c28c9d72975f9894/tools/apodeixis/docs/method.md)
+say nothing has run and permission has not been given. No dated permission,
+refusal or withdrawal appears in the reviewed child record. The parent's
+proposal to anoieu and kanon does not establish an approach to Alethe's
+maintainers. Ignored work and private correspondence are outside this evidence;
+we cannot infer that no work or request occurred anywhere.
+
+**Law 9 governs the external input even when the result concerns our own
+framework.** The [hypotheses](https://github.com/ajreynol/eudaimonia/blob/b465b9d954bb021992ff4ac6c28c9d72975f9894/tools/apodeixis/docs/hypotheses.md)
+claim published sources but provide no pinned specification or publication
+reference with which we could verify the intended material's eligibility.
+That gap is not proof of prohibited inspection; the hypotheses also predate
+the reviewed amendment. Establish the basis for future use rather than
+retroactively imposing today's fields on the September 1 work.
+
+The local collaboration gate is stricter than Law 9's ordinary
+release/publication route, and the charter explicitly retains it if shared
+policy becomes weaker. The laws did not silently open that gate. This is a
+legitimate local commitment, not evidence that all use of published research
+requires its authors' approval.
+
+**The proposed experiment tests eudaimonia, not defects in Alethe.** Foreign
+input alone does not make it an external Law 10 pursuit. A deliberate shift
+to finding defects in Alethe, veriT or carcara would require a fresh scope and
+eligibility assessment and the applicable declaration. The charter's allowance
+for a grade blaming the calculus conflicts with its refusal to judge Alethe
+and the [ledger's exclusion](https://github.com/ajreynol/eudaimonia/blob/b465b9d954bb021992ff4ac6c28c9d72975f9894/tools/apodeixis/findings/README.md)
+of findings against that specification; resolve that before assigning or
+publishing such a result.
+
+**We ask for a recorded disposition, not for the experiment to start.** If
+collaboration is being pursued, record whether and when an authorized person
+asked, what is outstanding, and when or on what event you will revisit it.
+If it is not worth pursuing, the charter's retirement-unstarted outcome is
+available. If reconsidering the stricter gate, revise the charter and its
+dependent instructions explicitly and address eligibility and any actual
+promises before proceeding. Do not attribute refusal to Alethe where no
+request is established.
+
+No Law 9 or 10 violation is established by this review. Neither law requires
+experimental progress, and nineteen days is not a policy deadline. But the
+charter itself rejects indefinite waiting on an ask nobody made, while
+[noesis question 7](https://github.com/ajreynol/eudaimonia/blob/b465b9d954bb021992ff4ac6c28c9d72975f9894/tools/noesis/docs/question-7.md)
+still awaits the hoped-for evidence. The maintainer chooses the disposition;
+we have changed no gate and started no experiment. Our retained position is
+[S7](../tools/martyria/docs/stances.md#s7--apodeixiss-pause-and-the-boundary-it-has-chosen).
+
+## D7 — make internal public investigation an explicit membership term
+
+**To:** kanon
+**Kind:** request
+**Opened:** 2026-09-20
+**Settles when:** kanon records its decision on the member-investigation sublaw
+and the nonmember recording gap; accepted changes appear in the laws and the
+register/checker, or the decision records why they are declined
+
+**We ask for Law 10.4: internal public investigations of members.** The
+maintainer requested this principle and explicitly selected its stop rule.
+The complete proposed sublaw is here:
+
+> **10.4 — Internal public investigations of members**
+>
+> Any Eunoia member is subject to internal public investigation of its work
+> and recorded commitments by other Eunoia members. Membership supplies the
+> standing basis; the subject need not approve each investigation or its
+> evidence-based findings before publication. This applies equally to the
+> president and to member child projects through their parent.
+>
+> Internal means conducted by an EO member under its human maintainer's
+> direction. Public means the declared scope and evidence-based findings may
+> be published, subject to the stopping provisions below; it does not require
+> disclosure of confidential evidence.
+>
+> A person initiates each investigation and records the investigating
+> repository, subject, responsible maintainer, scope, start date and closing
+> condition. Distinguish observations, contested interpretations and
+> established findings, and give the subject a way to correct the record.
+> An active search for software defects is declared as dioktes. A progress
+> or governance review is covered here without automatically becoming a
+> software defect pursuit.
+>
+> Laws 10.2 and 10.3 apply: on the subject's request, public reporting and
+> further contact end without appeal or argument. Justified private work may
+> continue while its eligibility remains. Record the reason, scope and closing
+> condition, and distinguish investigation state from reporting/contact state.
+> Do not evade the request through another account or intermediary.
+>
+> A member may dispute findings, decline fixes or refuse correspondence.
+> Membership grants no new access credentials, rights over third-party
+> material or authority to change another tree. Respect confidential evidence,
+> corrections and narrower existing promises. No member's footing or standing
+> changes in retaliation for disputing a finding or requesting an end to contact.
+>
+> Leaving membership ends the membership basis; reassess proposed continuation
+> under the nonmember rules. End an investigation when its closing condition is
+> met or its responsible maintainer decides to end it. Retain the dated closure.
+
+Add it after Laws 10.2–10.3, preserving their numbering, broaden Law 10's
+external-only heading and introduction, and add a Law 2 cross-reference.
+Record and communicate the amendment through the existing human process,
+preserving the right to leave. This is a requested membership term, not a
+claim that earlier adoption already supplied this particular agreement.
+
+**The existing work also needs a record the checker can represent.** The
+maintainer identified anoieu's and dokimasia's reporting work as dioktes.
+The reviewed configurations and experience records support four relationships:
+
+| Pursuer | Subject | Footing at kanon `0db8a175` | Recorded evidence |
+| --- | --- | --- | --- |
+| anoieu | cvc5 | foundation | CPC signature targets; experience E4 attributes repairs in cvc5 PR 12954 to its report. |
+| anoieu | ethos | candidate, with association proposed | Static targets and differential fuzzing; E3/E5 record fixes, rejected reports and reassigned ownership. |
+| anoieu | logos | member | Installed-definition targets and differential fuzzing; E1 records changes in logos PR 457, E2 corrects reports about a vendored file. |
+| dokimasia | cvc5 | foundation | Proof-production targets; E9 records a SUBS documentation repair and E14 retracts part of a filed claim's explanation. |
+
+Sources: anoieu's
+[target configuration](https://github.com/ajreynol/anoieu/blob/0b6ec541573d893e41e55f3c5a1a7a55baa32962/anoieu_analyzer/reporting/config/targets.json)
+and [experience record](https://github.com/ajreynol/anoieu/blob/0b6ec541573d893e41e55f3c5a1a7a55baa32962/docs/experience.md);
+dokimasia's
+[target configuration](https://github.com/ajreynol/dokimasia/blob/de0f1b91af8a1f549725db86dc5565d41220a05b/scripts/targets.json)
+and [experience record](https://github.com/ajreynol/dokimasia/blob/de0f1b91af8a1f549725db86dc5565d41220a05b/docs/experience.md).
+These are our recorded accounts, not newly verified upstream outcomes. They
+do not establish separate dokimasia pursuits of ethos or logos, and a
+disagreement or database row is not automatically a confirmed defect.
+
+At kanon `0db8a1752c3b874b0da78c79bfc1b2ec2d8c83db`, the
+[register](https://github.com/ajreynol/kanon/blob/0db8a1752c3b874b0da78c79bfc1b2ec2d8c83db/scripts/ecosystem/ecosystem.json)
+declares none of these pursuits and the
+[status audit](https://github.com/ajreynol/kanon/blob/0db8a1752c3b874b0da78c79bfc1b2ec2d8c83db/tools/stathmos/audits/status_audit.py)
+rejects `dioktes` on every non-outsider. Law 10 describes external defect
+searches generally but names only outsiders in its eligibility clause.
+An empty register therefore must not be read as absence of actual pursuit.
+
+**Law 10.4 would cover logos, but would not supply membership permission for
+cvc5 or ethos.** Clarify Laws 9 and 10.1 so an eligible nonmember investigation
+can be recorded for a foundation, candidate or associate as well as an
+outsider, without changing its footing or imposing membership obligations.
+Preserve Law 9's release/publication or owner-offer evidence requirement.
+Being listed is not consent.
+
+We ask that the register and its checker distinguish pursuer, subject,
+eligibility basis, responsibility, scope, start and declaration dates, closing
+condition, investigation state and reporting/contact state. Allow multiple
+pursuers of one subject and retain closed records. The pursuing maintainers
+must supply actual start evidence and campaign closing conditions; closing
+individual bugs does not end an indefinite campaign by itself. This session's
+declaration is dated 2026-09-20, not an invented historical start.
+
+Update the glossary's external-only definition with the law and preserve old
+anchors. The possible conflict between public-interest disclosure and the
+unconditional reporting-stop rule remains an unresolved policy question, not
+an exception supplied by this request.
+
+Apodeixis illustrates a limit: investigating eudaimonia as a member does not
+discharge that child's stricter collaboration promise or authorize use of
+external research. Its assessment and the requested disposition are in
+[epikrisis-D8](#d8--record-what-resolves-apodeixiss-pause). Our position is
+[S8](../tools/martyria/docs/stances.md#s8--membership-and-declared-defect-investigations).
+This request changes neither another repository's gate nor its footing and
+records no delivery or adoption.
+
 ## D6 — moving the register restarted the only machine-readable record of status transitions
 
 **To:** kanon

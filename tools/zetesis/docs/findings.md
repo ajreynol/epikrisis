@@ -4,8 +4,8 @@
 conduct.** Newest last, ids permanent, and a finding leaves this page only when
 the artifact named in **What would settle it** exists.
 
-This is one deliverable of [`README.md`](README.md), alongside the
-[dated laws assessment](docs/laws-2026-09-20.md). It is a register of *gaps*,
+This is one deliverable of [`../README.md`](../README.md), alongside the
+[dated laws assessment](laws-2026-09-20.md). It is a register of *gaps*,
 not of wrongdoing: an entry
 here says that a claim cannot be checked, never that it is false. The difference
 matters, because a project that cannot tell those apart will eventually
@@ -103,7 +103,7 @@ not. That is the strongest available answer and it is still not proof.
 
 ## F3 — the register of cases has no counter-cases in it
 
-**What:** [`../martyria/witnessed.md`](../martyria/witnessed.md) keeps a register of occasions when this
+**What:** [`../../martyria/docs/witnessed.md`](../../martyria/docs/witnessed.md) keeps a register of occasions when this
 ecosystem or a tool in it acted well at a cost. **Every entry in it is
 flattering, and there is no entry recording the opposite.**
 
@@ -132,7 +132,7 @@ kind. One entry is not a balanced register and the finding stays open until a
 counter-case is found by looking rather than by stumbling.
 
 **Update, 2026-09-20:** a deliberate reading against current commitments found
-[X3](../martyria/witnessed.md#x3--a-withdrawn-protocol-still-described-as-binding),
+[X3](../../martyria/docs/witnessed.md#x3--a-withdrawn-protocol-still-described-as-binding),
 the stale claim that a retired protocol still binds every member. The narrow
 condition of finding a counter-case by looking is now **settled**. This does
 not establish that the register is balanced or free of selection; X1, X2 and
@@ -148,7 +148,7 @@ here that is **purely the prompter's**, and it went into a maintenance page
 rather than into any register of conduct — because no register has a slot for
 it.
 
-**Evidence:** in [`../martyria/witnessed.md`](../martyria/witnessed.md),
+**Evidence:** in [`../../martyria/docs/witnessed.md`](../../martyria/docs/witnessed.md),
 testimony is *declared by* the maintainer but is about facts rather than
 conduct; `C1`, `C2` and `C3` are all about tools; and `X1`, the only entry
 naming a human action, names it as the **second half** of an agent's miss —
@@ -235,7 +235,7 @@ longest day it will permit. We chose both numbers ourselves and have no evidence
 for either.
 
 **Evidence:** `MAX_HOURS = 10` and `DEFAULT = {"from": "08:00", "to": "18:00"}`
-in [`../martyria/sleep.py`](../martyria/sleep.py), and the schedule shipped in
+in [`../../martyria/sleep/sleep.py`](../../martyria/sleep/sleep.py), and the schedule shipped in
 `schedule.json`, whose own `why` field records that the window is at the
 ceiling. Neither number is argued for anywhere in the tree.
 
@@ -258,7 +258,7 @@ better than the silence there now.
 **State:** **open.** Raised 2026-09-02, in the session that introduced the
 protocol, at the maintainer's instruction. The related question of whether an
 agent should ever tell a person to stop working is **not** in this entry and is
-the general half of `S3` in [martyria](../martyria/stances.md).
+the general half of `S3` in [martyria](../../martyria/docs/stances.md).
 
 **Update, 2026-09-20: partly answered.** The surviving `sleep.py` already calls
 ten hours provisional and chosen by the maintainer rather than derived from
@@ -280,7 +280,7 @@ under Law 9.
 `outsider_trackable` checks recorded strings and `owner_volunteered` checks a
 date and nonempty owner/evidence fields. The latter explicitly leaves evidence
 verification to a person. Martyria's
-[review](../martyria/docs/law-review-2026-09-20.md) found six ordinary outsider
+[review](../../martyria/docs/law-review-2026-09-20.md) found six ordinary outsider
 entries, without independently verifying publication coverage. No invalid
 offer or ineligible inspection is alleged.
 

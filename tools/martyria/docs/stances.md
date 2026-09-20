@@ -88,7 +88,7 @@ is open.
 
 **What it rests on:** the guard rails and the five-point test in
 the science-fiction essay in [aisthesis](https://github.com/ajreynol/aisthesis); the standing
-testimony `M3` in [`../martyria/witnessed.md`](../martyria/witnessed.md), that
+testimony `M3` in [`witnessed.md`](witnessed.md), that
 we do not advertise this ecosystem inside a tree we do not own; and `M1` in the
 same register, the declaration of no affiliation with that party, without which
 none of the readings above would be available to anybody who does not know us.
@@ -159,7 +159,7 @@ Whether anybody takes it up is not ours.
 
 **What it rests on:** the registers and their rules in
 [`witnessed.md`](witnessed.md); the recorded gaps in
-[`../zetesis/findings.md`](../zetesis/findings.md), particularly that our record
+[`../../zetesis/docs/findings.md`](../../zetesis/docs/findings.md), particularly that our record
 keeps outputs and not inputs and that our register of good conduct is selected;
 and the outside criticism that this ecosystem produces accountability faster
 than product, which is the bias any model trained on it would inherit.
@@ -351,7 +351,7 @@ is.
 
 **The situation:** the maintainer asked these projects to read the new laws
 and assess their usefulness on 2026-09-20. Our
-[worked review](docs/law-review-2026-09-20.md) finds six outsider entries with
+[worked review](law-review-2026-09-20.md) finds six outsider entries with
 release/publication references. The register records a basis; this refresh
 has not verified those publications against material proposed for inspection.
 
@@ -372,9 +372,9 @@ outsider as consenting to us; or start a defect search merely because tracking
 is permitted. A deliberate pursuit also engages Law 10.
 
 **What it rests on:** current Law 9, zetesis's
-[assessment](../zetesis/docs/laws-2026-09-20.md#law-9-protect-the-boundary-without-overstating-what-it-proves)
+[assessment](../../zetesis/docs/laws-2026-09-20.md#law-9-protect-the-boundary-without-overstating-what-it-proves)
 and F7. These distinguish a policy requirement from the extra evidence we
-recommend. The [case worksheet](docs/law-review-2026-09-20.md#a-reusable-record-for-a-real-decision)
+recommend. The [case worksheet](law-review-2026-09-20.md#a-reusable-record-for-a-real-decision)
 is the usable output.
 
 **What would change it:** a law amendment clarifying publication scope or offer
@@ -423,8 +423,8 @@ can exercise.
 
 **What it rests on:** current Law 10, its
 [amendment](https://github.com/ajreynol/kanon/commit/f2262444e2d9dafa823820103fdaafac7252500a),
-zetesis's [assessment](../zetesis/docs/laws-2026-09-20.md#law-10-distinguish-stopping-contact-from-stopping-work)
-and F8. The [case worksheet](docs/law-review-2026-09-20.md#a-reusable-record-for-a-real-decision)
+zetesis's [assessment](../../zetesis/docs/laws-2026-09-20.md#law-10-distinguish-stopping-contact-from-stopping-work)
+and F8. The [case worksheet](law-review-2026-09-20.md#a-reusable-record-for-a-real-decision)
 records these distinct decisions without changing the authoritative register's
 format or establishing a new approval gate.
 
@@ -438,3 +438,97 @@ maintainers decide whether to request an end to reporting and contact; that
 request is honored. Our responsible person decides whether eligible private
 work remains justified, within the current commitments. Martyria records the
 advice and evidence and does not take the decision for them.
+
+## S7 — apodeixis's pause and the boundary it has chosen
+
+**The situation:** the maintainer asked martyria to assess eudaimonia's
+apodeixis and its lack of progress on 2026-09-20. The
+[assessment in epikrisis-D8](../../../docs/discussion.md#d8--record-what-resolves-apodeixiss-pause)
+records five commits, six
+Markdown files and `.gitignore`, with no tracked rendering, run or finding.
+The project declares a collaboration gate that has not opened.
+
+**Status:** **open**, 2026-09-20. Assessment completed; the project's
+continuation, revision or retirement remains its maintainer's decision.
+
+**Our stance:** this is an actual ethical boundary around external research
+inputs, but no recorded experiment establishes an external defect pursuit.
+Waiting is consistent with the child's stronger local promise, which the
+current laws do not silently repeal. Lack of tracked results is not proof of
+non-events or of consent. Record the actual state of the collaboration request
+and choose a reasoned continuation, explicit charter revision or retirement
+unstarted; indefinite silence does not establish any of those outcomes.
+
+**What we will not do:** treat Alethe's maintainers as having refused when no
+request is established, infer permission from another tool's outsider entry,
+run a probe to answer this governance question, or present the law's ordinary
+eligibility route as already discharging the child's stricter commitment.
+
+**What it rests on:** the pinned charter, hypotheses, method, empty artifact
+directories and commit history in the case assessment; current Laws 9–10;
+and zetesis's distinction between eligibility and justification. The
+anticipated finding concerns eudaimonia; a deliberate shift to finding defects
+in the external calculus would need a separate scope and eligibility review.
+
+**What would change it:** evidence of a request or response, revised charter,
+named publication basis, a first recorded run, or a retirement decision. A
+further interval with no recorded change is not, alone, new evidence of harm
+or compliance.
+
+**Whose decision it is:** eudaimonia's maintainer chooses the child's course;
+the external maintainers speak for any collaboration offer. Martyria holds
+this requested assessment and reviews changed evidence; it does not own the
+experiment or the external material.
+
+## S8 — membership and declared defect investigations
+
+**The situation:** on 2026-09-20 the maintainer identified anoieu's and
+dokimasia's bug-reporting work as dioktes and proposed that EO members accept
+such investigation through membership. The
+[evidence and amendment draft in epikrisis-D7](../../../docs/discussion.md#d7--make-internal-public-investigation-an-explicit-membership-term)
+identifies four
+supported pursuer/subject relationships and a register that cannot represent
+any of them under its current outsider-only check.
+
+**Status:** **open**, 2026-09-20. The requested policy draft is complete; the
+maintainer selected its stop-request rule, but the shared law is not amended
+by this local record.
+
+**Our stance:** support an explicit Law 10.4 stating that any Eunoia member
+is subject to internal public investigation of its work and commitments,
+including the president and children through their parent. Membership supplies
+the standing basis; a target need not approve each investigation or its
+findings before publication. Ordinary progress and governance reviews fall
+within that sublaw without automatically becoming software defect pursuits.
+Keep a human decision and bounded declaration for each investigation, retain
+the target's freedom to dispute findings or decline fixes, and respect access
+limits and stronger existing commitments. A stop request ends public reporting
+and contact; justified private work can continue with its basis and end
+recorded. This stop rule is the maintainer's explicit choice for the draft.
+
+The extension also needs a nonmember route without changing footings. The
+reviewed register makes cvc5 a foundation, ethos a candidate with association
+proposed, and logos a member. Membership permission covers logos, not all
+three. The proposal retains Law 9 eligibility for nonmembers and separates
+pursuit records from footing so the actual work can be declared honestly.
+
+**What we will not do:** infer that listing imposed membership obligations,
+backdate the declaration to an invented campaign start, turn a bug count into
+a verdict on a project, erase a narrower promise such as apodeixis's gate,
+or treat this draft as a change already made in another repository.
+
+**What it rests on:** the human declaration recorded as M5, the configured
+targets and dated experience records in the amendment draft, Laws 1–2 and
+9–10, and the existing discipline for evidence, owner corrections and
+retractions. Recorded repairs show useful work; recorded erroneous reports
+show why the reporting discipline still matters when permission is standing.
+
+**What would change it:** the law custodian's decision, better evidence about
+the scope or authority of a pursuit, a target leaving membership, or an
+observed burden that defeats the case for continuing privately. The chosen
+stop rule can be revised by the maintainer, with that change recorded.
+
+**Whose decision it is:** the law custodian adopts shared terms, members
+decide what they adopt or withdraw from, and pursuing maintainers decide and
+record particular investigations. Martyria supplies this assessment and draft;
+no office or authority over those repositories is claimed.

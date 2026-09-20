@@ -9,16 +9,18 @@ self-assessments, not credentials for the parent.
 
 ## Goals, in order
 
-1. Review a concrete decision against the current commitments. Start with
-   [the worked Laws 9 and 10 review](docs/law-review-2026-09-20.md): what the
-   existing register establishes, what it does not, and what a future
-   investigation would need to record.
+1. Review concrete work against the current commitments. The maintainer's
+   2026-09-20 requests are answered in the
+   [S7 on apodeixis](docs/stances.md#s7--apodeixiss-pause-and-the-boundary-it-has-chosen)
+   and [S8 on member investigations](docs/stances.md#s8--membership-and-declared-defect-investigations).
+   Revisit apodeixis when its permission record, disposition or results change;
+   this assignment does not authorize starting its experiment.
 2. Keep a position with its evidence, owner and conditions for revision in
-   [stances.md](stances.md). The current recommendations are S5 on external
-   research eligibility and S6 on investigations and stop requests.
+   [stances](docs/stances.md). S5–S6 address eligibility and stop requests;
+   S7–S8 apply them to apodeixis and member investigations.
 3. Record what happened, including counter-cases, in
-   [witnessed.md](witnessed.md), and answer complaints in
-   [reports.md](reports.md). A recommended action is not evidence it happened.
+   [witnessed conduct](docs/witnessed.md), and answer complaints in
+   [reports](docs/reports.md). A recommended action is not evidence it happened.
 
 **Wishue:** a case in which a review demonstrably changes our conduct before a
 mistake, with evidence beyond our own retrospective account. No such result is
@@ -38,14 +40,15 @@ claimed for this refresh.
 
 ## What it delivers and who maintains it
 
-| Artifact | Consumer and use |
-| --- | --- |
-| [Worked review and reusable case record](docs/law-review-2026-09-20.md) | The maintainer: examine eligibility, authorization, stopping and closure evidence before deciding. |
-| [Stances](stances.md) | The person making a decision: a recommendation or historical decision, with its basis and revision conditions. |
-| [Witnessed conduct](witnessed.md) | Readers of our record: dated testimony, cases and counter-cases with explicit evidential limits. |
-| [Reports against us](reports.md) | The maintainer handling a complaint: record the claimed breach, answer and settling evidence. |
-| [cvc5 request self-assessment](case-cvc5-12891.md) | A historical worked example of assessing our own conduct toward another project. |
-| [Documentation index](docs/README.md) | Returning readers: locate the current review. |
+The maintainer receives dated case assessments, positions and evidence records
+for deciding what to pursue, pause, revise or end. The
+[documentation index](docs/README.md) lists each document and its purpose.
+Keep written records under `docs/`, the charter here, implementation and data
+in the named feature directory, and launchers in the parent's `scripts/`.
+After a move, update links from both children and check the complete indexes
+as well as the parent's policy contract.
+The [Laws 9–10 worksheet](docs/law-review-2026-09-20.md) can be reused for the
+next decision without becoming a new approval gate.
 
 Epikrisis's maintainer owns these records. Agents may prepare them under human
 direction. Update a case when its evidence or governing commitments change;
@@ -54,10 +57,10 @@ as though today's position had always held.
 
 **Why epikrisis is its home.** The parent's repository histories provide
 evidence, zetesis supplies the general assessment, and this project connects
-them to a decision. Its interfaces are these Markdown artifacts and links to
-zetesis; no parent command imports it or uses its schedule, and no CI job runs
-its legacy program. Other readers can use the artifacts without a new service
-or a separate repository.
+them to a decision. Its interfaces are the Markdown artifacts, links to
+zetesis and the optional historical launcher named below. No workflow or CI
+job runs the legacy program. Other readers can use the assessments without a
+new service or a separate repository.
 
 Kanon's [laws](https://github.com/ajreynol/kanon/blob/main/docs/laws.md),
 [policy](https://github.com/ajreynol/kanon/blob/main/docs/policy.md) and
@@ -83,14 +86,24 @@ consent, and the grant is not permission to monitor people.
 
 ## The former sleep mechanism
 
-[sleep.py](sleep.py) and [schedule.json](schedule.json) survive here as legacy
-artifacts. **The ecosystem protocol was retired on 2026-09-17 and INST-1 was
+[sleep/sleep.py](sleep/sleep.py) and [sleep/schedule.json](sleep/schedule.json)
+survive in the named feature directory as legacy artifacts, with the
+parent-level [scripts/martyria_sleep](../../scripts/martyria_sleep) launcher.
+Martyria maintains all three; removing the child also requires handling the
+launcher. **The ecosystem protocol was retired on 2026-09-17 and INST-1 was
 withdrawn**, as recorded in
 [kanon's history](https://github.com/ajreynol/kanon/blob/8aa8311ae583ef726ed1e346c713e4b02d44d6b0/docs/history.md#proto-18-was-retired-and-the-sleep-machinery-deleted--2026-09-17).
 There is no current ecosystem duty to run this program or to observe its window.
 S3 carries the correction; zetesis's F6 retains the unresolved question about
 its defaults. The files are retained for that evidence, not offered as a
 current service. They must not run in CI.
+
+For an explicit historical invocation, use `python3 scripts/martyria_sleep`
+from the repository root; `--health` preserves the summary interface. The
+launcher replaces `tools/martyria/sleep.py`. It resolves the implementation
+from its own location, and the implementation reads its adjacent schedule,
+independently of the working directory. No current workflow calls it, and
+moving it did not restore the withdrawn protocol.
 
 The earlier charter argued that shared usefulness required graduation. The
 current child-project policy permits shared tools and artifacts, so that
@@ -109,4 +122,6 @@ retain their original context: *this repository* means the host at the time.
 
 **Refreshed 2026-09-20 at the maintainer's request.** S5 and S6 are reasoned
 recommendations, not records of a human adoption or an external investigation.
-The worked review is useful now; operational experience with it remains absent.
+The later apodeixis and pursuit reviews apply those questions to concrete
+records. No new experiment, investigation or external contact was performed
+by the reviews, and the proposed member policy remains for the law custodian.

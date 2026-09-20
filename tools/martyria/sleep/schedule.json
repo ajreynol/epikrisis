@@ -1,5 +1,5 @@
 {
-  "_": "Historical working window, retained with sleep.py as evidence. The ecosystem retired PROTO-18 and withdrew INST-1 on 2026-09-17; see README.md. This is not a current ecosystem instruction.",
+  "_": "Historical working window, retained with sleep.py as evidence. The ecosystem retired PROTO-18 and withdrew INST-1 on 2026-09-17; see ../README.md. This is not a current ecosystem instruction.",
   "human": "ajreynol",
   "timezone": null,
   "_timezone": "An IANA name such as \"America/Chicago\". null means: use whatever local time this machine reports, which is right on a workstation and wrong in a container.",
