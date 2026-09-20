@@ -4,11 +4,17 @@
 conduct.** Newest last, ids permanent, and a finding leaves this page only when
 the artifact named in **What would settle it** exists.
 
-This is the first goal of [`README.md`](README.md) and the only part of this
-project that exists. It is a register of *gaps*, not of wrongdoing: an entry
+This is one deliverable of [`README.md`](README.md), alongside the
+[dated laws assessment](docs/laws-2026-09-20.md). It is a register of *gaps*,
+not of wrongdoing: an entry
 here says that a claim cannot be checked, never that it is false. The difference
 matters, because a project that cannot tell those apart will eventually
 manufacture the second in order to have something to say.
+
+**Reading dates matter.** F1–F6 originated on 2026-09-02; their evidence
+describes the repository hosting these projects then. References to the former
+protocol register are historical, not assertions that it still governs.
+Dated updates below preserve those claims while reporting what changed.
 
 Each entry carries the same five fields, in the same order:
 
@@ -125,6 +131,13 @@ anybody going looking — which is the weakest way to discharge a finding of thi
 kind. One entry is not a balanced register and the finding stays open until a
 counter-case is found by looking rather than by stumbling.
 
+**Update, 2026-09-20:** a deliberate reading against current commitments found
+[X3](../martyria/witnessed.md#x3--a-withdrawn-protocol-still-described-as-binding),
+the stale claim that a retired protocol still binds every member. The narrow
+condition of finding a counter-case by looking is now **settled**. This does
+not establish that the register is balanced or free of selection; X1, X2 and
+X3 remain a small, self-selected record.
+
 ## F4 — the registers record the tool's conduct and not the prompter's
 
 **What:** every register in this family records what the *tools* did. The
@@ -204,6 +217,11 @@ by age rather than by trust.
 
 **State:** **open.** Raised 2026-09-02, from an outside question.
 
+**Update, 2026-09-20: partly answered.** The laws assessment pins what was read,
+and the refreshed charters correct the withdrawn protocol and the old claim
+that children must be isolated. X3 records the miss. This demonstrates the
+value of a dated rereading, not a general mechanism for detecting stale prose.
+
 ---
 
 ## F6 — the window we recommend is the most work we will condone
@@ -241,3 +259,65 @@ better than the silence there now.
 protocol, at the maintainer's instruction. The related question of whether an
 agent should ever tell a person to stop working is **not** in this entry and is
 the general half of `S3` in [martyria](../martyria/stances.md).
+
+**Update, 2026-09-20: partly answered.** The surviving `sleep.py` already calls
+ten hours provisional and chosen by the maintainer rather than derived from
+evidence, meeting the weaker disclosure proposed above. More importantly,
+[kanon's history](https://github.com/ajreynol/kanon/blob/8aa8311ae583ef726ed1e346c713e4b02d44d6b0/docs/history.md#proto-18-was-retired-and-the-sleep-machinery-deleted--2026-09-17)
+records retirement of the ecosystem protocol on 2026-09-17. These defaults are
+now historical artifacts here, not a current ecosystem recommendation. No
+external basis for the numbers or answer to the general question has been
+established; retirement resolves neither.
+
+## F7 — recorded eligibility is weaker than evidence for the intended use
+
+**What:** a mechanically valid outsider entry cannot by itself support the
+claim that the particular external research we intend to inspect qualifies
+under Law 9.
+
+**Evidence:** at kanon
+[`8aa8311`](https://github.com/ajreynol/kanon/blob/8aa8311ae583ef726ed1e346c713e4b02d44d6b0/tools/stathmos/audits/status_audit.py),
+`outsider_trackable` checks recorded strings and `owner_volunteered` checks a
+date and nonempty owner/evidence fields. The latter explicitly leaves evidence
+verification to a person. Martyria's
+[review](../martyria/docs/law-review-2026-09-20.md) found six ordinary outsider
+entries, without independently verifying publication coverage. No invalid
+offer or ineligible inspection is alleged.
+
+**Why it is ethical and not only technical:** mistaking a field check for
+permission can turn accessible unpublished work into a comparison its owners
+did not offer. It also misrepresents what our audit establishes.
+
+**What would settle it:** for a concrete proposed use, a dated reading linking
+the material to its release and publication or to the actual owner's scoped
+offer. The proposed worksheet names this evidence; an empty worksheet does not
+supply it. General uncertainty about revision coverage or offer withdrawal
+also needs clarification by the law's custodian.
+
+**State:** **open**, 2026-09-20. An evidence requirement identified by review,
+not a finding that the existing outsiders fail the law.
+
+## F8 — the pursuit declaration cannot show how a stop request was handled
+
+**What:** the present declaration does not distinguish an ended investigation
+from ended reporting/contact while private investigation continues.
+
+**Evidence:** Law 10.2–10.3 at kanon `8aa8311` makes that distinction, while
+the [register](https://github.com/ajreynol/kanon/blob/8aa8311ae583ef726ed1e346c713e4b02d44d6b0/scripts/ecosystem/ecosystem.json)
+defines `dioktes` as a start date and closing condition. No entry at that
+revision carries it. There is no worked stop-request case in the reviewed
+records from which to judge compliance.
+
+**Why it is ethical and not only technical:** saying we stopped can imply a
+stronger promise than the law makes. Conversely, publishing evidence of
+private work can break the boundary we claim to honor. Silence in the public
+record establishes neither compliance nor misconduct.
+
+**What would settle it:** a real case that records the responsible person's
+decision, request and response, investigation state, reporting/contact state,
+continuing eligibility and eventual closure, with explicit limits on what can
+be public. Where confidentiality prevents outside checking, disclose that
+limit. A revised register alone would not prove the underlying conduct.
+
+**State:** **open**, 2026-09-20. Martyria's S6 and worksheet propose a usable
+record; no actual stop request or continuation is invented to fill it.

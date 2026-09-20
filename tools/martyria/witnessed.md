@@ -225,10 +225,11 @@ puts the same rule on its own self-assessments, and the symmetric error is the
 one available to us: **a tool behaving well is not evidence that the arrangement
 caused it**, because nothing here separates the arrangement from the people.
 
-**And a register with no counter-cases is evidence of selection, not of
-conduct.** There are none below. That is a gap, it is recorded as one in
-[`../zetesis/findings.md`](../zetesis/findings.md), and until it is filled this section should be read
-as what it is — the flattering half of a record, kept by the party it flatters.
+**A register with no counter-cases is evidence of selection, not of conduct.**
+The initial register had none; X1 and X2 were subsequently recorded, and the
+2026-09-20 rereading adds X3. Zetesis's F3 records that correction. Their
+presence does not establish a balanced sample; this remains a selected record
+kept by the party it describes.
 
 **This register is a hand-labelled corpus, and that is its main use.** A
 neighbouring tool exists to **mechanise the analysis of histories**, and the
@@ -451,14 +452,14 @@ the cases above, same evidence requirement, different label — so that a detect
 trained on this register gets both classes and the ratio between them is
 countable rather than implied.
 
-**One entry is not a balanced register.** It is one more than none, which was
-the state that made `F3` void.
+**Three counter-cases are not a balanced register.** As of 2026-09-20, X3 is
+the first found by the deliberate rereading that F3 asked for. No population
+of opportunities has been measured, so these counts establish no success rate.
 
-**These are also the unit tests.** A counter-case is a labelled negative with a
-stated detector and a stated failure mode, which is exactly what a history
-analyser needs to be calibrated against. **A detector that cannot flag `X1` from
-the trees is not ready**, and one that flags it *and* fires on the three cases
-above is worse than not ready.
+**These are candidate calibration examples, not executable unit tests.** Each
+names a possible detector and its failure mode. Several rely on session
+testimony unavailable in Git, so no claim of automated detection or validation
+follows from recording them here.
 
 ### X1 — a name claimed without looking outside the register
 
@@ -545,3 +546,41 @@ writing one is not the same as following one, which is the failure mode of every
 rule on the page it was added to.
 
 **State:** standing.
+
+### X3 — a withdrawn protocol still described as binding
+
+**What happened:** a deliberate refresh on 2026-09-20 found this project's
+charter describing PROTO-18 as binding every member, although kanon recorded
+its retirement on 2026-09-17. The local program and schedule survived, making
+the old instruction look usable after its authority had been withdrawn.
+
+**Artifact:** the [pre-refresh charter](https://github.com/ajreynol/epikrisis/blob/447ddb1657ed55a7c974d00a5279cb07eccc1945/tools/martyria/README.md),
+especially its mechanism and graduation sections, compared with
+[kanon's retirement account](https://github.com/ajreynol/kanon/blob/8aa8311ae583ef726ed1e346c713e4b02d44d6b0/docs/history.md#proto-18-was-retired-and-the-sleep-machinery-deleted--2026-09-17)
+and the withdrawn INST-1 entry in that revision's maintenance page.
+
+**What it cost:** the published account carried an incorrect obligation until
+this rereading. No evidence here establishes that somebody enforced it or
+lost work because of it; the observed failure is the stale guidance itself.
+
+**The alternative not taken:** checking the claimed obligation against its
+current source and dating the answer. Keeping the old charter required no
+such reading and left the mistake visible to its next reader.
+
+**Detector:** a current claim that names an active obligation, compared with a
+dated withdrawal in the authoritative record. Inputs are the two pinned texts;
+a human must determine whether the first is current guidance or a historical
+quotation.
+
+**How the detector is fooled:** historical quotations and archived decisions
+legitimately mention retired rules. A string match cannot establish that they
+are being recommended. A different host may also retain a voluntary tool
+without claiming an ecosystem obligation.
+
+**What it is not evidence of:** intent to mislead, independence of this review,
+or that every other current claim has been checked. The maintainer requested
+the refresh, and an agent in the same project found the discrepancy.
+
+**State:** standing. Corrected in the current charter and in S3 on 2026-09-20;
+the original claim remains inspectable at the pinned revision. The program's
+presence is no longer presented as an obligation to use it.

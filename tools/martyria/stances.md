@@ -10,6 +10,11 @@ an entry concerns another project's tree, what it settles is what *we* do and
 what *we* would say if asked — the other party's choice is theirs and is not
 evaluated here.
 
+**Read on 2026-09-20.** S1–S4 retain their historical situations and decisions;
+they are not current checks of external pull requests or ecosystem counts.
+S3 and S4 carry corrections below. S5–S6 are the new recommendations on the
+current laws; their `open` status distinguishes advice from human adoption.
+
 Each entry carries the same seven fields, in the same order:
 
 | field | what it holds |
@@ -174,6 +179,15 @@ anybody as a source of training material.
 
 ## S3 — the hours the human works, and what a tool may say about them
 
+> **Superseded as ecosystem guidance, recorded 2026-09-20.** Kanon's
+> [term history](https://github.com/ajreynol/kanon/blob/8aa8311ae583ef726ed1e346c713e4b02d44d6b0/docs/history.md#proto-18-was-retired-and-the-sleep-machinery-deleted--2026-09-17)
+> records the maintainer's retirement of PROTO-18 and withdrawal of INST-1 on
+> 2026-09-17. No working window now binds the ecosystem. The decided status
+> below describes 2026-09-02, not a surviving instruction to agents. The
+> program and schedule remain as historical evidence; this refresh does not
+> revive them. The refusal to manipulate a person or withhold their work
+> remains the position argued here; the general question remains open in F6.
+
 **The situation:** this ecosystem is a set of tools that are awake at every
 hour, never tire, and answer a prompt at four in the morning exactly as
 willingly as one at four in the afternoon. **The human is the only part of the
@@ -231,6 +245,15 @@ asked for the one thing here that is not on offer.
 ---
 
 ## S4 — why handing the presidency on is the right thing, in three reasons
+
+> **Qualification, 2026-09-20.** The current laws explicitly say that moving
+> work between repositories controlled by one person does not establish
+> independent oversight. The historical argument below supports separating
+> responsibilities, but its suggestion that a second repository supplies
+> outside judgement is too strong. No independent decision-maker is identified
+> here. Graduation of stathmos alone would not settle that objection, and the
+> current child policy does not require graduation for shared usefulness.
+> The counts and CI claims below remain dated claims, not newly verified facts.
 
 **The situation:** the presidency of the Eunoia ecosystem is proposed, held by
 anoieu for Stretch 0 by bestowal, and expected to pass to `kanon` for Stretch 1.
@@ -321,3 +344,97 @@ answered by this entry.**
 **Whose decision it is:** the maintainer's, who bestows the office. Ours only in
 the sense that this is the advice we would give if asked, which is what a stance
 is.
+
+---
+
+## S5 — applying Law 9 before reading external research
+
+**The situation:** the maintainer asked these projects to read the new laws
+and assess their usefulness on 2026-09-20. Our
+[worked review](docs/law-review-2026-09-20.md) finds six outsider entries with
+release/publication references. The register records a basis; this refresh
+has not verified those publications against material proposed for inspection.
+
+**Status:** **open**, 2026-09-20. A recommended position for a future concrete
+decision, not an owner offer or authorization of a particular target.
+
+**Our stance:** support Law 9's boundary. Before inspecting external research,
+establish which written route applies: public tool plus published research, or
+a recorded owner's offer. Keep their meanings separate. For a proposed use,
+recommend recording the relevant revision, citation or actual offer and its
+limits; defer material whose eligibility remains uncertain. If an offer is
+withdrawn, recommend reassessing the basis instead of presuming permanent
+permission. The ordinary route may still apply, but that needs its own basis.
+
+**What we will not do:** use local access, a green shape check or our standing
+permission to observe as a substitute for eligibility; describe a listed
+outsider as consenting to us; or start a defect search merely because tracking
+is permitted. A deliberate pursuit also engages Law 10.
+
+**What it rests on:** current Law 9, zetesis's
+[assessment](../zetesis/docs/laws-2026-09-20.md#law-9-protect-the-boundary-without-overstating-what-it-proves)
+and F7. These distinguish a policy requirement from the extra evidence we
+recommend. The [case worksheet](docs/law-review-2026-09-20.md#a-reusable-record-for-a-real-decision)
+is the usable output.
+
+**What would change it:** a law amendment clarifying publication scope or offer
+revocation; an actual offer with narrower terms; or evidence that a proposed
+revision falls outside the citation relied on. A real case may show the
+worksheet asks for evidence that does not help the decision; simplify it then.
+
+**Whose decision it is:** the responsible human chooses our proposed activity;
+the external owners speak for an offer of their work; the law's custodian
+settles amendments. This project supplies the assessment and changes none of
+those roles.
+
+## S6 — deciding whether private investigation should continue after a stop request
+
+**The situation:** the amendment of 2026-09-18 replaced the earlier full-stop
+rule with Law 10.2's end to public reporting/contact and Law 10.3's permission
+for eligible private investigation. No pursuit or stop request is represented
+in the reviewed register. The live question is our position on that change,
+not the disposition of an invented complaint.
+
+**Status:** **open**, 2026-09-20. Conditional support and a recommendation for
+case handling; no human decision to continue a pursuit is recorded here.
+
+**Our stance:** comply with an actual stop request by ending public reporting
+and further contact without argument. Private examination of eligible work
+can remain worthwhile, for example to understand a result our own tools rely
+on. Before choosing it, recommend that the responsible person record the
+bounded question, expected benefit, current Law 9 basis, handling of private
+material and closing condition. The law permits continuation; these reasons
+would explain why we chose it. Without a defensible bounded purpose, our advice
+is to end the work rather than continue by habit.
+
+Keep the states separate: reporting/contact may have stopped while an
+investigation remains active. Retain the required declaration while work
+continues, and keep confidential supporting evidence outside public artifacts.
+If declaration and confidentiality cannot both be satisfied, seek a human
+resolution or end the work; privacy is not an exemption from declaring it.
+Closure records the declared end condition or the person's decision to stop.
+
+**What we will not do:** say that work ended when only contact ended; route an
+unwanted message through another account or person; publish private findings
+through a report, public commit or CI log; or infer from Law 10.3 that withdrawn
+or out-of-scope access remains authorized. A public-interest conflict with the
+stop rule is a question for the law's custodian, not an unwritten exception we
+can exercise.
+
+**What it rests on:** current Law 10, its
+[amendment](https://github.com/ajreynol/kanon/commit/f2262444e2d9dafa823820103fdaafac7252500a),
+zetesis's [assessment](../zetesis/docs/laws-2026-09-20.md#law-10-distinguish-stopping-contact-from-stopping-work)
+and F8. The [case worksheet](docs/law-review-2026-09-20.md#a-reusable-record-for-a-real-decision)
+records these distinct decisions without changing the authoritative register's
+format or establishing a new approval gate.
+
+**What would change it:** a changed law, loss of the Law 9 basis, evidence of
+burdens or leakage that defeats the case for continuation, or fulfillment of
+the declared closing condition. Experience from an actual case would be more
+valuable than another hypothetical endorsement.
+
+**Whose decision it is:** a person decides and declares a pursuit. The target's
+maintainers decide whether to request an end to reporting and contact; that
+request is honored. Our responsible person decides whether eligible private
+work remains justified, within the current commitments. Martyria records the
+advice and evidence and does not take the decision for them.

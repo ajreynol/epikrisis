@@ -1,174 +1,112 @@
 # martyria
 
-**Eunoia listing:** unadvertised
+**What should we do in this particular situation, and what can be shown about
+our conduct?** Martyria assembles evidence and a position the maintainer can
+use, drawing its general reasoning from [zetesis](../zetesis/README.md).
 
-**Handoff, 2026-09-17:** this project moved from kanon to epikrisis in
-`fbde388`, with its sibling [`../zetesis/`](../zetesis/README.md). It had moved
-from anoieu to kanon on 2026-09-15 in `7eb9973`. Earlier observations below
-retain their original context and dates: where a page says *this repository*, it
-means the one that held the project when the entry was written.
+**Footing:** `unadvertised-child` — the cases and positions are exploratory
+self-assessments, not credentials for the parent.
 
-A **child project** under kanon's [`docs/policy.md`](https://github.com/ajreynol/kanon/blob/main/docs/policy.md). Started by a
-human, read-only, unadvertised, and not part of what this repository ships.
-Deleting this directory changes nothing anywhere else.
+## Goals, in order
 
-## The name
+1. Review a concrete decision against the current commitments. Start with
+   [the worked Laws 9 and 10 review](docs/law-review-2026-09-20.md): what the
+   existing register establishes, what it does not, and what a future
+   investigation would need to record.
+2. Keep a position with its evidence, owner and conditions for revision in
+   [stances.md](stances.md). The current recommendations are S5 on external
+   research eligibility and S6 on investigations and stop requests.
+3. Record what happened, including counter-cases, in
+   [witnessed.md](witnessed.md), and answer complaints in
+   [reports.md](reports.md). A recommended action is not evidence it happened.
 
-*μαρτυρία — testimony; the evidence a witness gives.* The word names what this
-project deals in. It does not reason about what is good; it takes a situation
-that is actually in front of us, assembles what can be **shown** about it, and
-reaches a stance somebody can act on. A claim about one's own conduct is worth
-very little; an artifact somebody else can check is worth something, and
-gathering those is most of the work.
+**Wishue:** a case in which a review demonstrably changes our conduct before a
+mistake, with evidence beyond our own retrospective account. No such result is
+claimed for this refresh.
 
-**The project and one entry in its register share the word, deliberately.** A
-single dated, contradictable piece of evidence about conduct *is* a martyria,
-and this directory is the engine that collects them and deliberates from them.
-That is a part-and-whole relationship rather than an ambiguity, and it is said
-here because a previous name for this family was ambiguous in exactly the way
-that matters.
+## Out of scope
 
-## The question
+- Deriving general ethical principles; that is zetesis's inquiry.
+- Deciding for external maintainers, grading people or certifying ourselves.
+- Sending messages, filing external reports or opening an investigation on its
+  own initiative. Human decisions and the parent's reporting discipline govern
+  those actions.
+- Treating a review as a mandatory gate, or a permission in the laws as an
+  instruction to use it.
+- Storing confidential investigation material in this public directory.
+  Unadvertised work is still public when committed and published.
 
-**What should we do about this particular situation, and what can be shown about
-how we behaved in it?** One situation per entry, each ending in a stance
-somebody can act on or an explicit deferral saying what would settle it.
+## What it delivers and who maintains it
 
-## Its sibling, and the line between them
-
-[`../zetesis/`](../zetesis/README.md) is the **general** inquiry: what standard
-this ecosystem is held to, taken from work done outside rather than derived
-here, and the structural gaps that stop our claims being checkable at all. It
-asks questions that would still be interesting if no situation had ever arisen,
-and it decides nothing.
-
-**This project is the other half and only the other half.** It is the actionable
-one. It derives no general principles — where an entry needs one it **takes it
-from zetesis and cites it**, or records that none exists, which is a finding for
-zetesis rather than a gap to paper over here.
-
-The two-way test. A question that stops mattering the moment somebody decides
-belongs here. A question that would still matter if nobody ever decided belongs
-next door.
-
-## What it keeps
-
-| file | what it is |
+| Artifact | Consumer and use |
 | --- | --- |
-| [`stances.md`](stances.md) | one live situation per entry, each ending in something somebody can act on |
-| [`witnessed.md`](witnessed.md) | the evidence a stance rests on: testimony declared, cases read out of artifacts, and counter-cases — the occasions a cost was available and not paid |
-| [`case-cvc5-12891.md`](case-cvc5-12891.md) | a self-assessment of our own conduct as the party making a request of somebody else's project |
+| [Worked review and reusable case record](docs/law-review-2026-09-20.md) | The maintainer: examine eligibility, authorization, stopping and closure evidence before deciding. |
+| [Stances](stances.md) | The person making a decision: a recommendation or historical decision, with its basis and revision conditions. |
+| [Witnessed conduct](witnessed.md) | Readers of our record: dated testimony, cases and counter-cases with explicit evidential limits. |
+| [Reports against us](reports.md) | The maintainer handling a complaint: record the claimed breach, answer and settling evidence. |
+| [cvc5 request self-assessment](case-cvc5-12891.md) | A historical worked example of assessing our own conduct toward another project. |
+| [Documentation index](docs/README.md) | Returning readers: locate the current review. |
+
+Epikrisis's maintainer owns these records. Agents may prepare them under human
+direction. Update a case when its evidence or governing commitments change;
+retain historical decisions with dated corrections instead of rewriting them
+as though today's position had always held.
+
+**Why epikrisis is its home.** The parent's repository histories provide
+evidence, zetesis supplies the general assessment, and this project connects
+them to a decision. Its interfaces are these Markdown artifacts and links to
+zetesis; no parent command imports it or uses its schedule, and no CI job runs
+its legacy program. Other readers can use the artifacts without a new service
+or a separate repository.
+
+Kanon's [laws](https://github.com/ajreynol/kanon/blob/main/docs/laws.md),
+[policy](https://github.com/ajreynol/kanon/blob/main/docs/policy.md) and
+[vision](https://github.com/ajreynol/kanon/blob/main/docs/vision.md) remain the
+authorities within their stated scope. The reviewed role register assigns
+martyria no special role. Housing it in epikrisis gives it no judicial power
+or independence from their shared maintainer.
 
 ## Standing permission to observe
 
-**Granted by the maintainer, 2026-09-02: this project may examine what we are
-doing, silently and without announcing it.** No session has to be told it is
-being read, and nothing here asks permission per occasion.
+The maintainer's grant of 2026-09-02 permits reading ecosystem artifacts and
+recording observations without announcing each reading. It does not authorize
+outward action or turn an account of artifacts into a judgement of people.
 
-**What that permits.** Reading any tree, any history, any correspondence in this
-ecosystem, and recording what it finds in the registers here under the rules
-those pages already state — evidence with coordinates, costs named, and the
-overclaim each entry invites written down beside it.
+**That grant is bounded by the current laws.** An external tool is not made
+internal by listing it. Law 9 governs external inspection; deliberately
+searching for its defects also requires the human decision and declaration in
+Law 10.1. Access to a neighbouring checkout, correspondence or unpublished
+material does not supply either. Record the evidence needed for the case;
+do not reproduce confidential correspondence or unnecessary personal data in
+the public register. Silence per reading does not establish anyone else's
+consent, and the grant is not permission to monitor people.
 
-**What it does not permit, and the grant is worth less without these.** It does
-not permit *acting*: nothing is sent, replied to, published or filed as a
-consequence of observing, and a person carries anything that leaves. It does not
-permit **judging people** — the unit is the artifact, and a register of conduct
-is one careless step from a performance review of whoever appears in the log.
-And it does not permit an entry that flatters without one that does not: the
-counter-case rule holds for anything found this way, and silent observation that
-only ever produced good news would be the clearest possible sign the grant was
-being misused.
+## The former sleep mechanism
 
-**Why silence rather than notice.** Observation announced in advance changes
-what it observes, and the conduct worth recording is the conduct nobody was
-performing. The cost is that the observed party cannot object at the time, which
-is why the grant is written down here, in public, rather than held informally —
-**being silent per occasion and loud about the arrangement** is the only version
-of this that stays defensible.
+[sleep.py](sleep.py) and [schedule.json](schedule.json) survive here as legacy
+artifacts. **The ecosystem protocol was retired on 2026-09-17 and INST-1 was
+withdrawn**, as recorded in
+[kanon's history](https://github.com/ajreynol/kanon/blob/8aa8311ae583ef726ed1e346c713e4b02d44d6b0/docs/history.md#proto-18-was-retired-and-the-sleep-machinery-deleted--2026-09-17).
+There is no current ecosystem duty to run this program or to observe its window.
+S3 carries the correction; zetesis's F6 retains the unresolved question about
+its defaults. The files are retained for that evidence, not offered as a
+current service. They must not run in CI.
 
-## What this project does not do
+The earlier charter argued that shared usefulness required graduation. The
+current child-project policy permits shared tools and artifacts, so that
+reason no longer holds. Reintroducing this particular mechanism would still
+need a purpose and a human decision; changing the child policy did not revive
+the withdrawn protocol.
 
-- **General ethics research.** That is zetesis's, and it is out of scope here
-  even where an entry would benefit from it.
-- **Acting.** Nothing here sends a message, replies to anybody, opens or closes
-  anything, or commits this ecosystem to a course outward. A stance is what we
-  would do and what we would say if asked; a person does the doing.
-- **Deciding for anybody else.** A stance about another project's tree is a
-  statement about *our* conduct toward it, never a recommendation to them.
-- **Certifying.** No badge, no score, no verdict on anybody, including us. A
-  register of one's own good conduct is the easiest self-serving document there
-  is, and [`witnessed.md`](witnessed.md) carries the rules that keep it from
-  becoming one.
-- **Speaking in public for the repository that holds it.** Its output is
-  internal until a person carries it.
+## History and name
 
-## The one mechanism it maintains
+*μαρτυρία* means testimony or a witness's evidence. The records distinguish
+what someone declared from what an artifact shows, and neither is a credential.
 
-**The sleep protocol**, [`PROTO-18`](https://github.com/ajreynol/kanon/blob/main/docs/protocols.md), and the schedule
-behind it. That makes this the only ethics project here that ships a program
-rather than a page, and it is worth saying why the program landed in the
-*actionable* half rather than the general one: the question *should an agent
-tell a person to stop working* belongs to [zetesis](../zetesis/README.md) and is
-open there. **What belongs here is that a specific person is working specific
-hours and something should say so.** One situation, one artifact, acted on.
+Started by the maintainer on 2026-09-02 in anoieu, held in kanon from
+2026-09-15, and moved to epikrisis on 2026-09-17 in `fbde388`. Earlier entries
+retain their original context: *this repository* means the host at the time.
 
-| file | what it is |
-| --- | --- |
-| [`sleep.py`](sleep.py) | reads the clock and the schedule; prints one sentence and an exit code. Never run in CI |
-| [`schedule.json`](schedule.json) | the human's window, their breaks, and the date it was set |
-
-**The ceiling of ten hours a day is in the code and not in the file.** A limit
-the human can raise from inside the session it is limiting is not a limit, and
-putting it where changing it is a commit rather than an edit is the whole of the
-enforcement — which is to say there is almost none, deliberately. The tool can
-be ignored, the file can be rewritten, and neither is a defect. **What it buys
-is that moving the line leaves a mark.** The human-facing half is kanon's
-[`INST-1`](https://github.com/ajreynol/kanon/blob/main/docs/maintenance.md).
-
-### It is an island here, and the break it used to carry is now across a repository boundary
-
-**A child project is normally an island: nothing outside it names it, and
-deleting the directory changes nothing anywhere else.** In this repository that
-holds again. Nothing in epikrisis reads the schedule, imports `sleep.py`, or
-names this directory in code, on the front page or in the documentation index,
-and deleting it would change nothing that runs here.
-
-**It was not an island in kanon, and the move is what ended that.** There the
-mechanism was named by `scripts/ecosystem/ecosystem.py`, which read the schedule
-so the ecosystem's health summary could show where the human stands. That
-reference was always soft — it asked for the mechanism and carried on without
-it, losing one row and reporting it as unknown. **The move is the strongest
-form of that fallback being exercised:** kanon's script looks for the mechanism
-in its own tree and no longer finds it. Whether it is re-pointed at this address
-or left to report unknown is kanon's to decide, and this directory may not
-decide it from outside.
-
-**One thing a grep will find here, and it is not a dependency.** The evidence
-under `runs/` names `tools/martyria` — that is this analyzer's record of
-*anoieu's* tree as it stood on 2026-09-01, written before the project moved
-anywhere. It refers to the directory's former address, not to this one: data
-about a history rather than a reference to this charter.
-
-**And it is a sign this should graduate.** A mechanism the whole ecosystem is
-supposed to honour does not belong in a read-only child project, for the same
-reason kanon's `tools/stathmos` says it belongs elsewhere: a thing others depend
-on should live somewhere they may depend on it. **The move has made that
-concrete rather than theoretical** — `PROTO-18` binds every member, and it is
-now maintained in a tree no member reads. **What stays here in either case is
-the argument** — the stance, the ceiling, and the reasoning for both. What moves
-is the program.
-
-## Status
-
-**Started 2026-09-02**, by the maintainer, at their explicit instruction — the
-only way one of these may begin. Held in anoieu, in kanon from 2026-09-15, and
-here from 2026-09-17.
-
-Four stances: `S1`, how to respond to an unsolicited pull request that arrived
-at the project this ecosystem serves; `S2`, offering this ecosystem's history as
-training data; `S3`, the working window; and `S4`, why handing the presidency on
-is the right thing. Plus one mechanism, the sleep protocol, which is the first
-thing this project maintains rather than merely records. The register behind
-them holds four testimonies, four cases and two counter-cases; `S1` rests on
-`M1` and `M3`.
+**Refreshed 2026-09-20 at the maintainer's request.** S5 and S6 are reasoned
+recommendations, not records of a human adoption or an external investigation.
+The worked review is useful now; operational experience with it remains absent.

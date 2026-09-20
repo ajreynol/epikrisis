@@ -1,20 +1,20 @@
 # Reports against us
 
 **Where a claim that this ecosystem violated something is recorded, answered and
-settled.** Empty today. It exists before there is anything in it, deliberately:
+settled.** No reports recorded as of the 2026-09-20 refresh. That establishes
+neither the absence of complaints elsewhere nor compliance. It exists before
+there is anything in it, deliberately:
 an invitation with no register behind it is a gesture, and the first report
 should land somewhere that already has a shape rather than somewhere improvised
 in the moment it is least convenient.
 
 ## Why this is not the findings ledger
 
-The ledger in anoieu's [`docs/reports/`](https://github.com/ajreynol/anoieu/blob/main/docs/reports/reports.md) carries
-defects **we** found in **somebody else's** files. This is the other direction
-and it has never had a channel. That gap is already written down as one:
-kanon's [`docs/protocols.md`](https://github.com/ajreynol/kanon/blob/main/docs/protocols.md) records that findings do
-not all come from our checks, that some will come from a project telling us
-something is wrong with our own record, and that those have no row to hang off.
-This is the row.
+The findings workflow sends defects we found in somebody else's files through
+the parent's reporting discipline. This register records the other direction:
+a claim against our own conduct. Its original motivation on 2026-09-02 was
+the absence of a place to record such claims. Keeping this file supplies that
+place; it does not establish that an external reporting channel is monitored.
 
 ## What may be reported, and the bound is the honest part
 
@@ -22,13 +22,20 @@ This is the row.
 guard rails, a stated position, a rule in a register — anything a reporter can
 point at, together with the place we broke it.
 
-**Not a violation of ethics in general**, and the reason is not modesty.
-[`../zetesis/`](../zetesis/README.md) has not yet taken a standard from outside;
-until it has, this ecosystem has no general standard to be measured against, and
-inviting reports against one would be inviting an argument about values in which
-we would be both party and judge. **The bound is what makes the invitation
-real:** you do not have to persuade us of anything, only show us a rule of ours
-and a place it did not hold.
+**Not a certification against ethics in general.** Zetesis has begun a
+[limited external reading](../zetesis/docs/laws-2026-09-20.md#a-first-external-reference-with-a-narrow-scope),
+but the ecosystem has not thereby adopted a general ethical standard. Keep a
+reported breach of a written commitment distinct from a criticism of that
+commitment. Both deserve consideration; only the first can be settled here by
+showing the rule and where it did not hold.
+
+The current Laws 9 and 10 are among those written commitments. For a report
+about external inspection or a stop request, preserve which law revision
+applied and distinguish investigation from reporting/contact. A stop request
+does not wait for adjudication as a complaint before Law 10.2 applies. Do not
+copy private correspondence or confidential investigation evidence into this
+public register; record only what may safely be public and state the resulting
+limits on verification.
 
 **And a report is a bug.** That is the whole framing. It gets an id, a state and
 a settling artifact, it is answered rather than defended, and it is not closed
@@ -62,5 +69,7 @@ Each entry carries the same six fields, in the same order:
 
 ---
 
-*No reports. The invitation is [`D18`](https://github.com/ajreynol/kanon/blob/main/docs/discussion.md) and it has been
-open since 2026-09-02.*
+*No reports recorded. The original invitation was D18 in the host's discussion
+channel on 2026-09-02; its continued availability has not been re-established.
+This file is a record, not a monitored intake service. External correspondence
+uses the parent's existing channels when a person authorizes it.*
