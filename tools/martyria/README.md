@@ -124,4 +124,5 @@ retain their original context: *this repository* means the host at the time.
 recommendations, not records of a human adoption or an external investigation.
 The later apodeixis and pursuit reviews apply those questions to concrete
 records. No new experiment, investigation or external contact was performed
-by the reviews, and the proposed member policy remains for the law custodian.
+by the reviews. Kanon adopted a shorter member-investigation law the same day;
+S8 records the difference.

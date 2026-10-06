@@ -120,7 +120,13 @@
       "proposed",
       "parent"
     ],
-    "note": "the register is in kanon's tree and its git history is the status-transition record. It was created there on 2026-09-15 by the governance handoff, so its history in this tree begins then and every transition before that date is not readable here."
+    "earlier": [
+      {
+        "source": "anoieu",
+        "path": "tools/ecosystem.json"
+      }
+    ],
+    "note": "the register is in kanon's tree and its git history is the status-transition record. It was created there on 2026-09-15 by the governance handoff; the revisions before that are anoieu's tools/ecosystem.json, read first as `earlier` so that the move is one transition rather than a second founding."
   },
   "prose_is_product": [
     "anoieu",

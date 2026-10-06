@@ -313,7 +313,7 @@ correction gets more expensive every stretch and never gets cheaper.**
 
   > **Overtaken on 2026-09-16, and this stance was right to worry.** The role
   > `R30` was widened from mediating the report card to writing it, and the page
-  > moved to kanon's [`tools/stathmos/report-card.md`](https://github.com/ajreynol/kanon/blob/main/tools/stathmos/report-card.md) — which
+  > moved to kanon's [`tools/stathmos/report-card.md`](https://github.com/ajreynol/kanon/blob/main/tools/stathmos/docs/report-card.md) — which
   > is a child project of the repository currently holding the office. **The
   > grading of everybody now sits in the tree of the party being graded**, which
   > is the exact arrangement this bullet refused. It is recorded here rather
@@ -443,13 +443,21 @@ advice and evidence and does not take the decision for them.
 
 **The situation:** the maintainer asked martyria to assess eudaimonia's
 apodeixis and its lack of progress on 2026-09-20. The
-[assessment in epikrisis-D8](../../../docs/discussion.md#d8--record-what-resolves-apodeixiss-pause)
+[assessment in epikrisis-D8](https://github.com/ajreynol/epikrisis/blob/1f359e3ff8f9c88d8312e33362c3c27271aa32ff/docs/discussion.md#d8--record-what-resolves-apodeixiss-pause)
 records five commits, six
 Markdown files and `.gitignore`, with no tracked rendering, run or finding.
 The project declares a collaboration gate that has not opened.
 
-**Status:** **open**, 2026-09-20. Assessment completed; the project's
-continuation, revision or retirement remains its maintainer's decision.
+**Status:** **decided**, 2026-10-06. The requested disposition is recorded:
+eudaimonia's
+[charter](https://github.com/ajreynol/eudaimonia/blob/1abe18131b40d334aab42ab062c9778bbc85823b/tools/apodeixis/README.md#the-state-of-the-ask-and-when-this-is-revisited)
+records continuation, says no dated ask appears on its record, and revisits
+the question when an ask is answered, when noesis question 7 needs the second
+calculus, or by **2026-12-01**. Its answer,
+[eudaimonia-D20](https://github.com/ajreynol/eudaimonia/blob/1abe18131b40d334aab42ab062c9778bbc85823b/docs/discussion.md#d20--epikrisis-d8-apodeixiss-disposition-is-continuation-with-a-date-on-it),
+also removes the grade that could blame the calculus and records the source of
+future external material. The gate is unchanged and nothing has run. Open this
+entry again if that date passes with nothing recorded.
 
 **Our stance:** this is an actual ethical boundary around external research
 inputs, but no recorded experiment establishes an external defect pursuit.
@@ -485,14 +493,22 @@ experiment or the external material.
 **The situation:** on 2026-09-20 the maintainer identified anoieu's and
 dokimasia's bug-reporting work as dioktes and proposed that EO members accept
 such investigation through membership. The
-[evidence and amendment draft in epikrisis-D7](../../../docs/discussion.md#d7--make-internal-public-investigation-an-explicit-membership-term)
+[evidence and amendment draft in epikrisis-D7](https://github.com/ajreynol/epikrisis/blob/1f359e3ff8f9c88d8312e33362c3c27271aa32ff/docs/discussion.md#d7--make-internal-public-investigation-an-explicit-membership-term)
 identifies four
 supported pursuer/subject relationships and a register that cannot represent
 any of them under its current outsider-only check.
 
-**Status:** **open**, 2026-09-20. The requested policy draft is complete; the
-maintainer selected its stop-request rule, but the shared law is not amended
-by this local record.
+**Status:** **decided**, 2026-09-20, by kanon, read 2026-10-06. Kanon's
+[LAW 10](https://github.com/ajreynol/kanon/blob/1d1bba769d437fab3a1d5bfe6a8eebd030857346/docs/laws.md#law-10--investigations-declaring-conducting-and-ending-one)
+now has a 10.4 for members, extends 10.1 to foundations, candidates and
+associates on Law 9's evidence, and requires each investigation to be declared
+with its basis, scope, dates, closing condition and separate investigation
+and reporting states. The register's `_pursuits` list records the four
+relationships named below, among others. The adopted 10.4 is shorter than
+the draft: it omits the draft's clauses on correcting the record, access
+credentials and retaliation, and requires reconsideration rather than
+reassessment when a member changes footing. Those omissions are kanon's
+choice; this entry does not treat the draft as law.
 
 **Our stance:** support an explicit Law 10.4 stating that any Eunoia member
 is subject to internal public investigation of its work and commitments,

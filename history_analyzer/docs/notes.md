@@ -78,8 +78,8 @@ condition the matcher is least able to survive. Evidence:
 
 ## `budget` is in breach, in two places
 
-**1519 lines of tool against a published limit of 1500**, re-derived with
-`python3 history_analyzer/bin/epikrisis budget` on 2026-09-17. The prose half is not in breach;
+**1546 lines of tool against a published limit of 1500**, re-derived with
+`python3 history_analyzer/bin/epikrisis budget` on 2026-10-06. The prose half is not in breach;
 that command prints both numbers and is the only place either should be read
 from, since a figure copied into prose is one more thing to go stale.
 
@@ -96,7 +96,8 @@ detector against reading a register that has moved out of the tree it is pinned
 in — a defect of the same family as the first finding on this page, and one that
 was live. The alternative was to leave a silent wrong answer in place to protect
 a line count, which is the trade this page exists to refuse in the other
-direction.
+direction. The same trade was made again on 2026-10-06, when twelve lines let
+the detector read a moved register's earlier address.
 
 **Raising the limit is a person's decision and is not taken here.** No CI job
 covers the budget; `epikrisis selftest` proves the counter can fail, and
@@ -165,21 +166,6 @@ contained a tree that ships data**, and the first one that did produced a
 confidently wrong number rather than an error — the failure mode this project
 names for itself. `prose_is_product` is a per-subject declaration and cannot
 express *this path is data*, which is the missing expression.
-
-## The inventory detector's history was truncated by the handoff it should record
-
-`detect_inventory` reads `kanon scripts/ecosystem/ecosystem.json`, which was
-**created in that tree on 2026-09-15** by the governance handoff. Its history
-before that date is in anoieu, which the detector does not follow across the
-repository boundary. The visible result in
-`runs/eunoia-ecosystem-s2/2026-09-18/`: 22 revisions read, **29 `listed`
-candidates all dated 2026-09-15 carrying `at_inventory_start: true`, and only 3
-`joined` candidates in a ten-member ecosystem.** The seven earlier members
-appear to have arrived on one afternoon.
-
-The register itself carries the repair: each member's `joined` field names the
-repository and commit that held the policy when it joined, precisely because the
-policy has moved once and is expected to move again. Nothing reads that field.
 
 ## The governance detector reached three of kanon's fourteen documents
 

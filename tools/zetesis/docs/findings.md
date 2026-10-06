@@ -36,8 +36,9 @@ that are appended to and never rewritten. **It keeps no account of its inputs.**
 The prompts a person actually typed, turn by turn, are not tracked and never
 were.
 
-**Evidence:** kanon's [`docs/protocols.md`](https://github.com/ajreynol/kanon/blob/main/docs/protocols.md) already
-concedes it, in the sequence describing how a tool starts: *a person points it
+**Evidence:** the shared policy, as anoieu kept it
+[before 2026-09-14](https://github.com/ajreynol/anoieu/blob/62e70ac380f43b2227e5adf4c8db2fad2ca53b84/docs/policy.md#how-a-new-tool-usually-starts),
+already conceded it, in the sequence describing how a tool starts: *a person points it
 in a direction, with whatever prompts that takes. This step is invisible
 afterwards — it leaves no artifact — which is worth remembering when reading the
 result.* The templates under `prompts/` are drift-checked against the
@@ -143,7 +144,7 @@ X3 remain a small, self-selected record.
 **What:** every register in this family records what the *tools* did. The
 person directing them appears only where their action is entangled with an
 agent's. The mid-stream commit noted in
-kanon's [`docs/protocols.md`](https://github.com/ajreynol/kanon/blob/main/docs/protocols.md) is the first fault recorded
+kanon's [`docs/protocols.md`](https://github.com/ajreynol/kanon/blob/f2262444e2d9dafa823820103fdaafac7252500a/docs/protocols.md) is the first fault recorded
 here that is **purely the prompter's**, and it went into a maintenance page
 rather than into any register of conduct — because no register has a slot for
 it.

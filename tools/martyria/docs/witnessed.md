@@ -217,7 +217,7 @@ underlying campaigns.
 
 **Why it bears on our conduct:** it prevents an empty `dioktes` register from
 being mistaken for absence of actual pursuit. The
-[review in epikrisis-D7](../../../docs/discussion.md#d7--make-internal-public-investigation-an-explicit-membership-term)
+[review in epikrisis-D7](https://github.com/ajreynol/epikrisis/blob/1f359e3ff8f9c88d8312e33362c3c27271aa32ff/docs/discussion.md#d7--make-internal-public-investigation-an-explicit-membership-term)
 independently identifies target
 configurations and recorded reporting episodes for anoieu → cvc5/ethos/logos
 and dokimasia → cvc5. It does not infer every possible pairing from the
@@ -231,6 +231,8 @@ condition omitted from the statement.
 
 **State:** **standing**, 2026-09-20. The policy proposal and S8 record the
 requested direction; the authoritative register has not been changed here.
+*Amended 2026-10-06:* kanon has since declared these relationships in its
+register's `_pursuits` list, dated 2026-09-20; see S8.
 
 ## Cases
 

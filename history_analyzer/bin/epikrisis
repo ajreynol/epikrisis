@@ -646,30 +646,39 @@ def detect_inventory(corpus, frm, inv):
     read, which is the whole of the argument in the topic this detector came
     from.
     """
-    repo = os.path.join(frm, inv["source"])
-    path = inv["path"]
     track = inv.get("track", ["status"])
-    src = next((x for x in corpus["sources"] if x["id"] == inv["source"]), None)
-    if not src:
-        raise SystemExit(f"epikrisis: the inventory is in {inv['source']}, a "
-                         "source this subject does not read, so it has no pin")
-    verify_pin(repo, src)
-    # A register that has moved to another repository still has its whole
-    # history here, and reading that reports the last state it held in this
-    # tree as the arrangement's current one -- confidently, and wrong.
-    if not git_ok(repo, "cat-file", "-e", f"{src['commit']}:{path}")[0]:
-        raise SystemExit(f"epikrisis: {inv['source']}:{path} is not at the pin; "
-                         "the inventory has moved and this run cannot see it")
-    revs = git(repo, "log", "--reverse", "--format=%H %ad", "--date=short",
-               src["commit"], "--", path).splitlines()
+
+    def address(source, path, current):
+        src = next((x for x in corpus["sources"] if x["id"] == source), None)
+        if not src:
+            raise SystemExit(f"epikrisis: the inventory is in {source}, a "
+                             "source this subject does not read, so it has no pin")
+        repo = os.path.join(frm, source)
+        verify_pin(repo, src)
+        # A register that has moved to another repository still has its whole
+        # history here, and reading that reports the last state it held in this
+        # tree as the arrangement's current one -- confidently, and wrong.
+        if current and not git_ok(repo, "cat-file", "-e", f"{src['commit']}:{path}")[0]:
+            raise SystemExit(f"epikrisis: {source}:{path} is not at the pin; "
+                             "the inventory has moved and this run cannot see it")
+        revs = git(repo, "log", "--reverse", "--format=%H %ad", "--date=short",
+                   src["commit"], "--", path).splitlines()
+        if not revs:
+            raise SystemExit(f"epikrisis: {source}:{path} has no history at the pin")
+        return [(repo, source, path, current) + tuple(r.split()) for r in revs]
+
+    # Reading only the new address reports a move as a second founding, so each
+    # `earlier` address, oldest first, is read before it up to its own pin.
+    revs = [r for e in inv.get("earlier", [])
+            for r in address(e["source"], e["path"], False)]
+    revs += address(inv["source"], inv["path"], True)
     first_commit = {s["id"]: s["first_commit"] for s in corpus["sources"]}
-    ev, k, unreadable = [], 0, 0
+    ev, k, unreadable, moved = [], 0, 0, 0
     prev = None
-    for line in revs:
-        sha, when = line.split()
+    for repo, source, path, current, sha, when in revs:
         ok, blob = git_ok(repo, "show", f"{sha}:{path}")
-        if not ok:
-            unreadable += 1
+        if not ok:  # at an earlier address, the deletion is the move itself
+            moved, unreadable = moved + (not current), unreadable + current
             continue
         try:
             data = json.loads(blob)
@@ -684,7 +693,7 @@ def detect_inventory(corpus, frm, inv):
             k += 1
             ev.append({
                 "id": f"eco-{det}-{k:04d}", "detector": det,
-                "detector_version": 1, "source": inv["source"],
+                "detector_version": 1, "source": source,
                 "at": {"commit": sha, "date": when}, "paths": [path],
                 "measure": dict(measure, tool=name), "evidence": [sha],
                 "selected": None, "reason": None})
@@ -726,7 +735,8 @@ def detect_inventory(corpus, frm, inv):
             if name not in cur:
                 emit("delisted", name, {"was": prev[name].get("status")})
         prev = cur
-    return ev, {"revisions": len(revs), "unreadable": unreadable}
+    return ev, {"revisions": len(revs), "unreadable": unreadable,
+                "addresses": 1 + len(inv.get("earlier", [])), "moved": moved}
 
 
 def detect_relations(corpus, frm, th):
@@ -783,8 +793,10 @@ def cmd_events(a):
     print("  candidates: " + ", ".join(f"{k} {v}" for k, v in sorted(by.items())))
     print(f"  {len(ev)} total. None is selected; selection is stage 5.")
     if inv_stats:
-        print(f"  inventory: {inv_stats['revisions']} revisions read, "
-              f"{inv_stats['unreadable']} unreadable")
+        print(f"  inventory: {inv_stats['revisions']} revisions read at "
+              f"{inv_stats['addresses']} address(es), "
+              f"{inv_stats['unreadable']} unreadable, "
+              f"{inv_stats['moved']} deleted by a move")
     named = {e["measure"].get("tool") for e in ev
              if e["detector"] in ("listed", "joined", "status-change", "delisted")}
     declared = {s["id"] for s in corpus["sources"]}

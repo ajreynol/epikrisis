@@ -117,11 +117,16 @@ Three rules, in order of how much they help:
 
 **Status transitions**, read out of a declared inventory file's own history.
 The subject names the file; the detectors are generic over "a record whose
-revisions are the status history".
+revisions are the status history". A register that has moved also names its
+earlier addresses under `earlier`, oldest first. Their revisions are read
+before the current file's, each up to its own source's pin, so the first
+revision after a move is compared with the state the register held where it
+was rather than reported as a second founding. The ecosystem subject reads
+anoieu's `tools/ecosystem.json` this way before kanon's register.
 
 | detector | fires on | emits | known failure mode |
 | --- | --- | --- | --- |
-| `listed` | a tool appearing in the inventory | tool, the status it appeared as | the inventory's first revision is a state, not a transition: everybody present at the start is reported at once, dated to the file's birthday rather than to theirs |
+| `listed` | a tool appearing in the inventory | tool, the status it appeared as | the inventory's first revision is a state, not a transition: everybody present at the start is reported at once, dated to the file's birthday rather than to theirs. A move whose earlier address is not declared repeats this on the day of the move |
 | `joined` | a tool's status becoming full membership | tool, from, to, **days after its own first commit** | it dates the *recording* of a join, not the join. Where the two differ the inventory is late and this cannot tell |
 | `status-change` | any tracked field of an entry changing | tool, field, from, to | it sees a field change and never a reason — a footing corrected, a vocabulary renamed and a decision reversed all have one shape |
 | `delisted` | a tool disappearing from the inventory | tool, the status it held | removal and rename are indistinguishable without a stable key |

@@ -7,7 +7,7 @@ them. There is no target-specific pursuit to approve or close in this review.
 
 **Later on 2026-09-20:** the maintainer identified anoieu's and dokimasia's
 existing defect searches as dioktes. The
-[follow-up review and policy request, epikrisis-D7](../../../docs/discussion.md#d7--make-internal-public-investigation-an-explicit-membership-term)
+[follow-up review and policy request, epikrisis-D7](https://github.com/ajreynol/epikrisis/blob/1f359e3ff8f9c88d8312e33362c3c27271aa32ff/docs/discussion.md#d7--make-internal-public-investigation-an-explicit-membership-term)
 records the
 evidence and why today's outsider-only register does not represent it. The
 empty-register observation here must not be read as absence of real pursuits.
