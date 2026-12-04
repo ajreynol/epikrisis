@@ -129,12 +129,13 @@ class TrackingCoverage(unittest.TestCase):
                                      str(path), "future"], check=True,
                                     capture_output=True, text=True)
         subject = json.loads(result.stdout)
-        self.assertEqual([s["id"] for s in subject["sources"]], ["eunoia", "kanon", "paideia"])
+        self.assertEqual([s["id"] for s in subject["sources"]], ["eunoia", "kanon", "paideia", "pathos"])
         self.assertTrue(all(s["ref"] == "main" for s in subject["sources"]))
         self.assertEqual(subject["_source_list_derived"]["member_count"], 1)
         self.assertEqual(subject["_source_list_derived"]["explicit_inclusions"], [
             {"id": "eunoia", "registered_status": "unlisted"},
-            {"id": "paideia", "registered_status": "unlisted"}])
+            {"id": "paideia", "registered_status": "unlisted"},
+            {"id": "pathos", "registered_status": "unlisted"}])
         self.assertEqual([(s["id"], s["ref"]) for s in subject["tracked_sources"]],
                          [("cvc5", "main"), ("ethos", "main")])
 
@@ -149,12 +150,14 @@ class TrackingCoverage(unittest.TestCase):
             result = subprocess.run(["python3", str(ROOT / "subjects/derive_sources.py"),
                                      str(path), "future"], check=True, capture_output=True, text=True)
         subject = json.loads(result.stdout)
-        self.assertEqual([s["id"] for s in subject["sources"]], ["eunoia", "kanon", "paideia"])
+        self.assertEqual([s["id"] for s in subject["sources"]], ["eunoia", "kanon", "paideia", "pathos"])
         self.assertEqual(subject["_source_list_derived"]["member_count"], 2)
         self.assertEqual(subject["_source_list_derived"]["explicit_inclusions"][1],
                          {"id": "paideia", "registered_status": "candidate"})
         self.assertEqual(next(s["origin"] for s in subject["sources"] if s["id"] == "eunoia"),
                          "https://example.org/eunoia")
+        self.assertEqual(next(s["origin"] for s in subject["sources"] if s["id"] == "pathos"),
+                         "https://github.com/daniel-larraz/pathos")
 
     def test_latest_figure_context_matches_main_branch_manifest(self):
         rd = ROOT / "runs/eunoia-ecosystem-s2/2026-09-18"

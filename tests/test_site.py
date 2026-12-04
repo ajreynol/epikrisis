@@ -116,11 +116,11 @@ class SharedSite(unittest.TestCase):
         self.assertEqual(highlight["stamp"], loc["run"])
         history_pins = {s["id"]: s["commit"] for s in history["sources"] + history["commit_tracking"]["sources"]}
         self.assertEqual(history_pins, {s["id"]: s["commit"] for s in loc["sources"]})
-        self.assertTrue({"eunoia", "paideia"}.issubset(history_pins))
-        self.assertEqual(len(history_pins), 14)
+        self.assertTrue({"eunoia", "paideia", "telos", "kairos", "pathos"}.issubset(history_pins))
+        self.assertEqual(len(history_pins), 17)
         home = (self.out / "index.html").read_text()
         language = (self.out / "loc" / loc["subject"] / loc["run"] / "languages.html").read_text()
-        for name in ("eunoia", "paideia"):
+        for name in ("eunoia", "paideia", "telos", "kairos", "pathos"):
             self.assertIn(history_pins[name], home)
             self.assertIn(f'id="repo-{name}"', language)
         self.assertIn("source_selection", history)

@@ -33,7 +33,8 @@ UNDER_POLICY = {"member", "president"}
 TRACKED = ("cvc5", "ethos")
 # Explicitly requested analysis coverage, independent of registry footing.
 INCLUDED = {"eunoia": "https://github.com/ajreynol/eunoia",
-            "paideia": "https://github.com/ajreynol/paideia"}
+            "paideia": "https://github.com/ajreynol/paideia",
+            "pathos": "https://github.com/daniel-larraz/pathos"}
 
 
 def main():
@@ -60,8 +61,8 @@ def main():
             "register_digest": hashlib.sha256(raw).hexdigest(),
             "explicit_inclusions": [{"id": n, "registered_status": reg.get(n, {}).get("status", "unlisted")}
                                     for n in INCLUDED],
-            "note": ("Members are derived from the committed register; eunoia and "
-                     "paideia are explicitly requested coverage. Analysis inclusion "
+            "note": ("Members are derived from the committed register; eunoia, "
+                     "paideia and pathos are explicitly requested coverage. Analysis inclusion "
                      "does not establish or change a project's ecosystem footing."),
         },
         "sources": [{"id": n, "origin": reg.get(n, {}).get("url") or INCLUDED.get(n, ""),

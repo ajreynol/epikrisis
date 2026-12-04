@@ -80,7 +80,8 @@ formats.
 ## Ecosystem runs and commit tracking
 
 The [current ecosystem subject](subjects/eunoia-ecosystem-s2.json) combines the
-register's members with explicitly requested coverage of **eunoia and paideia**.
+register's members with explicitly requested coverage of **eunoia, paideia and
+pathos**. Eunoia and paideia have since joined; pathos is a registered candidate.
 Analysis inclusion does not assign membership: the selection records each
 requested project's status from the committed register, including an unlisted
 project. For a new ecosystem subject,
@@ -89,11 +90,13 @@ kanon's committed `scripts/ecosystem/ecosystem.json`; its usage is documented in
 the script. The generated subject records the register digest and pins every
 source's `main` branch. New run manifests preserve this selection provenance.
 
-The September 20 census refreshes commit totals, window counts and event/claim
-evidence at verified public main pins. Eunoia and paideia are now registered
-members; the fourteen-repository coverage is unchanged from September 19.
-Its quantitative note compares the two snapshots and complements the earlier
-assessments, which remain attached to their original pins and repository sets.
+The December 4 census closes **Stretch 2** at kanon `1687dc6`, which also opened
+Stretch 3. It refreshes commit totals, window counts and event/claim evidence
+at public main pins read from fresh clones, and adds the new members **telos
+and kairos** and the requested **pathos**, for seventeen repositories.
+Its quantitative note compares it with the September 20 snapshot and
+complements the earlier assessments, which remain attached to their original
+pins and repository sets.
 
 All supplied ecosystem subjects also track **cvc5 and ethos on `main`**. Supply
 full checkouts named `cvc5` and `ethos` alongside the assessed repositories.

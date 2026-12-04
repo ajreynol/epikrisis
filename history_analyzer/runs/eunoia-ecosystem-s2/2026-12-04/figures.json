@@ -1,0 +1,89 @@
+{
+  "_why": "Commit-window counts at the same main-branch pins as corpus.json. Stretch 2 closed at kanon 1687dc6 (2026-12-04T10:50:28-06:00); no pinned repository has a commit after that instant, so Stretch 3 has no commits at these pins and is not drawn. The shared table and charts use this evidence for all seventeen repositories.",
+  "recorded_at": "2026-12-04T16:54:52+00:00",
+  "series": [
+    {
+      "id": "stretch1",
+      "label": "Stretch 1, anoieu's term",
+      "provenance": "counted from pinned Git history",
+      "command": "git rev-list --count --since-as-filter=2026-08-29T00:00:00-05:00 --until=2026-09-15T16:15:45-05:00 <pin>",
+      "note": "Committer timestamps; explicit time zones. The windows do not overlap. Every reachable commit is visited, including history with out-of-order timestamps.",
+      "values": {
+        "aisthesis": 1,
+        "anoieu": 241,
+        "dokimasia": 43,
+        "epikrisis": 23,
+        "eschaton": 0,
+        "eudaimonia": 71,
+        "eunoia": 0,
+        "kairos": 0,
+        "kanon": 20,
+        "koine": 13,
+        "logos": 15,
+        "paideia": 0,
+        "pathos": 0,
+        "tachyon": 12,
+        "telos": 0
+      },
+      "colour": "stretch1"
+    },
+    {
+      "id": "stretch2",
+      "label": "Stretch 2, handoff to December 4 close",
+      "provenance": "counted from pinned Git history",
+      "command": "git rev-list --count --since-as-filter=2026-09-15T16:15:46-05:00 --until=2026-12-04T10:50:28-06:00 <pin>",
+      "note": "Committer timestamps; explicit time zones. The windows do not overlap. Every reachable commit is visited, including history with out-of-order timestamps. The window ends at the committer time of kanon 1687dc6, which closed Stretch 2. A check with --since-as-filter=2026-12-04T10:50:29-06:00 counts 0 at every pin.",
+      "values": {
+        "aisthesis": 11,
+        "anoieu": 49,
+        "dokimasia": 47,
+        "epikrisis": 31,
+        "eschaton": 24,
+        "eudaimonia": 36,
+        "eunoia": 16,
+        "kairos": 41,
+        "kanon": 154,
+        "koine": 55,
+        "logos": 69,
+        "paideia": 18,
+        "pathos": 413,
+        "tachyon": 97,
+        "telos": 215
+      },
+      "colour": "stretch2"
+    }
+  ],
+  "figures": [
+    {
+      "name": "overview",
+      "heading": "Commits across all seventeen repositories",
+      "panels": [
+        "stretch1",
+        "stretch2"
+      ],
+      "include_tracked": true
+    }
+  ],
+  "context": {
+    "repositories": [
+      {
+        "id": "cvc5",
+        "pin": "2bfba151719075879a55ff6b72bb0cc559c16e5b",
+        "ref": "main",
+        "all_time": 14334,
+        "stretch1": 22,
+        "stretch2": 248,
+        "command": "Use the corresponding series command at this pin."
+      },
+      {
+        "id": "ethos",
+        "pin": "1a91efb0ed82ea9819a59a2ef9fd630d81317f1e",
+        "ref": "main",
+        "all_time": 1107,
+        "stretch1": 5,
+        "stretch2": 47,
+        "command": "Use the corresponding series command at this pin."
+      }
+    ]
+  }
+}

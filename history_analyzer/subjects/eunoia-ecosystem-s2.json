@@ -6,9 +6,9 @@
     "from": "kanon scripts/ecosystem/ecosystem.json",
     "rule": "status in {member, president}, plus explicitly requested project coverage",
     "by": "history_analyzer/subjects/derive_sources.py",
-    "count": 12,
-    "member_count": 12,
-    "register_digest": "3a396c877120937efda80f0e1bdf1c5ef7879e0ff10736c43b2c64a43ae58fa6",
+    "count": 15,
+    "member_count": 14,
+    "register_digest": "762d28879fa9a5b11891e0b5e350d9cd3bb862f7e2e66775454341096e1ff03a",
     "explicit_inclusions": [
       {
         "id": "eunoia",
@@ -17,9 +17,13 @@
       {
         "id": "paideia",
         "registered_status": "member"
+      },
+      {
+        "id": "pathos",
+        "registered_status": "candidate"
       }
     ],
-    "note": "Members are derived from the committed register; eunoia and paideia are explicitly requested coverage. Analysis inclusion does not establish or change a project's ecosystem footing."
+    "note": "Members are derived from the committed register; eunoia, paideia and pathos are explicitly requested coverage. Analysis inclusion does not establish or change a project's ecosystem footing."
   },
   "sources": [
     {
@@ -58,6 +62,11 @@
       "ref": "main"
     },
     {
+      "id": "kairos",
+      "origin": "https://github.com/ajreynol/kairos",
+      "ref": "main"
+    },
+    {
       "id": "kanon",
       "origin": "https://github.com/ajreynol/kanon",
       "ref": "main"
@@ -78,8 +87,18 @@
       "ref": "main"
     },
     {
+      "id": "pathos",
+      "origin": "https://github.com/daniel-larraz/pathos",
+      "ref": "main"
+    },
+    {
       "id": "tachyon",
       "origin": "https://github.com/ajreynol/tachyon",
+      "ref": "main"
+    },
+    {
+      "id": "telos",
+      "origin": "https://github.com/ajreynol/telos",
       "ref": "main"
     }
   ],
