@@ -5,6 +5,12 @@ let somebody check it?** Zetesis supplies reasoned assessments of that question
 for the maintainer and for [martyria](../martyria/README.md), which applies them
 to particular decisions.
 
+> **No longer in the register (2026-12-08).** Kanon removed martyria and
+> zetesis from the ecosystem register at kanon `c666d6b`, because most of
+> their work had not changed since September. The files remain in epikrisis,
+> but this project is no longer a registered child or part of the ecosystem.
+> The footing below records how the project stood while it was registered.
+
 **Footing:** `unadvertised-child` — exploratory assessments should not borrow
 the parent's credibility as established results.
 

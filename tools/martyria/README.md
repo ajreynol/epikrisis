@@ -4,6 +4,12 @@
 our conduct?** Martyria assembles evidence and a position the maintainer can
 use, drawing its general reasoning from [zetesis](../zetesis/README.md).
 
+> **No longer in the register (2026-12-08).** Kanon removed martyria and
+> zetesis from the ecosystem register at kanon `c666d6b`, because most of
+> their work had not changed since September. The files remain in epikrisis,
+> but this project is no longer a registered child or part of the ecosystem.
+> The footing below records how the project stood while it was registered.
+
 **Footing:** `unadvertised-child` — the cases and positions are exploratory
 self-assessments, not credentials for the parent.
 

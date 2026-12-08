@@ -19,6 +19,12 @@ repositories and **cvc5 and ethos on `main`**, and identify the commits behind
 their results. The language breakdown
 includes per-repository comparisons and links to the largest files.
 
+Kanon's register changed on 2026-12-08, after the latest runs: aisthesis,
+eschaton and paideia left, and hermeneia became a member. The published
+analyses still reflect the earlier register.
+[The history analyzer guide](history_analyzer/README.md#ecosystem-runs-and-commit-tracking)
+explains what this changes for the next census.
+
 ## Reading the results
 
 History reports are **self-assessments** of the ecosystem that contains this
@@ -46,6 +52,11 @@ and [LOC snapshots](loc_analyzer/runs/README.md) for the committed results and e
 Setup and usage instructions live in the analyzer guides above.
 The [ecosystem report publisher](ecosystem_report/README.md) builds their shared
 public site.
+
+The ethics projects [martyria](tools/martyria/README.md) and
+[zetesis](tools/zetesis/README.md) remain under `tools/`. Kanon removed them from
+the ecosystem register on 2026-12-08, so they are no longer registered child
+projects.
 
 ## The name
 

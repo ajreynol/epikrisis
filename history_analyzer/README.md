@@ -81,7 +81,9 @@ formats.
 
 The [current ecosystem subject](subjects/eunoia-ecosystem-s2.json) combines the
 register's members with explicitly requested coverage of **eunoia, paideia and
-pathos**. Eunoia and paideia have since joined; pathos is a registered candidate.
+pathos**. Eunoia has since joined and pathos is a registered candidate. Paideia
+joined and then left the register on 2026-12-08, so it is now covered only by
+that request.
 Analysis inclusion does not assign membership: the selection records each
 requested project's status from the committed register, including an unlisted
 project. For a new ecosystem subject,
@@ -97,6 +99,15 @@ and kairos** and the requested **pathos**, for seventeen repositories.
 Its quantitative note compares it with the September 20 snapshot and
 complements the earlier assessments, which remain attached to their original
 pins and repository sets.
+
+**The register has changed since that census.** At kanon `c666d6b`
+(2026-12-08), the register no longer lists **aisthesis, eschaton and paideia**.
+The repositories still exist, but they have left the ecosystem. **Hermeneia**,
+which used to be a child of eudaimonia, is now a member. The December 4 run
+stays as it was pinned: it includes the three former members and does not
+include hermeneia. A subject derived from the current register would drop
+aisthesis and eschaton, keep paideia as a requested project, and add
+hermeneia. No such run has been made yet.
 
 All supplied ecosystem subjects also track **cvc5 and ethos on `main`**. Supply
 full checkouts named `cvc5` and `ethos` alongside the assessed repositories.

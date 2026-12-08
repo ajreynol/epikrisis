@@ -72,3 +72,12 @@ documentation at its own recorded commits, following the shared repository layou
 | --- | --- |
 | [`../loc_analyzer/README.md`](../loc_analyzer/README.md) | Counting rules, language percentages, subject configuration, running and checking a census, and publishing alongside history analysis. |
 | [`../loc_analyzer/runs/README.md`](../loc_analyzer/runs/README.md) | The snapshot index, with generated reports, manifests and per-file evidence. |
+
+## Former child projects
+
+[`../tools/martyria/`](../tools/martyria/README.md) and
+[`../tools/zetesis/`](../tools/zetesis/README.md) hold the ethics work that
+moved here on 2026-09-17. Kanon removed both from the ecosystem register on
+2026-12-08 (kanon `c666d6b`). Their files stay here, and each has its own
+documentation index, but they are no longer registered child projects of
+epikrisis.
