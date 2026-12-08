@@ -94,8 +94,12 @@ class SharedSite(unittest.TestCase):
             page = path.read_text()
             self.assertIn("JSON/JSONL", page)
             self.assertNotIn("documentation (.md)", page)
+            # Documentation-only repositories, in the snapshots that still count them.
             for name in ("aisthesis", "eschaton"):
-                self.assertRegex(page, rf'>{name}</a>.*?<td>0</td>')
+                if f">{name}</a>" in page:
+                    self.assertRegex(page, rf'>{name}</a>.*?<td>0</td>')
+        self.assertRegex((self.out / "loc/eunoia-ecosystem/2026-12-04/index.html").read_text(),
+                         r'>aisthesis</a>.*?<td>0</td>')
         for path in self.out.glob("loc/*/*/languages.html"):
             page = path.read_text()
             self.assertIn("% of implementation", page)
@@ -116,11 +120,12 @@ class SharedSite(unittest.TestCase):
         self.assertEqual(highlight["stamp"], loc["run"])
         history_pins = {s["id"]: s["commit"] for s in history["sources"] + history["commit_tracking"]["sources"]}
         self.assertEqual(history_pins, {s["id"]: s["commit"] for s in loc["sources"]})
-        self.assertTrue({"eunoia", "paideia", "telos", "kairos", "pathos"}.issubset(history_pins))
+        self.assertTrue({"eunoia", "paideia", "telos", "kairos", "pathos", "hermeneia", "eikon"}.issubset(history_pins))
+        self.assertFalse({"aisthesis", "eschaton"} & history_pins.keys())
         self.assertEqual(len(history_pins), 17)
         home = (self.out / "index.html").read_text()
         language = (self.out / "loc" / loc["subject"] / loc["run"] / "languages.html").read_text()
-        for name in ("eunoia", "paideia", "telos", "kairos", "pathos"):
+        for name in ("eunoia", "paideia", "telos", "kairos", "pathos", "hermeneia", "eikon"):
             self.assertIn(history_pins[name], home)
             self.assertIn(f'id="repo-{name}"', language)
         self.assertIn("source_selection", history)

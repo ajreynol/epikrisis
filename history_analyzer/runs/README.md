@@ -1,15 +1,16 @@
 # Runs — committed evidence and reports
 
-**Fifteen runs are in this directory and seven of them carry prose.** The rest are
+**Sixteen runs are in this directory and eight of them carry prose.** The rest are
 evidence: a pin, its candidates, and nothing anybody wrote. This page exists
 because the difference is invisible from the directory listing, and opening
-fifteen folders to find the seven with something to read is the cost it removes.
+sixteen folders to find the eight with something to read is the cost it removes.
 
 ## Start here
 
 | what to read | what it is |
 | --- | --- |
-| **[December 4 census — Stretch 2 closed](eunoia-ecosystem-s2/2026-12-04/note.md)** | Seventeen repositories at public main pins, 17,852 commits, and 1,571 commits in Stretch 2, which kanon `1687dc6` closed. Adds the new members telos and kairos and the requested pathos, with matching LOC evidence and changes since September 20. |
+| **[December 8 census — register change and Stretch 3](eunoia-ecosystem-s2/2026-12-08/note.md)** | Seventeen repositories at public main pins after kanon's December 8 register change, 18,170 commits, and 336 commits in Stretch 3's first four days. Adds the new members hermeneia and eikon, keeps paideia by request, and drops aisthesis and eschaton, with matching LOC evidence and changes since December 4. |
+| [December 4 census — Stretch 2 closed](eunoia-ecosystem-s2/2026-12-04/note.md) | Seventeen repositories at public main pins, 17,852 commits, and 1,571 commits in Stretch 2, which kanon `1687dc6` closed. Adds the new members telos and kairos and the requested pathos, with matching LOC evidence and changes since September 20. |
 | [September 20 census — refreshed history and LOC](eunoia-ecosystem-s2/2026-09-20/note.md) | Fourteen repositories at verified public main pins, 16,706 commits, matching LOC evidence, and changes since September 19. Eunoia and paideia are now registered members. |
 | **[September 19 census — eunoia and paideia included](eunoia-ecosystem-s2/2026-09-19/note.md)** | Fourteen repositories, matching history and LOC pins, whole-history and window counts, and refreshed event/claim evidence. A quantitative census; the earlier assessments retain their original scope. |
 | **[Stretch 2 — case study](eunoia-ecosystem-s2/2026-09-18/case-study.md)** | A stress test of the analyzer at the register's full size, with the per-repository commit census for kanon's term, the nine defects the run exposed, five things worth measuring next, and advice. **Not a report**, which is what lets it carry the last two. |
@@ -36,6 +37,7 @@ report exists and `check` has accepted it.
 
 | run | sources | commits | candidates | depth | stages | prose |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
+| `eunoia-ecosystem-s2/2026-12-08` | 15 | 2,698 | 1,981 | 1 | 1–4 | census note |
 | `eunoia-ecosystem-s2/2026-12-04` | 15 | 2,411 | 1,825 | 1 | 1–4 | census note |
 | `eunoia-ecosystem-s2/2026-09-20` | 12 | 1,545 | 707 | 1 | 1–4 | census note |
 | `eunoia-ecosystem-s2/2026-09-19` | 12 | 1,470 | 655 | 1 | 1–4 | census note |
@@ -73,7 +75,7 @@ for d in history_analyzer/runs/*/*/; do
 done
 ```
 
-Fifteen rows, seven with prose, or this page is stale.
+Sixteen rows, eight with prose, or this page is stale.
 
 ## How a run is presented
 

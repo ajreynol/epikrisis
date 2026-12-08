@@ -32,10 +32,10 @@ import sys
 THEMES = {
     "light": dict(bg="#ffffff", ink="#15181d", ink2="#3e454f", ink3="#6b737f",
                   rule="#d8d8d4", derived="#2470B8", declared="#B5651D",
-                  stretch1="#B5651D", stretch2="#8A4BA0"),
+                  stretch1="#B5651D", stretch2="#8A4BA0", stretch3="#0E8566"),
     "dark":  dict(bg="#0d1117", ink="#e7e9ec", ink2="#b3b9c2", ink3="#848b96",
                   rule="#2c313a", derived="#4694D8", declared="#C07C2E",
-                  stretch1="#C07C2E", stretch2="#A470BC"),
+                  stretch1="#C07C2E", stretch2="#A470BC", stretch3="#3AA585"),
 }
 # Each theme's set passes the lightness band, chroma floor, adjacent-pair CVD
 # separation, the normal-vision floor and contrast against its own surface --

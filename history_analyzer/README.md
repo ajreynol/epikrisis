@@ -92,22 +92,18 @@ kanon's committed `scripts/ecosystem/ecosystem.json`; its usage is documented in
 the script. The generated subject records the register digest and pins every
 source's `main` branch. New run manifests preserve this selection provenance.
 
-The December 4 census closes **Stretch 2** at kanon `1687dc6`, which also opened
-Stretch 3. It refreshes commit totals, window counts and event/claim evidence
-at public main pins read from fresh clones, and adds the new members **telos
-and kairos** and the requested **pathos**, for seventeen repositories.
-Its quantitative note compares it with the September 20 snapshot and
-complements the earlier assessments, which remain attached to their original
-pins and repository sets.
-
-**The register has changed since that census.** At kanon `c666d6b`
-(2026-12-08), the register no longer lists **aisthesis, eschaton and paideia**.
-The repositories still exist, but they have left the ecosystem. **Hermeneia**,
-which used to be a child of eudaimonia, is now a member. The December 4 run
-stays as it was pinned: it includes the three former members and does not
-include hermeneia. A subject derived from the current register would drop
-aisthesis and eschaton, keep paideia as a requested project, and add
-hermeneia. No such run has been made yet.
+The December 8 census follows the register at kanon `0437887`. Since the
+December 4 census, which closed **Stretch 2** at kanon `1687dc6`, **hermeneia**
+(formerly a child of eudaimonia) became a member on December 5, kanon `c666d6b`
+removed **aisthesis, eschaton and paideia** on December 8, and **eikon** was
+listed as a member the same day. The subject was regenerated from that
+register: it drops aisthesis and eschaton, keeps paideia as a requested
+project, and adds hermeneia and eikon, for seventeen repositories with cvc5 and
+ethos. The census refreshes commit totals and event/claim evidence at public
+main pins read from fresh clones, and adds a **Stretch 3 so far** window from
+the `1687dc6` close to each pin. Its quantitative note compares it with the
+December 4 snapshot, which stays as it was pinned, and complements the earlier
+assessments, which remain attached to their original pins and repository sets.
 
 All supplied ecosystem subjects also track **cvc5 and ethos on `main`**. Supply
 full checkouts named `cvc5` and `ethos` alongside the assessed repositories.

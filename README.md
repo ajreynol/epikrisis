@@ -13,17 +13,12 @@ where their recorded accounts differ from the work in their Git histories.
 | [History](https://ajreynol.github.io/epikrisis/history.html) | Commit activity, changes over time, and retrospective reports. | [History analyzer](history_analyzer/README.md) |
 | [Lines of code](https://ajreynol.github.io/epikrisis/loc/) | Repository size, implementation and documentation, and language percentages. | [LOC analyzer](loc_analyzer/README.md) |
 
-Both analyses include the new members **telos and kairos** and the requested
-**pathos**, alongside the ecosystem's other
-repositories and **cvc5 and ethos on `main`**, and identify the commits behind
-their results. The language breakdown
+Both analyses follow kanon's register as of 2026-12-08: they include the new
+members **hermeneia and eikon** and the requested **paideia and pathos**,
+alongside the ecosystem's other repositories and **cvc5 and ethos on `main`**,
+and identify the commits behind their results. Aisthesis and eschaton, which
+left the register that day, are no longer counted. The language breakdown
 includes per-repository comparisons and links to the largest files.
-
-Kanon's register changed on 2026-12-08, after the latest runs: aisthesis,
-eschaton and paideia left, and hermeneia became a member. The published
-analyses still reflect the earlier register.
-[The history analyzer guide](history_analyzer/README.md#ecosystem-runs-and-commit-tracking)
-explains what this changes for the next census.
 
 ## Reading the results
 

@@ -1,0 +1,247 @@
+{
+  "commit_tracking": {
+    "method": "collected with pin",
+    "recorded": "2026-12-08",
+    "sources": [
+      {
+        "commit": "027081b23cde846bca9990056c116aed4aea029d",
+        "commits": 14354,
+        "first_commit": "2009-09-26",
+        "id": "cvc5",
+        "last_commit": "2026-12-08",
+        "origin": "https://github.com/cvc5/cvc5",
+        "ref": "main"
+      },
+      {
+        "commit": "8df3dbe010c72cf060d1b408c1411ef85fb79f57",
+        "commits": 1118,
+        "first_commit": "2023-07-18",
+        "id": "ethos",
+        "last_commit": "2026-12-08",
+        "origin": "https://github.com/cvc5/ethos",
+        "ref": "main"
+      }
+    ]
+  },
+  "date_field": "committer date, --date=short, as git reports it",
+  "detectors_implemented": [
+    "ai-attribution",
+    "message-join",
+    "reversal",
+    "listed",
+    "joined",
+    "status-change",
+    "delisted",
+    "transplant",
+    "birth",
+    "death",
+    "rewrite",
+    "release",
+    "governance",
+    "apparatus",
+    "quiet",
+    "repo-added",
+    "relation"
+  ],
+  "detectors_not_implemented": {
+    "dependency": "needs per-manifest parsing; the demo would only be able to say that a manifest changed, which `governance` already says",
+    "hands": "deleted 2026-09-02, not unwritten. It counted distinct committers per window; `questions.md` asks nothing about people or rates of work, so every candidate it ever produced was dropped. Removing a detector whose output no question can use is what this project says to do before raising a limit"
+  },
+  "exclude": [
+    "deps/",
+    "checkers/",
+    ".lake/"
+  ],
+  "kind": "ecosystem",
+  "not_in_corpus": [
+    "cvc5 and ethos have commit counts and main-branch pins in commit_tracking. They are outside the primary analysis corpus; events, claims and assessments do not cover them. Ethos compiler work on ethosEoc3 is outside the tracked main history.",
+    "child projects are not separate sources. Each is read inside its parent's tree at the parent's pin, so a child that moved between parents appears here as a directory arriving and a directory leaving, and never as one event.",
+    "issue trackers, pull requests and discussion threads, for every source, by design",
+    "anything unpublished, absolutely",
+    "any window. This tool reports over whole histories up to the pin and has no --since. A stretch-scoped figure cannot be derived by this pipeline, which is the limitation recorded as D4."
+  ],
+  "pinned": "2026-12-08",
+  "questions_digest": "39075bf556d8885fa355332ae4203fc1d5b6ef588734ef51112d6bf0f5b75a55",
+  "self": true,
+  "source_selection": {
+    "by": "history_analyzer/subjects/derive_sources.py",
+    "count": 15,
+    "explicit_inclusions": [
+      {
+        "id": "eunoia",
+        "registered_status": "member"
+      },
+      {
+        "id": "paideia",
+        "registered_status": "unlisted"
+      },
+      {
+        "id": "pathos",
+        "registered_status": "candidate"
+      }
+    ],
+    "from": "kanon scripts/ecosystem/ecosystem.json",
+    "member_count": 13,
+    "note": "Members are derived from the committed register; eunoia, paideia and pathos are explicitly requested coverage. Analysis inclusion does not establish or change a project's ecosystem footing.",
+    "register_digest": "638aec75d030d030ee64584f5f1c0096a5d4a4a8be42dcfc8e37a0afd8fb6c73",
+    "rule": "status in {member, president}, plus explicitly requested project coverage"
+  },
+  "sources": [
+    {
+      "commit": "000a841ade1218ec329cc35bf6f6642dc83d2eb5",
+      "commits": 297,
+      "first_commit": "2026-08-29",
+      "id": "anoieu",
+      "last_commit": "2026-12-07",
+      "origin": "https://github.com/ajreynol/anoieu",
+      "ref": "main"
+    },
+    {
+      "commit": "7bd3cc3c253d3f202bde120cbf6d0a55a1f4b46f",
+      "commits": 92,
+      "first_commit": "2026-08-30",
+      "id": "dokimasia",
+      "last_commit": "2026-12-06",
+      "origin": "https://github.com/ajreynol/dokimasia",
+      "ref": "main"
+    },
+    {
+      "commit": "5f7acdb537fbbc5e030e0b69330124729dde36b8",
+      "commits": 31,
+      "first_commit": "2026-12-07",
+      "id": "eikon",
+      "last_commit": "2026-12-08",
+      "origin": "https://github.com/ajreynol/eikon",
+      "ref": "main"
+    },
+    {
+      "commit": "e35a6efe76e68db8d2f372d90bc36c2bac091118",
+      "commits": 56,
+      "first_commit": "2026-09-01",
+      "id": "epikrisis",
+      "last_commit": "2026-12-08",
+      "origin": "https://github.com/ajreynol/epikrisis",
+      "ref": "main"
+    },
+    {
+      "commit": "03a1551f5e428d5a6a66958a7ed85197a3d243a7",
+      "commits": 118,
+      "first_commit": "2026-08-29",
+      "id": "eudaimonia",
+      "last_commit": "2026-12-06",
+      "origin": "https://github.com/ajreynol/eudaimonia",
+      "ref": "main"
+    },
+    {
+      "commit": "75fd0d0f31eeb38dfb684f154aacff9ac204dda6",
+      "commits": 18,
+      "first_commit": "2026-09-19",
+      "id": "eunoia",
+      "last_commit": "2026-12-06",
+      "origin": "https://github.com/ajreynol/eunoia",
+      "ref": "main"
+    },
+    {
+      "commit": "65ec0becd2ca85c795f1da56019a832a6ad9af27",
+      "commits": 53,
+      "first_commit": "2026-09-16",
+      "id": "hermeneia",
+      "last_commit": "2026-12-07",
+      "origin": "https://github.com/ajreynol/hermeneia",
+      "ref": "main"
+    },
+    {
+      "commit": "ddcebdb6d99196e480a17006471779675a5b4d0f",
+      "commits": 57,
+      "first_commit": "2026-11-22",
+      "id": "kairos",
+      "last_commit": "2026-12-07",
+      "origin": "https://github.com/ajreynol/kairos",
+      "ref": "main"
+    },
+    {
+      "commit": "04378876952e5f15a8486fcb0b560cc842188c86",
+      "commits": 190,
+      "first_commit": "2026-09-02",
+      "id": "kanon",
+      "last_commit": "2026-12-08",
+      "origin": "https://github.com/ajreynol/kanon",
+      "ref": "main"
+    },
+    {
+      "commit": "a20a5784818b726d5f83d53ecb158f4558b33868",
+      "commits": 68,
+      "first_commit": "2026-08-31",
+      "id": "koine",
+      "last_commit": "2026-09-28",
+      "origin": "https://github.com/ajreynol/koine",
+      "ref": "main"
+    },
+    {
+      "commit": "7059277d8c70c73d17c835c39574834d587ae569",
+      "commits": 788,
+      "first_commit": "2026-03-03",
+      "id": "logos",
+      "last_commit": "2026-12-08",
+      "origin": "https://github.com/cvc5/logos",
+      "ref": "main"
+    },
+    {
+      "commit": "81991d75fc4db2affa771e75ecee28a6d3932662",
+      "commits": 19,
+      "first_commit": "2026-09-18",
+      "id": "paideia",
+      "last_commit": "2026-12-08",
+      "origin": "https://github.com/ajreynol/paideia",
+      "ref": "main"
+    },
+    {
+      "commit": "ec121ab389c9d3b6775ff1f82ec50f3a2a42a8f5",
+      "commits": 513,
+      "first_commit": "2026-11-13",
+      "id": "pathos",
+      "last_commit": "2026-12-08",
+      "origin": "https://github.com/daniel-larraz/pathos",
+      "ref": "main"
+    },
+    {
+      "commit": "fbd894ac51429cfc8407c18ccba254236f4559e8",
+      "commits": 110,
+      "first_commit": "2026-09-14",
+      "id": "tachyon",
+      "last_commit": "2026-12-06",
+      "origin": "https://github.com/ajreynol/tachyon",
+      "ref": "main"
+    },
+    {
+      "commit": "5857a5d435cd5d29ad40bc5dfc6741141d448bde",
+      "commits": 288,
+      "first_commit": "2026-11-12",
+      "id": "telos",
+      "last_commit": "2026-12-08",
+      "origin": "https://github.com/ajreynol/telos",
+      "ref": "main"
+    }
+  ],
+  "subject": "eunoia-ecosystem-s2",
+  "thresholds": {
+    "ai_min_commits_month": 10,
+    "ai_share_threshold": 0.25,
+    "delta_lag_days": 7,
+    "governance_lines": 40,
+    "join_min_commits_month": 10,
+    "join_none_threshold": 0.5,
+    "min_commits_prefix": 3,
+    "prefix_depth": 1,
+    "quiet_median_multiple": 6.0,
+    "quiet_min_days": 3,
+    "reversal_min_lines": 40,
+    "reversal_window_hours": 24,
+    "rewrite_churn_ratio": 1.0,
+    "rewrite_window_days": 7,
+    "session_gap_minutes": 90,
+    "transplant_min_files": 3
+  },
+  "thresholds_changed_after_events": false,
+  "tool_version": "0.1.0-demo"
+}

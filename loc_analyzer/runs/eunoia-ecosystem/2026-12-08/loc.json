@@ -1,0 +1,404 @@
+{
+  "run": "2026-12-08",
+  "schema_version": 2,
+  "sources": [
+    {
+      "commit": "000a841ade1218ec329cc35bf6f6642dc83d2eb5",
+      "documentation": {
+        "files": 25,
+        "lines": 8809
+      },
+      "id": "anoieu",
+      "implementation": {
+        "files": 173,
+        "lines": 18963
+      },
+      "origin": "https://github.com/ajreynol/anoieu",
+      "ref": "main",
+      "skipped": {
+        "binary": 0,
+        "excluded": 0,
+        "ignored": 35,
+        "submodule": 0,
+        "symlink": 0
+      },
+      "total_lines": 27772,
+      "tracked_entries": 233
+    },
+    {
+      "commit": "027081b23cde846bca9990056c116aed4aea029d",
+      "documentation": {
+        "files": 194,
+        "lines": 16601
+      },
+      "id": "cvc5",
+      "implementation": {
+        "files": 7349,
+        "lines": 1038461
+      },
+      "origin": "https://github.com/cvc5/cvc5",
+      "ref": "main",
+      "skipped": {
+        "binary": 1,
+        "excluded": 0,
+        "ignored": 81,
+        "submodule": 0,
+        "symlink": 0
+      },
+      "total_lines": 1055062,
+      "tracked_entries": 7625
+    },
+    {
+      "commit": "7bd3cc3c253d3f202bde120cbf6d0a55a1f4b46f",
+      "documentation": {
+        "files": 26,
+        "lines": 5573
+      },
+      "id": "dokimasia",
+      "implementation": {
+        "files": 1003,
+        "lines": 21196
+      },
+      "origin": "https://github.com/ajreynol/dokimasia",
+      "ref": "main",
+      "skipped": {
+        "binary": 0,
+        "excluded": 0,
+        "ignored": 33,
+        "submodule": 0,
+        "symlink": 0
+      },
+      "total_lines": 26769,
+      "tracked_entries": 1062
+    },
+    {
+      "commit": "5f7acdb537fbbc5e030e0b69330124729dde36b8",
+      "documentation": {
+        "files": 6,
+        "lines": 782
+      },
+      "id": "eikon",
+      "implementation": {
+        "files": 95,
+        "lines": 22861
+      },
+      "origin": "https://github.com/ajreynol/eikon",
+      "ref": "main",
+      "skipped": {
+        "binary": 0,
+        "excluded": 0,
+        "ignored": 21,
+        "submodule": 0,
+        "symlink": 0
+      },
+      "total_lines": 23643,
+      "tracked_entries": 122
+    },
+    {
+      "commit": "e35a6efe76e68db8d2f372d90bc36c2bac091118",
+      "documentation": {
+        "files": 39,
+        "lines": 5617
+      },
+      "id": "epikrisis",
+      "implementation": {
+        "files": 14,
+        "lines": 4544
+      },
+      "origin": "https://github.com/ajreynol/epikrisis",
+      "ref": "main",
+      "skipped": {
+        "binary": 0,
+        "excluded": 0,
+        "ignored": 93,
+        "submodule": 0,
+        "symlink": 0
+      },
+      "total_lines": 10161,
+      "tracked_entries": 146
+    },
+    {
+      "commit": "8df3dbe010c72cf060d1b408c1411ef85fb79f57",
+      "documentation": {
+        "files": 17,
+        "lines": 5463
+      },
+      "id": "ethos",
+      "implementation": {
+        "files": 482,
+        "lines": 60572
+      },
+      "origin": "https://github.com/cvc5/ethos",
+      "ref": "main",
+      "skipped": {
+        "binary": 2,
+        "excluded": 0,
+        "ignored": 7,
+        "submodule": 0,
+        "symlink": 0
+      },
+      "total_lines": 66035,
+      "tracked_entries": 508
+    },
+    {
+      "commit": "03a1551f5e428d5a6a66958a7ed85197a3d243a7",
+      "documentation": {
+        "files": 57,
+        "lines": 11553
+      },
+      "id": "eudaimonia",
+      "implementation": {
+        "files": 134,
+        "lines": 33403
+      },
+      "origin": "https://github.com/ajreynol/eudaimonia",
+      "ref": "main",
+      "skipped": {
+        "binary": 0,
+        "excluded": 0,
+        "ignored": 74,
+        "submodule": 0,
+        "symlink": 0
+      },
+      "total_lines": 44956,
+      "tracked_entries": 265
+    },
+    {
+      "commit": "75fd0d0f31eeb38dfb684f154aacff9ac204dda6",
+      "documentation": {
+        "files": 21,
+        "lines": 8832
+      },
+      "id": "eunoia",
+      "implementation": {
+        "files": 56,
+        "lines": 2317
+      },
+      "origin": "https://github.com/ajreynol/eunoia",
+      "ref": "main",
+      "skipped": {
+        "binary": 0,
+        "excluded": 0,
+        "ignored": 11,
+        "submodule": 0,
+        "symlink": 0
+      },
+      "total_lines": 11149,
+      "tracked_entries": 88
+    },
+    {
+      "commit": "65ec0becd2ca85c795f1da56019a832a6ad9af27",
+      "documentation": {
+        "files": 18,
+        "lines": 4364
+      },
+      "id": "hermeneia",
+      "implementation": {
+        "files": 62,
+        "lines": 13564
+      },
+      "origin": "https://github.com/ajreynol/hermeneia",
+      "ref": "main",
+      "skipped": {
+        "binary": 0,
+        "excluded": 0,
+        "ignored": 44,
+        "submodule": 0,
+        "symlink": 0
+      },
+      "total_lines": 17928,
+      "tracked_entries": 124
+    },
+    {
+      "commit": "ddcebdb6d99196e480a17006471779675a5b4d0f",
+      "documentation": {
+        "files": 11,
+        "lines": 3939
+      },
+      "id": "kairos",
+      "implementation": {
+        "files": 108,
+        "lines": 238722
+      },
+      "origin": "https://github.com/ajreynol/kairos",
+      "ref": "main",
+      "skipped": {
+        "binary": 0,
+        "excluded": 0,
+        "ignored": 10,
+        "submodule": 0,
+        "symlink": 0
+      },
+      "total_lines": 242661,
+      "tracked_entries": 129
+    },
+    {
+      "commit": "04378876952e5f15a8486fcb0b560cc842188c86",
+      "documentation": {
+        "files": 22,
+        "lines": 6786
+      },
+      "id": "kanon",
+      "implementation": {
+        "files": 20,
+        "lines": 4664
+      },
+      "origin": "https://github.com/ajreynol/kanon",
+      "ref": "main",
+      "skipped": {
+        "binary": 0,
+        "excluded": 0,
+        "ignored": 8,
+        "submodule": 0,
+        "symlink": 0
+      },
+      "total_lines": 11450,
+      "tracked_entries": 50
+    },
+    {
+      "commit": "a20a5784818b726d5f83d53ecb158f4558b33868",
+      "documentation": {
+        "files": 6,
+        "lines": 2406
+      },
+      "id": "koine",
+      "implementation": {
+        "files": 33,
+        "lines": 11852
+      },
+      "origin": "https://github.com/ajreynol/koine",
+      "ref": "main",
+      "skipped": {
+        "binary": 0,
+        "excluded": 0,
+        "ignored": 4,
+        "submodule": 0,
+        "symlink": 0
+      },
+      "total_lines": 14258,
+      "tracked_entries": 43
+    },
+    {
+      "commit": "7059277d8c70c73d17c835c39574834d587ae569",
+      "documentation": {
+        "files": 18,
+        "lines": 8621
+      },
+      "id": "logos",
+      "implementation": {
+        "files": 1051,
+        "lines": 842019
+      },
+      "origin": "https://github.com/cvc5/logos",
+      "ref": "main",
+      "skipped": {
+        "binary": 1,
+        "excluded": 0,
+        "ignored": 12,
+        "submodule": 0,
+        "symlink": 0
+      },
+      "total_lines": 850640,
+      "tracked_entries": 1082
+    },
+    {
+      "commit": "81991d75fc4db2affa771e75ecee28a6d3932662",
+      "documentation": {
+        "files": 41,
+        "lines": 9121
+      },
+      "id": "paideia",
+      "implementation": {
+        "files": 5,
+        "lines": 1146
+      },
+      "origin": "https://github.com/ajreynol/paideia",
+      "ref": "main",
+      "skipped": {
+        "binary": 0,
+        "excluded": 0,
+        "ignored": 1,
+        "submodule": 0,
+        "symlink": 0
+      },
+      "total_lines": 10267,
+      "tracked_entries": 47
+    },
+    {
+      "commit": "ec121ab389c9d3b6775ff1f82ec50f3a2a42a8f5",
+      "documentation": {
+        "files": 40,
+        "lines": 8770
+      },
+      "id": "pathos",
+      "implementation": {
+        "files": 424,
+        "lines": 1228949
+      },
+      "origin": "https://github.com/daniel-larraz/pathos",
+      "ref": "main",
+      "skipped": {
+        "binary": 1,
+        "excluded": 0,
+        "ignored": 45,
+        "submodule": 0,
+        "symlink": 0
+      },
+      "total_lines": 1237719,
+      "tracked_entries": 510
+    },
+    {
+      "commit": "fbd894ac51429cfc8407c18ccba254236f4559e8",
+      "documentation": {
+        "files": 77,
+        "lines": 14559
+      },
+      "id": "tachyon",
+      "implementation": {
+        "files": 44,
+        "lines": 7262
+      },
+      "origin": "https://github.com/ajreynol/tachyon",
+      "ref": "main",
+      "skipped": {
+        "binary": 1,
+        "excluded": 0,
+        "ignored": 84,
+        "submodule": 0,
+        "symlink": 0
+      },
+      "total_lines": 21821,
+      "tracked_entries": 206
+    },
+    {
+      "commit": "5857a5d435cd5d29ad40bc5dfc6741141d448bde",
+      "documentation": {
+        "files": 13,
+        "lines": 5383
+      },
+      "id": "telos",
+      "implementation": {
+        "files": 505,
+        "lines": 111803
+      },
+      "origin": "https://github.com/ajreynol/telos",
+      "ref": "main",
+      "skipped": {
+        "binary": 0,
+        "excluded": 0,
+        "ignored": 210,
+        "submodule": 0,
+        "symlink": 0
+      },
+      "total_lines": 117186,
+      "tracked_entries": 728
+    }
+  ],
+  "subject": "eunoia-ecosystem",
+  "totals": {
+    "documentation": 127179,
+    "implementation": 3662298,
+    "skipped_files": 779,
+    "total_lines": 3789477
+  }
+}

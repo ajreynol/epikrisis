@@ -140,12 +140,12 @@ class Site(unittest.TestCase):
         for src in sources:
             label = src["id"] + (" (main)" if src["id"] in tracked else "")
             counts = [f'{src["commits"]:,}'] + [
-                f'{windows[w][src["id"]]:,}' for w in ("stretch1", "stretch2")]
+                f'{windows[w][src["id"]]:,}' for w in windows]
             row = re.search(re.escape(label) + r'</a></td>(.*?)</tr>', table, re.S).group(1)
             self.assertEqual(re.findall(r'<td>(.*?)</td>', row), counts)
             self.assertIn(src["commit"], table)
         totals = [sum(s["commits"] for s in sources)] + [
-            sum(windows[w].values()) for w in ("stretch1", "stretch2")]
+            sum(windows[w].values()) for w in windows]
         for total in totals:
             self.assertIn(f"<b>{total:,}</b>", idx)
             self.assertIn(f"<strong>{total:,}</strong>", table)
@@ -154,7 +154,7 @@ class Site(unittest.TestCase):
             svg = ET.parse(p).getroot()
             labels = [el.text for el in svg.iter("{http://www.w3.org/2000/svg}text")]
             for src in sources:
-                self.assertEqual(labels.count(src["id"]), 2)
+                self.assertEqual(labels.count(src["id"]), len(windows))
                 for window in windows.values():
                     self.assertIn(f'{src["id"]} {window[src["id"]]}', svg.attrib["aria-label"])
 

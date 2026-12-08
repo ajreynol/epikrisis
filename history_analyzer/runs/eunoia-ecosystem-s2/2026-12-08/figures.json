@@ -1,0 +1,117 @@
+{
+  "_why": "Commit-window counts at the same main-branch pins as corpus.json. Stretch 2 closed at kanon 1687dc6 (2026-12-04T10:50:28-06:00), which opened Stretch 3; the Stretch 3 window runs from one second later to each pin, so it counts Stretch 3 so far, not a closed term. The shared table and charts use this evidence for all seventeen repositories.",
+  "recorded_at": "2026-12-08T16:55:14+00:00",
+  "series": [
+    {
+      "id": "stretch1",
+      "label": "Stretch 1, anoieu's term",
+      "provenance": "counted from pinned Git history",
+      "command": "git rev-list --count --since-as-filter=2026-08-29T00:00:00-05:00 --until=2026-09-15T16:15:45-05:00 <pin>",
+      "note": "Committer timestamps; explicit time zones. The windows do not overlap. Every reachable commit is visited, including history with out-of-order timestamps.",
+      "values": {
+        "anoieu": 241,
+        "dokimasia": 43,
+        "eikon": 0,
+        "epikrisis": 23,
+        "eudaimonia": 71,
+        "eunoia": 0,
+        "hermeneia": 0,
+        "kairos": 0,
+        "kanon": 20,
+        "koine": 13,
+        "logos": 15,
+        "paideia": 0,
+        "pathos": 0,
+        "tachyon": 12,
+        "telos": 0
+      },
+      "colour": "stretch1"
+    },
+    {
+      "id": "stretch2",
+      "label": "Stretch 2, handoff to December 4 close",
+      "provenance": "counted from pinned Git history",
+      "command": "git rev-list --count --since-as-filter=2026-09-15T16:15:46-05:00 --until=2026-12-04T10:50:28-06:00 <pin>",
+      "note": "Committer timestamps; explicit time zones. The windows do not overlap. Every reachable commit is visited, including history with out-of-order timestamps. The window ends at the committer time of kanon 1687dc6, which closed Stretch 2.",
+      "values": {
+        "anoieu": 49,
+        "dokimasia": 47,
+        "eikon": 0,
+        "epikrisis": 31,
+        "eudaimonia": 36,
+        "eunoia": 16,
+        "hermeneia": 9,
+        "kairos": 41,
+        "kanon": 154,
+        "koine": 55,
+        "logos": 69,
+        "paideia": 18,
+        "pathos": 421,
+        "tachyon": 97,
+        "telos": 215
+      },
+      "colour": "stretch2"
+    },
+    {
+      "id": "stretch3",
+      "label": "Stretch 3 so far, to December 8",
+      "provenance": "counted from pinned Git history",
+      "command": "git rev-list --count --since-as-filter=2026-12-04T10:50:29-06:00 <pin>",
+      "note": "Committer timestamps; explicit time zones. The windows do not overlap. Every reachable commit is visited, including history with out-of-order timestamps. Stretch 3 is open; the window has no upper bound and ends at each pin.",
+      "values": {
+        "anoieu": 7,
+        "dokimasia": 2,
+        "eikon": 31,
+        "epikrisis": 2,
+        "eudaimonia": 11,
+        "eunoia": 2,
+        "hermeneia": 44,
+        "kairos": 16,
+        "kanon": 16,
+        "koine": 0,
+        "logos": 8,
+        "paideia": 1,
+        "pathos": 92,
+        "tachyon": 1,
+        "telos": 73
+      },
+      "colour": "stretch3"
+    }
+  ],
+  "figures": [
+    {
+      "name": "overview",
+      "heading": "Commits across all seventeen repositories",
+      "panels": [
+        "stretch1",
+        "stretch2",
+        "stretch3"
+      ],
+      "include_tracked": true
+    }
+  ],
+  "context": {
+    "repositories": [
+      {
+        "id": "cvc5",
+        "pin": "027081b23cde846bca9990056c116aed4aea029d",
+        "ref": "main",
+        "all_time": 14354,
+        "stretch1": 22,
+        "stretch2": 249,
+        "stretch3": 19,
+        "command": "Use the corresponding series command at this pin."
+      },
+      {
+        "id": "ethos",
+        "pin": "8df3dbe010c72cf060d1b408c1411ef85fb79f57",
+        "ref": "main",
+        "all_time": 1118,
+        "stretch1": 5,
+        "stretch2": 47,
+        "stretch3": 11,
+        "command": "Use the corresponding series command at this pin."
+      }
+    ]
+  }
+}

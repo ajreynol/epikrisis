@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1008 591" width="1008" height="591" role="img" aria-label="Commits per repository.  Stretch 1, anoieu's term: cvc5 22, ethos 5, logos 15, pathos 0, anoieu 241, telos 0, kanon 20, eudaimonia 71, tachyon 12, dokimasia 43, koine 13, kairos 0, epikrisis 23, hermeneia 0, eikon 0, paideia 0, eunoia 0 — 465 total.  Stretch 2, handoff to December 4 close: cvc5 249, ethos 47, logos 69, pathos 421, anoieu 49, telos 215, kanon 154, eudaimonia 36, tachyon 97, dokimasia 47, koine 55, kairos 41, epikrisis 31, hermeneia 9, eikon 0, paideia 18, eunoia 16 — 1,554 total.  Stretch 3 so far, to December 8: cvc5 19, ethos 11, logos 8, pathos 92, anoieu 7, telos 73, kanon 16, eudaimonia 11, tachyon 1, dokimasia 2, koine 0, kairos 16, epikrisis 2, hermeneia 44, eikon 31, paideia 1, eunoia 2 — 336 total.">
+<defs><pattern id="hatch" width="6" height="6" patternTransform="rotate(135)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="6" stroke="#2c313a" stroke-width="3"/></pattern></defs>
+<rect width="1008" height="591" fill="#0d1117"/>
+<text x="20" y="30" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#e7e9ec">Commits across all seventeen repositories</text>
+<text x="20" y="50" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#848b96">17 repositories at the 2026-12-08 pin. cvc5 and ethos: main. Same row order; each panel has its own scale.</text>
+<text x="20" y="72" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e7e9ec">Stretch 1, anoieu's term</text>
+<text x="20" y="90" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#848b96">465 commits · counted from pinned Git history</text>
+<line x1="20" y1="100" x2="320" y2="100" stroke="#2c313a" stroke-width="1"/>
+<text x="96" y="132.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">cvc5</text>
+<path d="M106 121.0 h10.970954356846473 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-10.970954356846473 z" fill="#C07C2E"/>
+<text x="320" y="132.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">22</text>
+<text x="96" y="157.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">ethos</text>
+<path d="M106 146.0 h-0.5975103734439835 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h0.5975103734439835 z" fill="#C07C2E"/>
+<text x="320" y="157.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">5</text>
+<text x="96" y="182.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">logos</text>
+<path d="M106 171.0 h6.207468879668049 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-6.207468879668049 z" fill="#C07C2E"/>
+<text x="320" y="182.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">15</text>
+<text x="96" y="207.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">pathos</text>
+<rect x="106" y="198.5" width="30" height="10" rx="2" fill="url(#hatch)"/>
+<text x="320" y="207.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">0</text>
+<text x="96" y="232.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">anoieu</text>
+<path d="M106 221.0 h160.0 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-160.0 z" fill="#C07C2E"/>
+<text x="320" y="232.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">241</text>
+<text x="96" y="257.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">telos</text>
+<rect x="106" y="248.5" width="30" height="10" rx="2" fill="url(#hatch)"/>
+<text x="320" y="257.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">0</text>
+<text x="96" y="282.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">kanon</text>
+<path d="M106 271.0 h9.609958506224066 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-9.609958506224066 z" fill="#C07C2E"/>
+<text x="320" y="282.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">20</text>
+<text x="96" y="307.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">eudaimonia</text>
+<path d="M106 296.0 h44.315352697095435 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-44.315352697095435 z" fill="#C07C2E"/>
+<text x="320" y="307.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">71</text>
+<text x="96" y="332.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">tachyon</text>
+<path d="M106 321.0 h4.165975103734439 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-4.165975103734439 z" fill="#C07C2E"/>
+<text x="320" y="332.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">12</text>
+<text x="96" y="357.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">dokimasia</text>
+<path d="M106 346.0 h25.261410788381742 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-25.261410788381742 z" fill="#C07C2E"/>
+<text x="320" y="357.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">43</text>
+<text x="96" y="382.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">koine</text>
+<path d="M106 371.0 h4.846473029045644 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-4.846473029045644 z" fill="#C07C2E"/>
+<text x="320" y="382.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">13</text>
+<text x="96" y="407.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">kairos</text>
+<rect x="106" y="398.5" width="30" height="10" rx="2" fill="url(#hatch)"/>
+<text x="320" y="407.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">0</text>
+<text x="96" y="432.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">epikrisis</text>
+<path d="M106 421.0 h11.651452282157676 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-11.651452282157676 z" fill="#C07C2E"/>
+<text x="320" y="432.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">23</text>
+<text x="96" y="457.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">hermeneia</text>
+<rect x="106" y="448.5" width="30" height="10" rx="2" fill="url(#hatch)"/>
+<text x="320" y="457.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">0</text>
+<text x="96" y="482.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">eikon</text>
+<rect x="106" y="473.5" width="30" height="10" rx="2" fill="url(#hatch)"/>
+<text x="320" y="482.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">0</text>
+<text x="96" y="507.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">paideia</text>
+<rect x="106" y="498.5" width="30" height="10" rx="2" fill="url(#hatch)"/>
+<text x="320" y="507.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">0</text>
+<text x="96" y="532.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">eunoia</text>
+<rect x="106" y="523.5" width="30" height="10" rx="2" fill="url(#hatch)"/>
+<text x="320" y="532.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">0</text>
+<line x1="20" y1="545" x2="320" y2="545" stroke="#2c313a" stroke-width="1"/>
+<text x="20" y="561" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#848b96">max 241 — hatched = zero in the window</text>
+<text x="354" y="72" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e7e9ec">Stretch 2, handoff to December 4 close</text>
+<text x="354" y="90" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#848b96">1,554 commits · counted from pinned Git history</text>
+<line x1="354" y1="100" x2="654" y2="100" stroke="#2c313a" stroke-width="1"/>
+<text x="430" y="132.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">cvc5</text>
+<path d="M440 121.0 h92.99762470308788 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-92.99762470308788 z" fill="#A470BC"/>
+<text x="654" y="132.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">249</text>
+<text x="430" y="157.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">ethos</text>
+<path d="M440 146.0 h14.308788598574822 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-14.308788598574822 z" fill="#A470BC"/>
+<text x="654" y="157.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">47</text>
+<text x="430" y="182.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">logos</text>
+<path d="M440 171.0 h22.878859857482187 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-22.878859857482187 z" fill="#A470BC"/>
+<text x="654" y="182.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">69</text>
+<text x="430" y="207.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">pathos</text>
+<path d="M440 196.0 h160.0 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-160.0 z" fill="#A470BC"/>
+<text x="654" y="207.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">421</text>
+<text x="430" y="232.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">anoieu</text>
+<path d="M440 221.0 h15.087885985748219 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-15.087885985748219 z" fill="#A470BC"/>
+<text x="654" y="232.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">49</text>
+<text x="430" y="257.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">telos</text>
+<path d="M440 246.0 h79.75296912114014 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-79.75296912114014 z" fill="#A470BC"/>
+<text x="654" y="257.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">215</text>
+<text x="430" y="282.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">kanon</text>
+<path d="M440 271.0 h55.99049881235155 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-55.99049881235155 z" fill="#A470BC"/>
+<text x="654" y="282.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">154</text>
+<text x="430" y="307.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">eudaimonia</text>
+<path d="M440 296.0 h10.02375296912114 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-10.02375296912114 z" fill="#A470BC"/>
+<text x="654" y="307.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">36</text>
+<text x="430" y="332.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">tachyon</text>
+<path d="M440 321.0 h33.78622327790974 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-33.78622327790974 z" fill="#A470BC"/>
+<text x="654" y="332.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">97</text>
+<text x="430" y="357.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">dokimasia</text>
+<path d="M440 346.0 h14.308788598574822 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-14.308788598574822 z" fill="#A470BC"/>
+<text x="654" y="357.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">47</text>
+<text x="430" y="382.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">koine</text>
+<path d="M440 371.0 h17.425178147268408 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-17.425178147268408 z" fill="#A470BC"/>
+<text x="654" y="382.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">55</text>
+<text x="430" y="407.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">kairos</text>
+<path d="M440 396.0 h11.971496437054633 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-11.971496437054633 z" fill="#A470BC"/>
+<text x="654" y="407.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">41</text>
+<text x="430" y="432.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">epikrisis</text>
+<path d="M440 421.0 h8.076009501187649 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-8.076009501187649 z" fill="#A470BC"/>
+<text x="654" y="432.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">31</text>
+<text x="430" y="457.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">hermeneia</text>
+<path d="M440 446.0 h-0.49406175771971483 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h0.49406175771971483 z" fill="#A470BC"/>
+<text x="654" y="457.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">9</text>
+<text x="430" y="482.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">eikon</text>
+<rect x="440" y="473.5" width="30" height="10" rx="2" fill="url(#hatch)"/>
+<text x="654" y="482.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">0</text>
+<text x="430" y="507.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">paideia</text>
+<path d="M440 496.0 h3.0118764845605703 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-3.0118764845605703 z" fill="#A470BC"/>
+<text x="654" y="507.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">18</text>
+<text x="430" y="532.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">eunoia</text>
+<path d="M440 521.0 h2.2327790973871737 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-2.2327790973871737 z" fill="#A470BC"/>
+<text x="654" y="532.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">16</text>
+<line x1="354" y1="545" x2="654" y2="545" stroke="#2c313a" stroke-width="1"/>
+<text x="354" y="561" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#848b96">max 421 — hatched = zero in the window</text>
+<text x="688" y="72" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e7e9ec">Stretch 3 so far, to December 8</text>
+<text x="688" y="90" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" fill="#848b96">336 commits · counted from pinned Git history</text>
+<line x1="688" y1="100" x2="988" y2="100" stroke="#2c313a" stroke-width="1"/>
+<text x="764" y="132.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">cvc5</text>
+<path d="M774 121.0 h29.869565217391305 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-29.869565217391305 z" fill="#3AA585"/>
+<text x="988" y="132.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">19</text>
+<text x="764" y="157.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">ethos</text>
+<path d="M774 146.0 h15.608695652173914 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-15.608695652173914 z" fill="#3AA585"/>
+<text x="988" y="157.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">11</text>
+<text x="764" y="182.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">logos</text>
+<path d="M774 171.0 h10.26086956521739 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-10.26086956521739 z" fill="#3AA585"/>
+<text x="988" y="182.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">8</text>
+<text x="764" y="207.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">pathos</text>
+<path d="M774 196.0 h160.0 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-160.0 z" fill="#3AA585"/>
+<text x="988" y="207.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">92</text>
+<text x="764" y="232.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">anoieu</text>
+<path d="M774 221.0 h8.478260869565217 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-8.478260869565217 z" fill="#3AA585"/>
+<text x="988" y="232.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">7</text>
+<text x="764" y="257.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">telos</text>
+<path d="M774 246.0 h126.13043478260869 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-126.13043478260869 z" fill="#3AA585"/>
+<text x="988" y="257.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">73</text>
+<text x="764" y="282.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">kanon</text>
+<path d="M774 271.0 h24.52173913043478 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-24.52173913043478 z" fill="#3AA585"/>
+<text x="988" y="282.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">16</text>
+<text x="764" y="307.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">eudaimonia</text>
+<path d="M774 296.0 h15.608695652173914 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-15.608695652173914 z" fill="#3AA585"/>
+<text x="988" y="307.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">11</text>
+<text x="764" y="332.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">tachyon</text>
+<path d="M774 321.0 h-2.0 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h2.0 z" fill="#3AA585"/>
+<text x="988" y="332.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">1</text>
+<text x="764" y="357.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">dokimasia</text>
+<path d="M774 346.0 h-0.43478260869565233 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h0.43478260869565233 z" fill="#3AA585"/>
+<text x="988" y="357.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">2</text>
+<text x="764" y="382.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">koine</text>
+<rect x="774" y="373.5" width="30" height="10" rx="2" fill="url(#hatch)"/>
+<text x="988" y="382.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#e7e9ec" font-weight="600">0</text>
+<text x="764" y="407.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">kairos</text>
+<path d="M774 396.0 h24.52173913043478 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-24.52173913043478 z" fill="#3AA585"/>
+<text x="988" y="407.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">16</text>
+<text x="764" y="432.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">epikrisis</text>
+<path d="M774 421.0 h-0.43478260869565233 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h0.43478260869565233 z" fill="#3AA585"/>
+<text x="988" y="432.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">2</text>
+<text x="764" y="457.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">hermeneia</text>
+<path d="M774 446.0 h74.43478260869566 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-74.43478260869566 z" fill="#3AA585"/>
+<text x="988" y="457.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">44</text>
+<text x="764" y="482.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">eikon</text>
+<path d="M774 471.0 h51.26086956521739 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-51.26086956521739 z" fill="#3AA585"/>
+<text x="988" y="482.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">31</text>
+<text x="764" y="507.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">paideia</text>
+<path d="M774 496.0 h-2.0 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h2.0 z" fill="#3AA585"/>
+<text x="988" y="507.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">1</text>
+<text x="764" y="532.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">eunoia</text>
+<path d="M774 521.0 h-0.43478260869565233 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h0.43478260869565233 z" fill="#3AA585"/>
+<text x="988" y="532.5" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#b3b9c2">2</text>
+<line x1="688" y1="545" x2="988" y2="545" stroke="#2c313a" stroke-width="1"/>
+<text x="688" y="561" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#848b96">max 92 — hatched = zero in the window</text>
+</svg>

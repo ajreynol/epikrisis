@@ -7,8 +7,8 @@
     "rule": "status in {member, president}, plus explicitly requested project coverage",
     "by": "history_analyzer/subjects/derive_sources.py",
     "count": 15,
-    "member_count": 14,
-    "register_digest": "762d28879fa9a5b11891e0b5e350d9cd3bb862f7e2e66775454341096e1ff03a",
+    "member_count": 13,
+    "register_digest": "638aec75d030d030ee64584f5f1c0096a5d4a4a8be42dcfc8e37a0afd8fb6c73",
     "explicit_inclusions": [
       {
         "id": "eunoia",
@@ -16,7 +16,7 @@
       },
       {
         "id": "paideia",
-        "registered_status": "member"
+        "registered_status": "unlisted"
       },
       {
         "id": "pathos",
@@ -26,11 +26,6 @@
     "note": "Members are derived from the committed register; eunoia, paideia and pathos are explicitly requested coverage. Analysis inclusion does not establish or change a project's ecosystem footing."
   },
   "sources": [
-    {
-      "id": "aisthesis",
-      "origin": "https://github.com/ajreynol/aisthesis",
-      "ref": "main"
-    },
     {
       "id": "anoieu",
       "origin": "https://github.com/ajreynol/anoieu",
@@ -42,13 +37,13 @@
       "ref": "main"
     },
     {
-      "id": "epikrisis",
-      "origin": "https://github.com/ajreynol/epikrisis",
+      "id": "eikon",
+      "origin": "https://github.com/ajreynol/eikon",
       "ref": "main"
     },
     {
-      "id": "eschaton",
-      "origin": "https://github.com/ajreynol/eschaton",
+      "id": "epikrisis",
+      "origin": "https://github.com/ajreynol/epikrisis",
       "ref": "main"
     },
     {
@@ -59,6 +54,11 @@
     {
       "id": "eunoia",
       "origin": "https://github.com/ajreynol/eunoia",
+      "ref": "main"
+    },
+    {
+      "id": "hermeneia",
+      "origin": "https://github.com/ajreynol/hermeneia",
       "ref": "main"
     },
     {
