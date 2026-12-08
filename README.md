@@ -17,8 +17,11 @@ Both analyses follow kanon's register as of 2026-12-08: they include the new
 members **hermeneia and eikon** and the requested **paideia and pathos**,
 alongside the ecosystem's other repositories and **cvc5 and ethos on `main`**,
 and identify the commits behind their results. Aisthesis and eschaton, which
-left the register that day, are no longer counted. The language breakdown
-includes per-repository comparisons and links to the largest files.
+left the register that day, are no longer counted. The history census now
+counts **Stretch 3**, which opened when kanon `1687dc6` closed Stretch 2 on
+2026-12-04: 336 commits across the seventeen repositories in its first four
+days, alongside the closed Stretch 1 and Stretch 2 windows. The language
+breakdown includes per-repository comparisons and links to the largest files.
 
 ## Reading the results
 
