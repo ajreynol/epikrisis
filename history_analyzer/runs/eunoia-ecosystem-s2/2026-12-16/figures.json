@@ -1,0 +1,147 @@
+{
+  "_why": "Count every reachable commit by committer time at the main pins in corpus.json. Each closing commit belongs to the stretch it ends. Kanon 1687dc6 closed Stretch 2 and b12bf81 closed Stretch 3. Stretch 4 is open and runs through each pin.",
+  "recorded_at": "2026-12-16T15:20:02+00:00",
+  "series": [
+    {
+      "id": "stretch1",
+      "label": "Stretch 1",
+      "command": "git rev-list --count --since-as-filter=2026-08-29T00:00:00-05:00 --until=2026-09-15T16:15:45-05:00 <pin>",
+      "values": {
+        "anoieu": 241,
+        "dokimasia": 43,
+        "eikon": 0,
+        "epikrisis": 23,
+        "eudaimonia": 71,
+        "eunoia": 0,
+        "hermeneia": 0,
+        "kanon": 20,
+        "koine": 13,
+        "noesis": 3,
+        "paideia": 0,
+        "pathos": 0,
+        "tachyon": 12,
+        "telos": 0
+      }
+    },
+    {
+      "id": "stretch2",
+      "label": "Stretch 2",
+      "command": "git rev-list --count --since-as-filter=2026-09-15T16:15:46-05:00 --until=2026-12-04T10:50:28-06:00 <pin>",
+      "values": {
+        "anoieu": 49,
+        "dokimasia": 47,
+        "eikon": 0,
+        "epikrisis": 31,
+        "eudaimonia": 36,
+        "eunoia": 16,
+        "hermeneia": 9,
+        "kanon": 154,
+        "koine": 55,
+        "noesis": 5,
+        "paideia": 18,
+        "pathos": 421,
+        "tachyon": 97,
+        "telos": 215
+      }
+    },
+    {
+      "id": "stretch3",
+      "label": "Stretch 3",
+      "command": "git rev-list --count --since-as-filter=2026-12-04T10:50:29-06:00 --until=2026-12-16T08:41:03-06:00 <pin>",
+      "values": {
+        "anoieu": 11,
+        "dokimasia": 3,
+        "eikon": 297,
+        "epikrisis": 4,
+        "eudaimonia": 27,
+        "eunoia": 3,
+        "hermeneia": 54,
+        "kanon": 23,
+        "koine": 0,
+        "noesis": 22,
+        "paideia": 1,
+        "pathos": 154,
+        "tachyon": 1,
+        "telos": 222
+      }
+    },
+    {
+      "id": "stretch4",
+      "label": "Stretch 4 so far",
+      "command": "git rev-list --count --since-as-filter=2026-12-16T08:41:04-06:00 <pin>",
+      "values": {
+        "anoieu": 0,
+        "dokimasia": 0,
+        "eikon": 2,
+        "epikrisis": 0,
+        "eudaimonia": 0,
+        "eunoia": 0,
+        "hermeneia": 0,
+        "kanon": 1,
+        "koine": 0,
+        "noesis": 0,
+        "paideia": 0,
+        "pathos": 0,
+        "tachyon": 0,
+        "telos": 0
+      }
+    }
+  ],
+  "figures": [
+    {
+      "name": "overview",
+      "format": "table",
+      "panels": [
+        "stretch1",
+        "stretch2",
+        "stretch3",
+        "stretch4"
+      ],
+      "include_tracked": true
+    }
+  ],
+  "context": {
+    "repositories": [
+      {
+        "id": "cvc5",
+        "pin": "bd91900112e8a75d9a357d24d479e92993d41669",
+        "ref": "main",
+        "all_time": 14414,
+        "stretch1": 22,
+        "stretch2": 249,
+        "stretch3": 79,
+        "stretch4": 0
+      },
+      {
+        "id": "ethos",
+        "pin": "01cb82e794792c544ce6307be79c5a5064db7578",
+        "ref": "main",
+        "all_time": 1128,
+        "stretch1": 5,
+        "stretch2": 47,
+        "stretch3": 21,
+        "stretch4": 0
+      },
+      {
+        "id": "kairos",
+        "pin": "5016baea1ad7baf8158768d7189f209fde66d25f",
+        "ref": "main",
+        "all_time": 84,
+        "stretch1": 0,
+        "stretch2": 41,
+        "stretch3": 43,
+        "stretch4": 0
+      },
+      {
+        "id": "logos",
+        "pin": "3113af975d4dd0bef38cb925ea81b8a5d8b15433",
+        "ref": "main",
+        "all_time": 800,
+        "stretch1": 15,
+        "stretch2": 69,
+        "stretch3": 20,
+        "stretch4": 0
+      }
+    ]
+  }
+}

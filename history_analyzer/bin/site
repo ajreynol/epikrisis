@@ -154,13 +154,25 @@ def convert(text, where, rel):
                 j += 1
             head, body = rows[0], rows[2:] if len(rows) > 1 and set(
                 "".join(rows[1]).replace("|", "")) <= set("-: ") else rows[1:]
-            th = "".join(f"<th>{inline(c, rel)}</th>" for c in head)
+            census = head[:3] == ["Repository", "Status", "All"]
+            def heading(cell):
+                title = ""
+                if census and re.fullmatch(r"S\d+", cell):
+                    title = f' title="Stretch {cell[1:]}"'
+                elif census and cell == "All":
+                    title = ' title="Whole history"'
+                return f"<th{title}>{inline(cell, rel)}</th>"
+            th = "".join(heading(c) for c in head)
             tb = "".join("<tr>" + "".join(f"<td>{inline(c, rel)}</td>" for c in r)
                          + "</tr>" for r in body)
             # An empty header row means the table is a key/value block rather
             # than data, and is laid out as one.
             cls = "tw facts" if not "".join(head).strip() else "tw"
-            out.append(f'<div class="{cls}"><table><thead><tr>{th}</tr></thead>'
+            attrs, table_id = "", ""
+            if census:
+                attrs = ' tabindex="0" role="region" aria-label="Commit counts by stretch"'
+                table_id = ' id="commit-overview"'
+            out.append(f'<div class="{cls}"{attrs}><table{table_id}><thead><tr>{th}</tr></thead>'
                        f"<tbody>{tb}</tbody></table></div>")
             i = j
         elif ln.startswith(">"):
@@ -248,15 +260,48 @@ padding:14px 17px;overflow-x:auto;margin:0 0 1.3em}
 pre code{background:none;padding:0;font-size:.83rem;line-height:1.55}
 .tw{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;
 background:var(--surface);margin:0 0 1.4em}
-table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:520px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
 th,td{padding:10px 15px;text-align:left;border-bottom:1px solid var(--rule);
 vertical-align:top}
 thead th{font-family:var(--mono);font-size:.67rem;letter-spacing:.1em;
-text-transform:uppercase;color:var(--ink3);font-weight:500;
-background:var(--surface2);white-space:nowrap}
+text-transform:uppercase;color:var(--ink2);font-weight:500;background:var(--surface2)}
 tbody tr:last-child td{border-bottom:none}
 tbody tr:hover{background:var(--surface2)}
 td:not(:first-child){font-variant-numeric:tabular-nums}
+/* Keep the pin links visible as new stretches extend the table. */
+#commit-overview,.loc-counts{line-height:1.35}
+:is(#commit-overview,.loc-counts) :is(td,th){padding:5px 10px;white-space:nowrap}
+#commit-overview :is(td,th):nth-child(n+3),.loc-counts :is(td,th):not(:first-child){
+text-align:right}
+#commit-overview :is(td,th):first-child{position:sticky;left:0;background:var(--surface)}
+#commit-overview td:nth-child(2){color:var(--ink2);font-size:.93em}
+#commit-overview tbody tr:last-child td,#commit-overview th:first-child,
+.loc-counts tfoot tr{background:var(--surface2)}
+#commit-overview td:nth-child(3){border-right:1px solid var(--rule)}
+.loc-counts abbr,.loc-skipped abbr{display:none}
+.loc-counts td small{margin:0 .5em;color:var(--ink2)}
+.language-counts th,.language-counts td{padding:7px 8px;text-align:right}
+.language-counts :is(th,td):first-child{text-align:left;overflow-wrap:anywhere}
+@media (max-width:760px){
+.loc-counts th span,.loc-counts td small,.loc-skipped th span{display:none}
+.loc-counts abbr,.loc-skipped abbr{display:inline;text-decoration:none}
+.loc-counts td a:last-child{display:block}
+}
+@media (max-width:600px){
+table{font-size:.8rem}
+thead th{letter-spacing:0}
+th,td,:is(#commit-overview,.loc-counts) :is(td,th){padding:5px 4px}
+/* Stack the first two cells into one column, keeping all counts on one line. */
+#commit-overview :is(td,th):nth-child(-n+2){display:block;position:sticky;left:0}
+#commit-overview :is(td,th):first-child{border-bottom:0;padding-bottom:0}
+#commit-overview :is(td,th):nth-child(2){padding-top:0}
+#commit-overview td:nth-child(2){background:var(--surface);font-size:.84em}
+#commit-overview :is(td,th):nth-child(n+3){vertical-align:middle}
+}
+@media (max-width:380px){
+th,td,:is(#commit-overview,.loc-counts) :is(td,th){padding-inline:2px}
+table:not(#commit-overview){font-size:.75rem}
+}
 /* The language comparison has more columns than the prose page. */
 .language-comparison-wrap{width:min(1380px,calc(100vw - 48px));position:relative;
 left:50%;transform:translateX(-50%)}
@@ -317,7 +362,7 @@ section h2 a:hover{color:var(--derived)}
 .cta{margin:.2em 0 0;font-weight:600}
 .cta a{text-decoration:none}
 .cta a:hover{text-decoration:underline}
-.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,272px),1fr));
 margin-bottom:.6em}
 .card{display:block;text-decoration:none;color:inherit;background:var(--surface);
 border:1px solid var(--rule);border-left:3px solid var(--derived);border-radius:8px;
@@ -413,7 +458,7 @@ def tracked_commits(c, detail=False):
               "This reconstructs the history at the latest source-commit time; "
               "the original wall-clock pin time was not recorded."
               if tracking.get("cutoff") else "")
-    return ('<aside><h2 id="tracked-commits">cvc5 and Ethos commit tracking</h2>'
+    return ('<aside><h2 id="tracked-commits">Supplemental commit tracking</h2>'
             '<p>Whole-history counts on the named branches, with their commit '
             'pins. These supplement the assessed corpus; its source and commit '
             'totals above retain their original scope.</p>'
@@ -423,27 +468,8 @@ def tracked_commits(c, detail=False):
 
 
 def overview(corpus, spec, fig):
-    sources, series = figures.figure_data(corpus, spec, fig)
-    windows = [p for p in fig["panels"] if p != "corpus"]
-    totals = {"repositories": len(sources), "all_time": sum(s["commits"] for s in sources)}
-    totals.update({p: sum(series[p]["values"][s["id"]] for s in sources) for p in windows})
-    tracked = {s["id"] for s in corpus.get("commit_tracking", {}).get("sources", [])}
-    rows = []
-    for src in sources:
-        label = src["id"] + (f" ({src['ref']})" if src["id"] in tracked else "")
-        url = src["origin"].rstrip("/") + "/commit/" + src["commit"]
-        counts = [src["commits"]] + [series[p]["values"][src["id"]] for p in windows]
-        rows.append(f'<tr><td><a href="{html.escape(url)}">{html.escape(label)}</a></td>'
-                    + "".join(f"<td>{n:,}</td>" for n in counts) + "</tr>")
-    table = ('<div class="tw"><table id="commit-overview"><thead><tr>'
-             '<th>repository</th><th>whole history</th>'
-             + "".join(f'<th>{html.escape(series[p]["label"])}</th>' for p in windows)
-             + '</tr></thead><tbody>' + "".join(rows) + '</tbody><tfoot><tr>'
-             '<th>Total, all repositories shown</th>'
-             + "".join(f'<td><strong>{totals[p]:,}</strong></td>'
-                       for p in ["all_time"] + windows)
-             + '</tr></tfoot></table></div>')
-    return table, totals
+    markdown, totals = figures.commit_table(corpus, spec, fig)
+    return convert(markdown, "commit overview", ""), totals
 
 
 def main():
@@ -515,21 +541,11 @@ def main():
         href = doc_href(hl)
         base = "%s/%s" % (hl["subject"], hl["stamp"])
         run = by[(hl["subject"], hl["stamp"])]
-        table, totals, fig = "", {}, ""
+        table, totals = "", {}
         if hl.get("figure"):
             spec = json.load(open(os.path.join(run["dir"], "figures.json")))
             definition = next(f for f in spec["figures"] if f["name"] == hl["figure"])
             table, totals = overview(run["corpus"], spec, definition)
-            panels, sub, alt, count = figures.build_figure(run["corpus"], spec, definition)
-            # Rebuild the homepage chart from the same data as its table and tiles.
-            for mode in ("light", "dark"):
-                target = os.path.join(out, base, f"{hl['figure']}-{mode}.svg")
-                open(target, "w").write(figures.render(
-                    mode, panels, definition["heading"], sub, alt, count))
-            fig = ('<picture><source media="(prefers-color-scheme: dark)" '
-                   'srcset="%s/%s-dark.svg">'
-                   '<img alt="%s" src="%s/%s-light.svg">'
-                   '</picture>' % (base, hl["figure"], esc(alt), base, hl["figure"]))
         tiles = "".join(
             '<div class="stat %s"><b>%s</b><span>%s</span></div>'
             % (esc(t.get("cls", "h")),
@@ -539,10 +555,10 @@ def main():
         parts.append(
             '<section class="hero"><div class="eyebrow">%s</div>'
             '<h2><a href="%s">%s</a></h2><div class="blurb">%s</div>'
-            '<div class="stats">%s</div>%s%s'
+            '<div class="stats">%s</div>%s'
             '<p class="cta"><a href="%s">%s &rarr;</a></p></section>'
             % (esc(hl.get("eyebrow", "")), href, esc(hl.get("title", "")),
-               convert(hl.get("blurb", ""), "site.json", base), tiles, fig, table,
+               convert(hl.get("blurb", ""), "site.json", base), tiles, table,
                href, esc(hl.get("cta", "Read it"))))
 
     for sec in cfg.get("sections", []):
@@ -583,9 +599,9 @@ def main():
     listing = ('<h1>Every run</h1><p class="lede">One row per pinned corpus. '
                'Sources and commits are read from each run’s own '
                '<code>corpus.json</code>; a run with no prose reached the '
-               'evidence stages and was never written up. cvc5 and Ethos '
+               'evidence stages and was never written up. Tracked '
                'main-branch counts supplement ecosystem runs and are shown '
-               'separately from the assessed corpus totals. Historical counts '
+               'separately from the assessed corpus totals. Counts marked with a cutoff '
                'are reconstructed at the latest source-commit timestamp in '
                'each run; the cutoff and full pins are in its manifest. '
                'Newest first.</p>'

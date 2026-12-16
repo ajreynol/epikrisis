@@ -2,43 +2,33 @@
   "_why": "The editorial copy for the published index, kept beside the runs rather than inside bin/site, so what the front page says is a file somebody edits and not a string in a program. Every figure it shows is still read from a run's own evidence.",
   "title": "epikrisis \u2014 how the Eunoia ecosystem is developing",
   "tagline": "Evidence and analysis for the repositories of the Eunoia ecosystem",
-  "lede": "Epikrisis reads the git histories of the **Eunoia ecosystem** \u2014 a group of repositories built around one proof calculus \u2014 and asks what actually happened: what was built, what stalled, and where a project's own account of itself differs from its tree. The current census follows kanon's December 8 register, with the new members **hermeneia and eikon**, the requested **paideia and pathos**, and **cvc5 and ethos on main**. Counts and pins are recorded so anybody with the checkouts can reproduce them.",
+  "lede": "Epikrisis compares the Git histories of the Eunoia ecosystem with each project's account of its work. Each census links to the commits it counted.",
   "highlight": {
     "subject": "eunoia-ecosystem-s2",
-    "stamp": "2026-12-08",
+    "stamp": "2026-12-16",
     "doc": "note.md",
-    "eyebrow": "History analysis",
-    "title": "Seventeen repositories, four days into Stretch 3",
+    "eyebrow": "History analysis \u00b7 December 16, 2026",
+    "title": "Stretch 3 closed with the first promotions",
     "figure": "overview",
-    "blurb": "The census covers thirteen registered member repositories, including the new members **hermeneia and eikon**, the requested **paideia and pathos**, and **cvc5 and ethos on main**. Aisthesis and eschaton left the register on December 8 and are no longer counted. Stretch 1 covers August 29 through the September 15 handoff; Stretch 2 runs from immediately after the handoff to its close at kanon 1687dc6 on December 4; Stretch 3 runs from then to these pins. Whole-history counts include every commit reachable from each recorded main-branch pin. The census compares these counts and LOC totals with the December 4 snapshot.",
+    "blurb": "Kanon opened **Stretch 4** on December 16 when **logos and kairos** became foundations. **Ethos** also became a foundation. **Noesis** joined as a member on December 13.\n\nThe table counts commits across **18 repositories**. **All** includes history before Stretch 1. **S1\u2013S3** are closed and **S4** runs to each linked `main` commit. Status follows [kanon's register](https://github.com/ajreynol/kanon/blob/456fa03e37da5f2c3f886e6eeec4df444b36bad0/scripts/ecosystem/ecosystem.json). **Other** covers paideia (unlisted) and pathos (candidate).",
     "stats": [
       {
-        "measure": "stretch1",
-        "cap": "commits in Stretch 1 \u2014 all seventeen repositories",
-        "cls": "s1"
-      },
-      {
-        "measure": "stretch2",
-        "cap": "commits in Stretch 2 \u2014 all seventeen repositories",
-        "cls": "s2"
-      },
-      {
         "measure": "stretch3",
-        "cap": "commits in Stretch 3 so far \u2014 all seventeen repositories",
+        "cap": "commits in Stretch 3",
         "cls": "s3"
       },
       {
-        "measure": "all_time",
-        "cap": "commits across the whole histories of all repositories shown",
+        "measure": "stretch4",
+        "cap": "commits in Stretch 4 so far",
         "cls": "d"
       },
       {
-        "measure": "repositories",
-        "cap": "repositories tracked, including hermeneia and eikon",
+        "measure": "all_time",
+        "cap": "commits across all histories",
         "cls": "d"
       }
     ],
-    "cta": "Read the census and its scope"
+    "cta": "Read the census and compare with December 8"
   },
   "sections": [
     {

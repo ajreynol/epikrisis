@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""figures -- render a run's evidence as SVG, one pair per theme.
+"""figures -- render a run's evidence as a Markdown table or themed SVGs.
 
 Charts in this repository are **derived from a run's own evidence**, for the
 reason every other figure here is: a chart drawn by hand is a number copied into
@@ -23,7 +23,8 @@ Reads, from <run-dir>:
                   series with no stated derivation is the thing this repository
                   exists to complain about.
 
-Writes `census-light.svg` and `census-dark.svg`. Stdlib only, no network.
+Prints a table for figures with format "table". Older runs write SVG pairs.
+Stdlib only, no network.
 """
 import json
 import os
@@ -152,10 +153,50 @@ def figure_data(corpus, spec, fig):
             continue
         if panel not in series:
             raise SystemExit(f"figures: unknown panel {panel}")
+        if not series[panel].get("command"):
+            raise SystemExit(f"figures: series {panel!r} states no command")
         missing = [s["id"] for s in order if s["id"] not in series[panel]["values"]]
         if missing:
             raise SystemExit(f"figures: {panel} missing counts for {', '.join(missing)}")
     return order, series
+
+
+def commit_table(corpus, spec, fig):
+    """One compact, pin-linked Markdown table for the note and both indexes."""
+    sources, series = figure_data(corpus, spec, fig)
+    windows = [p for p in fig["panels"] if p != "corpus"]
+    statuses = corpus.get("source_selection", {}).get("registered_status", {})
+    if fig.get("format") == "table" and set(statuses) != {s["id"] for s in sources}:
+        raise SystemExit("figures: register statuses must match the census repositories")
+    groups = ("president", "member", "foundation", "other")
+
+    def status(src):
+        value = statuses.get(src["id"])
+        return value if value in groups else "other"
+
+    def row(cells):
+        return "| " + " | ".join(cells) + " |"
+
+    labels = ["Repository", "Status"] if statuses else ["Repository"]
+    measures = ["all_time", *windows]
+    header = labels + ["All"] + [p.replace("stretch", "S") for p in windows]
+    rows = [row(header), row(["---"] * len(labels) + ["---:"] * len(measures))]
+    totals = dict.fromkeys(measures, 0)
+    for src in sorted(sources, key=lambda s: (groups.index(status(s)), s["id"])):
+        name = src["id"]
+        url = src["origin"].rstrip("/") + "/commit/" + src["commit"]
+        cells = [f"[{name}]({url})"]
+        if statuses:
+            cells.append(status(src).title())
+        for key in measures:
+            count = src["commits"] if key == "all_time" else series[key]["values"][name]
+            totals[key] += count
+            cells.append(f"{count:,}")
+        rows.append(row(cells))
+    rows.append(row(["**Total**"] + ([""] if statuses else []) +
+                    [f"**{totals[p]:,}**" for p in measures]))
+    totals["repositories"] = len(sources)
+    return "\n".join(rows), totals
 
 
 def build_figure(corpus, spec, fig):
@@ -175,10 +216,6 @@ def build_figure(corpus, spec, fig):
                                            for s in order) + f" \u2014 {total:,} total.")
 
     def series_panel(ser):
-        if not ser.get("command"):
-            raise SystemExit(f"figures: series {ser['id']!r} states no command "
-                             "that produces it; a hand-read series without its "
-                             "derivation is not renderable here")
         vals = ser["values"]
         missing = [i for i in ids if i not in vals]
         if missing:
@@ -222,6 +259,9 @@ def main():
     figures = spec.get("figures") or [
         {"name": "census", "panels": ["corpus"] + [s["id"] for s in spec.get("series", [])]}]
     for fig in figures:
+        if fig.get("format") == "table":
+            print(commit_table(corpus, spec, fig)[0])
+            continue
         panels, sub, alt, n_rows = build_figure(corpus, spec, fig)
         heading = fig.get("heading", f"Commits per repository, {corpus['subject']}")
         for mode in ("light", "dark"):

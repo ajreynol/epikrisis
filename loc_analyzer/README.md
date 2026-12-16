@@ -105,11 +105,11 @@ when creating a run to use today's date. The stamp labels the snapshot; it does
 not select a historical date.
 
 The [ecosystem subject](subjects/eunoia-ecosystem.json) shares the history
-census's repository list, including cvc5 and ethos, and pins `main` in each
-checkout. It also includes the explicitly requested paideia and pathos projects;
-the December 8 snapshot covers seventeen repositories. Supply directories or
-symlinks named after the repository IDs under
-`--from`. The checked-out branch may differ: `main` means `refs/heads/main`, and
+census's repository list and pins `main` in each checkout. The December 16
+snapshot covers 18 repositories, including new member **noesis**, the requested
+**paideia and pathos** and the four foundations **cvc5, ethos, kairos and logos**.
+Supply directories or symlinks named after the repository IDs under `--from`.
+The checked-out branch may differ: `main` means `refs/heads/main`, and
 a missing branch fails rather than falling back to `HEAD`. Full history is not
 needed for LOC, but the pinned commit and all its tree objects must be available.
 

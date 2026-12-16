@@ -1,15 +1,14 @@
 # Runs — committed evidence and reports
 
-**Sixteen runs are in this directory and eight of them carry prose.** The rest are
-evidence: a pin, its candidates, and nothing anybody wrote. This page exists
-because the difference is invisible from the directory listing, and opening
-sixteen folders to find the eight with something to read is the cost it removes.
+**Seventeen runs are in this directory and nine carry prose.** The tables
+below link to the reports and notes and identify the evidence-only runs.
 
 ## Start here
 
 | what to read | what it is |
 | --- | --- |
-| **[December 8 census — register change and Stretch 3](eunoia-ecosystem-s2/2026-12-08/note.md)** | Seventeen repositories at public main pins after kanon's December 8 register change, 18,170 commits, and 336 commits in Stretch 3's first four days. Adds the new members hermeneia and eikon, keeps paideia by request, and drops aisthesis and eschaton, with matching LOC evidence and changes since December 4. |
+| **[December 16 census — Stretch 3 closed](eunoia-ecosystem-s2/2026-12-16/note.md)** | 18 repositories, 18,830 commits, 985 in Stretch 3 and three in Stretch 4. Includes noesis and tracks logos and kairos as foundations. The table shows each repository’s status, commit pin and counts by stretch. |
+| [December 8 census — register change and Stretch 3](eunoia-ecosystem-s2/2026-12-08/note.md) | Seventeen repositories at public main pins after kanon's December 8 register change, 18,170 commits, and 336 commits in Stretch 3's first four days. Adds the new members hermeneia and eikon, keeps paideia by request, and drops aisthesis and eschaton, with matching LOC evidence and changes since December 4. |
 | [December 4 census — Stretch 2 closed](eunoia-ecosystem-s2/2026-12-04/note.md) | Seventeen repositories at public main pins, 17,852 commits, and 1,571 commits in Stretch 2, which kanon `1687dc6` closed. Adds the new members telos and kairos and the requested pathos, with matching LOC evidence and changes since September 20. |
 | [September 20 census — refreshed history and LOC](eunoia-ecosystem-s2/2026-09-20/note.md) | Fourteen repositories at verified public main pins, 16,706 commits, matching LOC evidence, and changes since September 19. Eunoia and paideia are now registered members. |
 | **[September 19 census — eunoia and paideia included](eunoia-ecosystem-s2/2026-09-19/note.md)** | Fourteen repositories, matching history and LOC pins, whole-history and window counts, and refreshed event/claim evidence. A quantitative census; the earlier assessments retain their original scope. |
@@ -28,7 +27,10 @@ reconstructed at the latest original source-commit timestamp, with its cutoff,
 selection command and full pin recorded. The original pin time is unknown.
 The public listing and report pages show these supplemental counts separately;
 the assessed-source totals in the table below retain their original scope.
-Future ecosystem pins collect both automatically.
+
+**December 16, 2026.** The census now tracks all four foundations separately.
+The source and commit columns below count only the primary corpus. The
+[commit table](eunoia-ecosystem-s2/2026-12-16/note.md) includes all sources.
 
 Each row is derived from the run's own `corpus.json` and file list, not from
 memory. `stages` is how far the pipeline was taken: **1–2** is a pin and its
@@ -37,6 +39,7 @@ report exists and `check` has accepted it.
 
 | run | sources | commits | candidates | depth | stages | prose |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
+| `eunoia-ecosystem-s2/2026-12-16` | 14 | 2,404 | 2,025 | 1 | 1–4 | census note |
 | `eunoia-ecosystem-s2/2026-12-08` | 15 | 2,698 | 1,981 | 1 | 1–4 | census note |
 | `eunoia-ecosystem-s2/2026-12-04` | 15 | 2,411 | 1,825 | 1 | 1–4 | census note |
 | `eunoia-ecosystem-s2/2026-09-20` | 12 | 1,545 | 707 | 1 | 1–4 | census note |
@@ -75,7 +78,7 @@ for d in history_analyzer/runs/*/*/; do
 done
 ```
 
-Sixteen rows, eight with prose, or this page is stale.
+Seventeen rows, nine with prose, or this page is stale.
 
 ## How a run is presented
 
@@ -98,7 +101,12 @@ hand-written copy of the same prose was a drift hazard for no reader's benefit.
 The site above is not that: it is generated from this markdown on every build and
 is never edited.
 
-**Charts are derived, never drawn.** `bin/figures` renders a run's `corpus.json`
+**Commit tables.** From December 16, `bin/figures` prints the Markdown table
+for the note from `corpus.json` and `figures.json`. The publisher uses the
+same table on both landing pages. Each repository name links to its pin. The
+[analyzer guide](../README.md) explains how to add stretches.
+
+**Earlier charts.** `bin/figures` renders a run's `corpus.json`
 into themed SVG committed beside it, and any panel the pipeline cannot derive
 must be declared in that run's `figures.json` **with the command that produces
 it** — the renderer refuses a series without one, and refuses a series drawn over

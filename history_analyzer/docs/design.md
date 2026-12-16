@@ -75,8 +75,11 @@ itself:
 
 Subjects may also declare `tracked_sources`, each with `id`, `origin` and `ref`
 (and optionally `mirror`, as for assessed sources). All supplied ecosystem
-subjects track cvc5 and ethos with `ref: main`, meaning `refs/heads/main` rather
-than a tag of the same name. Explicit `refs/...` names are also accepted.
+subjects track cvc5 and ethos. The current subject also tracks every other
+foundation, including logos and kairos after their promotion. Its
+`source_selection` records each repository's status from the register at
+generation time. The ref `main` resolves to `refs/heads/main`. Explicit
+`refs/...` names are also accepted.
 `pin` resolves that ref once and
 records its full SHA, reachable commit count and committer-date bounds in
 `corpus.json` under `commit_tracking.sources`. The current checkout branch does

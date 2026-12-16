@@ -32,7 +32,7 @@ evidence and reports in `runs/`.
 
 | document | what it is for |
 | --- | --- |
-| [`../history_analyzer/README.md`](../history_analyzer/README.md) | The analyzer's guide: directory layout, requirements, running an analysis, cvc5 and ethos commit tracking, building the site and checking the outputs. |
+| [`../history_analyzer/README.md`](../history_analyzer/README.md) | The analyzer's guide: directory layout, requirements, running an analysis, foundation commit tracking, building the site and checking the outputs. |
 | [`../history_analyzer/docs/design.md`](../history_analyzer/docs/design.md) | The pipeline: six stages, the boundary between the four that are programs and the one that is judgement, what each stage produces, what is committed, the command surface, and the hazards that produce plausible wrong answers rather than errors. Goal 1. |
 | [`../history_analyzer/docs/events.md`](../history_analyzer/docs/events.md) | The detector catalogue: what counts as a candidate event, how each is found, how each is known to be wrong, what was deliberately refused as a detector, and the rule for adding one. Goal 2. |
 | [`../history_analyzer/docs/judgement.md`](../history_analyzer/docs/judgement.md) | Everything standing in for the fact that the second half cannot be checked by a program: pre-registration, the shape of an assessment, required negative findings, the dropped-candidate record, the stricter rules when the subject is ours, and what calibration can and cannot establish. Goal 3. |

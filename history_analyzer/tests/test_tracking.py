@@ -115,8 +115,8 @@ class TrackingCoverage(unittest.TestCase):
         for path in (ROOT / "subjects").glob("eunoia-ecosystem*.json"):
             with self.subTest(subject=path.name):
                 sources = json.loads(path.read_text())["tracked_sources"]
-                self.assertEqual([(s["id"], s["ref"]) for s in sources],
-                                 [("cvc5", "main"), ("ethos", "main")])
+                self.assertTrue({"cvc5", "ethos"} <= {s["id"] for s in sources})
+                self.assertTrue(all(s["ref"] == "main" for s in sources))
 
     def test_generator_keeps_tracking_even_outside_the_member_set(self):
         register = {n: {"status": status, "url": f"https://example.org/{n}"}
@@ -139,6 +139,28 @@ class TrackingCoverage(unittest.TestCase):
         self.assertEqual([(s["id"], s["ref"]) for s in subject["tracked_sources"]],
                          [("cvc5", "main"), ("ethos", "main")])
 
+    def test_promotions_move_to_tracking_and_preserve_register_urls_and_statuses(self):
+        register = {n: {"status": status, "url": f"https://example.org/{n}"}
+                    for n, status in (("kanon", "president"), ("noesis", "member"),
+                                      ("cvc5", "foundation"), ("ethos", "foundation"),
+                                      ("new", "foundation"), ("pathos", "candidate"),
+                                      ("child", "child"))}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "register.json"
+            path.write_text(json.dumps(register))
+            subject = json.loads(subprocess.check_output(
+                ["python3", str(ROOT / "subjects/derive_sources.py"), str(path), "future"]))
+        self.assertEqual([s["id"] for s in subject["sources"]],
+                         ["eunoia", "kanon", "noesis", "paideia", "pathos"])
+        self.assertEqual([s["id"] for s in subject["tracked_sources"]], ["cvc5", "ethos", "new"])
+        self.assertEqual(subject["tracked_sources"][-1]["origin"], "https://example.org/new")
+        selection = subject["_source_list_derived"]
+        self.assertEqual(selection["member_count"], 2)
+        self.assertEqual(selection["registered_status"], {
+            "kanon": "president", "noesis": "member", "cvc5": "foundation",
+            "ethos": "foundation", "new": "foundation", "pathos": "candidate",
+            "eunoia": "unlisted", "paideia": "unlisted"})
+
     def test_requested_projects_are_included_once_without_promoting_candidates(self):
         register = {n: {"status": status, "url": f"https://example.org/{n}"}
                     for n, status in (("kanon", "president"), ("eunoia", "member"),
@@ -160,10 +182,12 @@ class TrackingCoverage(unittest.TestCase):
                          "https://github.com/daniel-larraz/pathos")
 
     def test_latest_figure_context_matches_main_branch_manifest(self):
-        rd = ROOT / "runs/eunoia-ecosystem-s2/2026-09-18"
+        highlight = json.loads((ROOT / "site.json").read_text())["highlight"]
+        rd = ROOT / "runs" / highlight["subject"] / highlight["stamp"]
         corpus = json.loads((rd / "corpus.json").read_text())
         sources = {s["id"]: s for s in corpus["commit_tracking"]["sources"]}
         figures = json.loads((rd / "figures.json").read_text())
+        self.assertEqual({s["id"] for s in figures["context"]["repositories"]}, set(sources))
         for row in figures["context"]["repositories"]:
             src = sources[row["id"]]
             self.assertEqual((row["ref"], row["pin"], row["all_time"]),

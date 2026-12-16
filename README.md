@@ -13,15 +13,16 @@ where their recorded accounts differ from the work in their Git histories.
 | [History](https://ajreynol.github.io/epikrisis/history.html) | Commit activity, changes over time, and retrospective reports. | [History analyzer](history_analyzer/README.md) |
 | [Lines of code](https://ajreynol.github.io/epikrisis/loc/) | Repository size, implementation and documentation, and language percentages. | [LOC analyzer](loc_analyzer/README.md) |
 
-Both analyses follow kanon's register as of 2026-12-08: they include the new
-members **hermeneia and eikon** and the requested **paideia and pathos**,
-alongside the ecosystem's other repositories and **cvc5 and ethos on `main`**,
-and identify the commits behind their results. Aisthesis and eschaton, which
-left the register that day, are no longer counted. The history census now
-counts **Stretch 3**, which opened when kanon `1687dc6` closed Stretch 2 on
-2026-12-04: 336 commits across the seventeen repositories in its first four
-days, alongside the closed Stretch 1 and Stretch 2 windows. The language
-breakdown includes per-repository comparisons and links to the largest files.
+**[Stretch 3 closed with 985 commits](history_analyzer/runs/eunoia-ecosystem-s2/2026-12-16/note.md).**
+Kanon opened Stretch 4 on December 16, 2026, when **logos and kairos** became
+foundations. The census shows three commits in Stretch 4 so far. Its table
+lists each repository's status and links to the `main` commit used for both
+history and the [LOC snapshot](loc_analyzer/runs/eunoia-ecosystem/2026-12-16/report.md).
+
+Both analyses cover **18 repositories**. Kanon holds the presidency.
+The eleven other members include **noesis**, which joined on December 13.
+The four foundations are **cvc5, ethos, kairos and logos**. **Paideia and
+pathos** remain in the analyses by request.
 
 ## Reading the results
 

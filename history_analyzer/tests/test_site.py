@@ -98,14 +98,14 @@ class Site(unittest.TestCase):
             self.assertIn(href, idx)
             self.assertTrue(os.path.exists(os.path.join(self.out, href)))
 
-    def test_every_ecosystem_run_displays_both_main_branch_counts_and_pins(self):
+    def test_every_ecosystem_run_displays_all_tracked_counts_and_pins(self):
         listing = open(os.path.join(self.out, "runs.html")).read()
         for r in site.runs():
             if r["corpus"]["kind"] != "ecosystem":
                 continue
             sources = r["corpus"]["commit_tracking"]["sources"]
-            self.assertEqual([(s["id"], s["ref"]) for s in sources],
-                             [("cvc5", "main"), ("ethos", "main")])
+            self.assertTrue({"cvc5", "ethos"} <= {s["id"] for s in sources})
+            self.assertTrue(all(s["ref"] == "main" for s in sources))
             start = (f'<tr><td><code>{r["subject"]}</code></td>'
                      f'<td><code>{r["stamp"]}</code></td>')
             row = listing.split(start, 1)[1].split("</tr>", 1)[0]
@@ -124,39 +124,53 @@ class Site(unittest.TestCase):
                         self.assertIn(f'{s["commits"]:,}', page)
                         self.assertIn(s["commit"], page)
 
-    def test_homepage_table_tiles_and_both_chart_themes_include_tracked_repositories(self):
+    def test_compact_census_matches_pinned_status_counts_and_note(self):
         cfg = json.load(open(os.path.join(site.HERE, "site.json")))["highlight"]
         run = os.path.join(site.HERE, "runs", cfg["subject"], cfg["stamp"])
         corpus = json.load(open(os.path.join(run, "corpus.json")))
-        figures = json.load(open(os.path.join(run, "figures.json")))
+        spec = json.load(open(os.path.join(run, "figures.json")))
         sources = corpus["sources"] + corpus["commit_tracking"]["sources"]
-        tracked = {s["id"] for s in corpus["commit_tracking"]["sources"]}
-        windows = {s["id"]: dict(s["values"]) for s in figures["series"]}
-        for src in figures["context"]["repositories"]:
+        statuses = corpus["source_selection"]["registered_status"]
+        windows = {s["id"]: dict(s["values"]) for s in spec["series"]}
+        for src in spec["context"]["repositories"]:
             for window in windows:
                 windows[window][src["id"]] = src[window]
         idx = open(os.path.join(self.out, "index.html")).read()
-        table = re.search(r'<table id="commit-overview">(.*?)</table>', idx, re.S).group(1)
+        note = open(os.path.join(self.out, cfg["subject"], cfg["stamp"], "note.html")).read()
+        table = re.search(r'<table id="commit-overview">.*?</table>', idx, re.S).group()
+        self.assertIn(table, note)
+        self.assertNotIn("overview-light.svg", idx)
+        self.assertEqual(table.count("<tr>"), len(sources) + 2)
+        for w in windows:
+            number = w.removeprefix("stretch")
+            self.assertIn(f'<th title="Stretch {number}">S{number}</th>', table)
         for src in sources:
-            label = src["id"] + (" (main)" if src["id"] in tracked else "")
-            counts = [f'{src["commits"]:,}'] + [
-                f'{windows[w][src["id"]]:,}' for w in windows]
-            row = re.search(re.escape(label) + r'</a></td>(.*?)</tr>', table, re.S).group(1)
-            self.assertEqual(re.findall(r'<td>(.*?)</td>', row), counts)
-            self.assertIn(src["commit"], table)
-        totals = [sum(s["commits"] for s in sources)] + [
-            sum(windows[w].values()) for w in windows]
-        for total in totals:
-            self.assertIn(f"<b>{total:,}</b>", idx)
+            name = src["id"]
+            status = statuses[name]
+            label = status.title() if status in ("president", "member", "foundation") else "Other"
+            counts = [f'{src["commits"]:,}'] + [f'{v[name]:,}' for v in windows.values()]
+            link = f'<a href="{src["origin"]}/commit/{src["commit"]}">{name}</a>'
+            row = table.split(link + "</td>", 1)[1].split("</tr>", 1)[0]
+            self.assertEqual(re.findall(r'<td>(.*?)</td>', row), [label, *counts])
+        totals = {"all_time": sum(s["commits"] for s in sources),
+                  **{w: sum(v.values()) for w, v in windows.items()}}
+        for total in totals.values():
             self.assertIn(f"<strong>{total:,}</strong>", table)
+        for tile in cfg["stats"]:
+            self.assertIn(f'<b>{totals[tile["measure"]]:,}</b>', idx)
+
+    def test_archived_chart_themes_still_show_tracked_repositories(self):
+        rel = "eunoia-ecosystem-s2/2026-12-08"
+        corpus = json.load(open(os.path.join(site.RUNS, rel, "corpus.json")))
+        spec = json.load(open(os.path.join(site.RUNS, rel, "figures.json")))
+        sources, series = site.figures.figure_data(corpus, spec, spec["figures"][0])
         for mode in ("light", "dark"):
-            p = os.path.join(self.out, cfg["subject"], cfg["stamp"], f"overview-{mode}.svg")
-            svg = ET.parse(p).getroot()
+            svg = ET.parse(os.path.join(self.out, rel, f"overview-{mode}.svg")).getroot()
             labels = [el.text for el in svg.iter("{http://www.w3.org/2000/svg}text")]
             for src in sources:
-                self.assertEqual(labels.count(src["id"]), len(windows))
-                for window in windows.values():
-                    self.assertIn(f'{src["id"]} {window[src["id"]]}', svg.attrib["aria-label"])
+                self.assertEqual(labels.count(src["id"]), len(series))
+                for window in series.values():
+                    self.assertIn(f'{src["id"]} {window["values"][src["id"]]}', svg.attrib["aria-label"])
 
     def test_nothing_is_dropped_from_a_source_document(self):
         for r in site.runs():
@@ -213,6 +227,29 @@ class OverviewData(unittest.TestCase):
         self.assertEqual(totals["stretch2"], 230)
         self.assertIn(("cvc5", 9), panels[1]["rows"])
         self.assertIn("230 commits", panels[1]["sub"])
+
+    def test_compact_headers_scale_past_nine_stretches(self):
+        self.fig["format"] = "table"
+        sources = self.corpus["sources"] + self.corpus["commit_tracking"]["sources"]
+        self.corpus["source_selection"] = {"registered_status": {s["id"]: "member" for s in sources}}
+        for i in range(3, 11):
+            window = f"stretch{i}"
+            self.fig["panels"].append(window)
+            self.spec["series"].append({"id": window, "command": "fixture",
+                                        "values": {s["id"]: i for s in self.corpus["sources"]}})
+            for tracked in self.spec["context"]["repositories"]:
+                tracked[window] = i
+        table, totals = site.overview(self.corpus, self.spec, self.fig)
+        self.assertIn('<th title="Stretch 10">S10</th>', table)
+        self.assertEqual(totals["stretch10"], 10 * len(sources))
+        del self.corpus["source_selection"]["registered_status"]["cvc5"]
+        with self.assertRaisesRegex(SystemExit, "register statuses"):
+            site.overview(self.corpus, self.spec, self.fig)
+
+    def test_missing_derivation_is_rejected_for_tables_too(self):
+        del self.spec["series"][0]["command"]
+        with self.assertRaisesRegex(SystemExit, "no command"):
+            site.overview(self.corpus, self.spec, self.fig)
 
     def test_stale_window_pin_fails_instead_of_reusing_old_counts(self):
         self.corpus["commit_tracking"]["sources"][0]["commit"] = "0" * 40

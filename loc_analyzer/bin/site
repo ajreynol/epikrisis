@@ -111,18 +111,20 @@ def table(counts):
     for s in sorted(counts["sources"], key=lambda s: (-s["total_lines"], s["id"])):
         url = s["origin"].rstrip("/") + "/commit/" + s["commit"]
         rows.append(f'<tr><td><a href="{html.escape(url)}">{html.escape(s["id"])}</a>'
-                    f'<br><small>{html.escape(s["ref"])}</small></td>'
+                    f' <small>{html.escape(s["ref"])}</small>'
+                    f' <a href="{html.escape(url)}"><code>{s["commit"][:12]}</code></a></td>'
                     f'<td>{s["implementation"]["lines"]:,}</td>'
-                    f'<td>{s["documentation"]["lines"]:,}</td><td>{s["total_lines"]:,}</td>'
-                    f'<td><a href="{html.escape(url)}"><code>{s["commit"][:12]}</code></a></td></tr>')
+                    f'<td>{s["documentation"]["lines"]:,}</td><td>{s["total_lines"]:,}</td></tr>')
     totals = counts["totals"]
     return ('<div class="tw"><table class="loc-counts"><thead><tr>'
-            '<th>repository / branch</th><th>implementation</th>'
-            '<th>documentation</th><th>total lines</th><th>pin</th>'
+            '<th>repository <span>/ branch / pin</span></th>'
+            '<th><span>implementation</span><abbr title="Implementation">Code</abbr></th>'
+            '<th><span>documentation</span><abbr title="Documentation">Docs</abbr></th>'
+            '<th>total<span> lines</span></th>'
             '</tr></thead><tbody>' + "".join(rows) + '</tbody><tfoot><tr><th>Total</th>'
             + "".join(f'<td><strong>{totals[k]:,}</strong></td>'
                       for k in ("implementation", "documentation", "total_lines"))
-            + '<td></td></tr></tfoot></table></div>')
+            + '</tr></tfoot></table></div>')
 
 
 def stats(counts):
@@ -171,9 +173,12 @@ def build(out, page):
                 + recounted + f'<p>{METHOD}</p>' + stats(counts)
                 + '<p class="cta"><a href="languages.html">Explore language percentages: '
                   'Python, C++, Lean and more &rarr;</a></p>' + table(counts)
-                + '<h2>Skipped entries</h2><div class="tw"><table><thead><tr>'
-                '<th>repository</th><th>binary / non-UTF-8</th><th>symlinks</th>'
-                '<th>submodules</th><th>excluded paths</th><th>ignored text</th></tr></thead><tbody>'
+                + '<h2>Skipped entries</h2><div class="tw"><table class="loc-skipped"><thead><tr>'
+                '<th>repository</th><th title="Binary / non-UTF-8">binary<span> / non-UTF-8</span></th>'
+                '<th title="Symlinks"><span>sym</span>links</th>'
+                '<th><span>submodules</span><abbr title="Submodules">Subs</abbr></th>'
+                '<th><span>excluded paths</span><abbr title="Excluded paths">Excl.</abbr></th>'
+                '<th title="Ignored text">ignored<span> text</span></th></tr></thead><tbody>'
                 + skipped + '</tbody></table></div>'
                 + '<p>Generated and vendored source follows the same counting rules. '
                 'Ignored files remain in the evidence with a reason. '

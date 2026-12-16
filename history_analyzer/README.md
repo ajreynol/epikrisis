@@ -14,13 +14,13 @@ Read the [published reports](https://ajreynol.github.io/epikrisis/) or browse th
 | Path | Purpose |
 | --- | --- |
 | [`bin/epikrisis`](bin/epikrisis) | The analyzer: pin histories, derive evidence, assemble a prompt and check a report. |
-| [`bin/figures`](bin/figures) | Render a run's counts as light and dark SVG charts. |
+| [`bin/figures`](bin/figures) | Render a compact Markdown table or reproduce an older run’s SVG charts. |
 | [`bin/site`](bin/site) | Render history pages for the shared site builder. |
 | [`subjects/`](subjects/) | Repository lists, exclusions, detector thresholds and tracked branches. |
 | [`questions.md`](questions.md) | Questions registered before a run; their digest is recorded in its manifest. |
 | [`calibration/`](calibration/) | Predictions made before detection and comparisons with the resulting evidence. |
 | [`runs/`](runs/README.md) | Pinned manifests, derived evidence, reports and figures. |
-| [`site.json`](site.json) | Homepage copy and the choice of highlighted run and chart. |
+| [`site.json`](site.json) | Homepage copy and the choice of highlighted run and table. |
 | [`tests/`](tests/) | Checks for commit tracking, site rendering and homepage counts. |
 
 ## Run an analysis
@@ -92,35 +92,33 @@ kanon's committed `scripts/ecosystem/ecosystem.json`; its usage is documented in
 the script. The generated subject records the register digest and pins every
 source's `main` branch. New run manifests preserve this selection provenance.
 
-The December 8 census follows the register at kanon `0437887`. Since the
-December 4 census, which closed **Stretch 2** at kanon `1687dc6`, **hermeneia**
-(formerly a child of eudaimonia) became a member on December 5, kanon `c666d6b`
-removed **aisthesis, eschaton and paideia** on December 8, and **eikon** was
-listed as a member the same day. The subject was regenerated from that
-register: it drops aisthesis and eschaton, keeps paideia as a requested
-project, and adds hermeneia and eikon, for seventeen repositories with cvc5 and
-ethos. The census refreshes commit totals and event/claim evidence at public
-main pins read from fresh clones, and adds a **Stretch 3 so far** window from
-the `1687dc6` close to each pin. Its quantitative note compares it with the
-December 4 snapshot, which stays as it was pinned, and complements the earlier
-assessments, which remain attached to their original pins and repository sets.
+The [December 16 census](runs/eunoia-ecosystem-s2/2026-12-16/note.md) follows
+kanon `456fa03`. The 12 repositories under policy include kanon as president
+and **noesis**, a member since December 13. With paideia and pathos there are
+14 primary sources. **Logos and kairos** moved from the member set to the
+foundations at kanon `b12bf81`, the close of Stretch 3. Ethos became a
+foundation at the same time.
 
-All supplied ecosystem subjects also track **cvc5 and ethos on `main`**. Supply
-full checkouts named `cvc5` and `ethos` alongside the assessed repositories.
-`pin` resolves `refs/heads/main` regardless of the checked-out branch and writes
-full commit IDs and whole-history counts under `commit_tracking` in
-`corpus.json`. Missing checkouts, missing refs and shallow histories stop the pin.
+The generator puts foundations in `tracked_sources` and preserves tracking
+of cvc5 and ethos for older registers. Supply full checkouts for all sources
+and tracked repositories, including **cvc5, ethos, kairos and logos** for
+this run. Use the URLs in the generated subject. Kairos is now at
+[cvc5/kairos](https://github.com/cvc5/kairos).
 
-The homepage's table, stretch charts and summary totals include both tracked
-repositories. Report assessments use the subject's assessed `sources`; their
-scope is recorded separately from the supplemental commit counts. Existing
-ecosystem runs carry dated amendments with reconstruction cutoffs and pins.
+`pin` resolves `refs/heads/main` regardless of the checked-out branch and
+writes the supplemental pins and whole-history counts to `commit_tracking`
+in `corpus.json`. Missing checkouts, refs and shallow histories stop the pin.
+The commit table and LOC snapshot include all 18 repositories. Events, claims
+and assessments cover only the primary sources. Earlier snapshots retain their
+original repository sets.
 
-**Stretch counts still require a separate Git count.** The analyzer has no date
-window. A run's `figures.json` records window counts and their derivation commands;
-tracked window counts must name the same pins and branches as `corpus.json`.
-Recompute those counts when advancing the pins. The homepage build rejects
-missing tracked counts and mismatched pins.
+**Stretch counts require a separate Git count.** Run each `figures.json`
+command at every pin, with the closing commit in the stretch it ends. The next
+window starts one second later. Store primary counts in `series` and tracked
+counts with their pins in `context.repositories`. Add the new series ID to
+`panels`. The table takes its columns from that list. Its status column uses
+the pinned `source_selection.registered_status` map and groups candidates and
+unlisted repositories under **Other**.
 
 ## Build the reports site
 
@@ -131,15 +129,18 @@ python3 ecosystem_report/site site
 Open `site/index.html` to preview both analyses, `site/history.html` for history,
 or `site/runs.html` for the full history listing. The generated `site/` directory
 is ignored by Git. The [shared builder](../ecosystem_report/site) renders
-run Markdown, copies report figures and regenerates the homepage charts from
-the same evidence as its table and summary totals. It also builds the parallel
+run Markdown, copies archived figures and generates the homepage table and
+summary totals from the same evidence. It also builds the parallel
 [LOC analysis](../loc_analyzer/README.md) under `site/loc/`.
 
-To regenerate the SVG files stored beside a run:
+For a figure with `"format": "table"`, print the Markdown table to include in
+the census note. The site tests check that the note and homepage agree.
 
 ```sh
-python3 history_analyzer/bin/figures history_analyzer/runs/eunoia-ecosystem-s2/2026-09-18
+python3 history_analyzer/bin/figures history_analyzer/runs/eunoia-ecosystem-s2/2026-12-16
 ```
+
+The same command on an older run with chart figures writes its light and dark SVGs.
 
 The [Pages workflow](../.github/workflows/pages.yml) checks the reports and builds
 and deploys the site when its watched inputs change on `main`.

@@ -6,9 +6,31 @@
     "from": "kanon scripts/ecosystem/ecosystem.json",
     "rule": "status in {member, president}, plus explicitly requested project coverage",
     "by": "history_analyzer/subjects/derive_sources.py",
-    "count": 15,
-    "member_count": 13,
-    "register_digest": "638aec75d030d030ee64584f5f1c0096a5d4a4a8be42dcfc8e37a0afd8fb6c73",
+    "count": 14,
+    "member_count": 12,
+    "tracking_rule": "foundations plus cvc5 and ethos, excluding primary sources",
+    "tracked_count": 4,
+    "register_digest": "be4b01a97f72d34e6325e8bfad49dabf1498494c10972a53cbc990bf42a2118b",
+    "registered_status": {
+      "anoieu": "member",
+      "cvc5": "foundation",
+      "dokimasia": "member",
+      "eikon": "member",
+      "epikrisis": "member",
+      "ethos": "foundation",
+      "eudaimonia": "member",
+      "eunoia": "member",
+      "hermeneia": "member",
+      "kairos": "foundation",
+      "kanon": "president",
+      "koine": "member",
+      "logos": "foundation",
+      "noesis": "member",
+      "paideia": "unlisted",
+      "pathos": "candidate",
+      "tachyon": "member",
+      "telos": "member"
+    },
     "explicit_inclusions": [
       {
         "id": "eunoia",
@@ -62,11 +84,6 @@
       "ref": "main"
     },
     {
-      "id": "kairos",
-      "origin": "https://github.com/ajreynol/kairos",
-      "ref": "main"
-    },
-    {
       "id": "kanon",
       "origin": "https://github.com/ajreynol/kanon",
       "ref": "main"
@@ -77,8 +94,8 @@
       "ref": "main"
     },
     {
-      "id": "logos",
-      "origin": "https://github.com/cvc5/logos",
+      "id": "noesis",
+      "origin": "https://github.com/ajreynol/noesis",
       "ref": "main"
     },
     {
@@ -112,6 +129,16 @@
       "id": "ethos",
       "origin": "https://github.com/cvc5/ethos",
       "ref": "main"
+    },
+    {
+      "id": "kairos",
+      "origin": "https://github.com/cvc5/kairos",
+      "ref": "main"
+    },
+    {
+      "id": "logos",
+      "origin": "https://github.com/cvc5/logos",
+      "ref": "main"
     }
   ],
   "exclude": [
@@ -120,7 +147,7 @@
     ".lake/"
   ],
   "not_in_corpus": [
-    "cvc5 and ethos have commit counts and main-branch pins in commit_tracking. They are outside the primary analysis corpus; events, claims and assessments do not cover them. Ethos compiler work on ethosEoc3 is outside the tracked main history.",
+    "The repositories under commit_tracking have main-branch pins and commit counts only. Events, claims and assessments cover the primary sources.",
     "child projects are not separate sources. Each is read inside its parent's tree at the parent's pin, so a child that moved between parents appears here as a directory arriving and a directory leaving, and never as one event.",
     "issue trackers, pull requests and discussion threads, for every source, by design",
     "anything unpublished, absolutely",
@@ -149,8 +176,7 @@
   },
   "prose_is_product": [
     "anoieu",
-    "kanon",
-    "aisthesis"
+    "kanon"
   ],
-  "_prose_is_product_note": "anoieu ships the checker other repositories' CI depends on; kanon ships the policy, laws and register those checks are against; aisthesis is two documents and nothing else. For these a prose line is a tool line and the ratio is not comparable with the others. A declared judgement, not a derived fact."
+  "_prose_is_product_note": "anoieu ships the checker other repositories' CI depends on; kanon ships the policy, laws and register those checks are against. For these a prose line is a tool line and the ratio is not comparable with the others. A declared judgement, not a derived fact."
 }

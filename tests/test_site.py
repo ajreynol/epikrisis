@@ -120,15 +120,26 @@ class SharedSite(unittest.TestCase):
         self.assertEqual(highlight["stamp"], loc["run"])
         history_pins = {s["id"]: s["commit"] for s in history["sources"] + history["commit_tracking"]["sources"]}
         self.assertEqual(history_pins, {s["id"]: s["commit"] for s in loc["sources"]})
-        self.assertTrue({"eunoia", "paideia", "telos", "kairos", "pathos", "hermeneia", "eikon"}.issubset(history_pins))
+        statuses = history["source_selection"]["registered_status"]
+        self.assertEqual(set(statuses), set(history_pins))
+        self.assertEqual(statuses["noesis"], "member")
+        self.assertEqual(statuses["kanon"], "president")
+        self.assertEqual(statuses["paideia"], "unlisted")
+        self.assertEqual(statuses["pathos"], "candidate")
+        foundations = {"cvc5", "ethos", "kairos", "logos"}
+        self.assertEqual({n for n, status in statuses.items() if status == "foundation"}, foundations)
+        self.assertEqual({s["id"] for s in history["commit_tracking"]["sources"]}, foundations)
+        self.assertFalse({s["id"] for s in history["sources"]} & foundations)
+        self.assertTrue({"eunoia", "telos", "hermeneia", "eikon"} <= history_pins.keys())
         self.assertFalse({"aisthesis", "eschaton"} & history_pins.keys())
-        self.assertEqual(len(history_pins), 17)
+        self.assertEqual(len(history_pins), 18)
         home = (self.out / "index.html").read_text()
         language = (self.out / "loc" / loc["subject"] / loc["run"] / "languages.html").read_text()
-        for name in ("eunoia", "paideia", "telos", "kairos", "pathos", "hermeneia", "eikon"):
+        for name in history_pins:
             self.assertIn(history_pins[name], home)
             self.assertIn(f'id="repo-{name}"', language)
-        self.assertIn("source_selection", history)
+        self.assertIn("https://github.com/cvc5/kairos/commit/" + history_pins["kairos"], home)
+        self.assertIn("https://github.com/cvc5/kairos/blob/" + history_pins["kairos"], language)
 
 
 if __name__ == "__main__":

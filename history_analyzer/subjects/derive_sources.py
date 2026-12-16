@@ -27,10 +27,10 @@ import json
 import sys
 
 # A president is a member that also holds an office; both are under the policy.
-# Every other footing -- candidate, associate, outsider, foundation, child --
-# is outside the member set, and `child` is never a checkout of its own.
+# Foundations contribute commit and LOC counts even after leaving membership.
+# Keep the original two tracked branches when replaying older registers.
 UNDER_POLICY = {"member", "president"}
-TRACKED = ("cvc5", "ethos")
+TRACKED = {"cvc5", "ethos"}
 # Explicitly requested analysis coverage, independent of registry footing.
 INCLUDED = {"eunoia": "https://github.com/ajreynol/eunoia",
             "paideia": "https://github.com/ajreynol/paideia",
@@ -47,6 +47,11 @@ def main():
     members = sorted(n for n, e in reg.items()
                      if isinstance(e, dict) and e.get("status") in UNDER_POLICY)
     names = sorted(set(members) | INCLUDED.keys())
+    foundations = {n for n, e in reg.items()
+                   if isinstance(e, dict) and e.get("status") == "foundation"}
+    tracked = sorted((foundations | TRACKED) - set(names))
+    statuses = {n: reg.get(n, {}).get("status", "unlisted")
+                for n in sorted(names + tracked)}
 
     out = {
         "subject": subject_id,
@@ -58,8 +63,11 @@ def main():
             "by": "history_analyzer/subjects/derive_sources.py",
             "count": len(names),
             "member_count": len(members),
+            "tracking_rule": "foundations plus cvc5 and ethos, excluding primary sources",
+            "tracked_count": len(tracked),
             "register_digest": hashlib.sha256(raw).hexdigest(),
-            "explicit_inclusions": [{"id": n, "registered_status": reg.get(n, {}).get("status", "unlisted")}
+            "registered_status": statuses,
+            "explicit_inclusions": [{"id": n, "registered_status": statuses[n]}
                                     for n in INCLUDED],
             "note": ("Members are derived from the committed register; eunoia, "
                      "paideia and pathos are explicitly requested coverage. Analysis inclusion "
@@ -68,13 +76,12 @@ def main():
         "sources": [{"id": n, "origin": reg.get(n, {}).get("url") or INCLUDED.get(n, ""),
                      "ref": "main"} for n in names],
         "tracked_sources": [{"id": n, "origin": reg[n]["url"], "ref": "main"}
-                            for n in TRACKED],
+                            for n in tracked],
         "exclude": ["deps/", "checkers/", ".lake/"],
         "not_in_corpus": [
-            ("cvc5 and ethos have commit counts and main-branch pins in "
-             "commit_tracking. They are outside the primary analysis corpus; "
-             "events, claims and assessments do not cover them. Ethos compiler "
-             "work on ethosEoc3 is outside the tracked main history."),
+            ("The repositories under commit_tracking have main-branch pins "
+             "and commit counts only. Events, claims and assessments cover "
+             "the primary sources."),
             ("child projects are not separate sources. Each is read inside its "
              "parent's tree at the parent's pin, so a child that moved between "
              "parents appears here as a directory arriving and a directory "
@@ -100,11 +107,10 @@ def main():
                      "`earlier` so that the move is one transition rather than a "
                      "second founding."),
         },
-        "prose_is_product": ["anoieu", "kanon", "aisthesis"],
+        "prose_is_product": ["anoieu", "kanon"],
         "_prose_is_product_note": (
             "anoieu ships the checker other repositories' CI depends on; kanon "
-            "ships the policy, laws and register those checks are against; "
-            "aisthesis is two documents and nothing else. For these a prose line "
+            "ships the policy, laws and register those checks are against. For these a prose line "
             "is a tool line and the ratio is not comparable with the others. A "
             "declared judgement, not a derived fact."),
     }
