@@ -116,9 +116,24 @@ original repository sets.
 command at every pin, with the closing commit in the stretch it ends. The next
 window starts one second later. Store primary counts in `series` and tracked
 counts with their pins in `context.repositories`. Add the new series ID to
-`panels`. The table takes its columns from that list. Its status column uses
-the pinned `source_selection.registered_status` map and groups candidates and
-unlisted repositories under **Other**.
+`panels`. The table takes its columns from that list.
+
+**Record a register for each stretch.** See the
+[December 16 example](runs/eunoia-ecosystem-s2/2026-12-16/figures.json).
+For a closed stretch, set `register` to the URL of the last register before
+the closing change. Copy each census repository's `status` into the series’
+`registered_status` map, using `unlisted` for an absent key. This keeps the
+outgoing president and pre-promotion roles in the stretch they served.
+For the open stretch, use `"register": "snapshot"` to read
+`source_selection.registered_status` from the manifest. The **Status** column
+always gives this snapshot role.
+
+The renderer reads the dates from `--since-as-filter` and `--until`. An
+unlisted repository whose `first_commit` falls after the closing date gets
+a dash. A zero alone never determines a role. The graph ranks up to five
+active repositories per stretch by commits, breaking ties alphabetically.
+**Commits** uses one scale across all stretches. **Share** divides by the
+stretch total across every repository, including tracked repositories.
 
 ## Build the reports site
 
@@ -133,8 +148,9 @@ run Markdown, copies archived figures and generates the homepage table and
 summary totals from the same evidence. It also builds the parallel
 [LOC analysis](../loc_analyzer/README.md) under `site/loc/`.
 
-For a figure with `"format": "table"`, print the Markdown table to include in
-the census note. The site tests check that the note and homepage agree.
+For a figure with `"format": "table"`, include the printed key and table in
+the census note. The site build checks that the note agrees with the evidence
+and adds the same chart to the note and both landing pages.
 
 ```sh
 python3 history_analyzer/bin/figures history_analyzer/runs/eunoia-ecosystem-s2/2026-12-16

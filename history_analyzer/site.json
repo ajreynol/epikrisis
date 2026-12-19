@@ -2,7 +2,7 @@
   "_why": "The editorial copy for the published index, kept beside the runs rather than inside bin/site, so what the front page says is a file somebody edits and not a string in a program. Every figure it shows is still read from a run's own evidence.",
   "title": "epikrisis \u2014 how the Eunoia ecosystem is developing",
   "tagline": "Evidence and analysis for the repositories of the Eunoia ecosystem",
-  "lede": "Epikrisis compares the Git histories of the Eunoia ecosystem with each project's account of its work. Each census links to the commits it counted.",
+  "lede": "Epikrisis compares each project’s Git history with its account of the work. Explore the [most active repositories by stretch](#activity) or follow the links to the commits behind the counts.",
   "highlight": {
     "subject": "eunoia-ecosystem-s2",
     "stamp": "2026-12-16",
@@ -10,7 +10,7 @@
     "eyebrow": "History analysis \u00b7 December 16, 2026",
     "title": "Stretch 3 closed with the first promotions",
     "figure": "overview",
-    "blurb": "Kanon opened **Stretch 4** on December 16 when **logos and kairos** became foundations. **Ethos** also became a foundation. **Noesis** joined as a member on December 13.\n\nThe table counts commits across **18 repositories**. **All** includes history before Stretch 1. **S1\u2013S3** are closed and **S4** runs to each linked `main` commit. Status follows [kanon's register](https://github.com/ajreynol/kanon/blob/456fa03e37da5f2c3f886e6eeec4df444b36bad0/scripts/ecosystem/ecosystem.json). **Other** covers paideia (unlisted) and pathos (candidate).",
+    "blurb": "Kanon opened **Stretch 4** on December 16 when **logos and kairos** became foundations. **Ethos** also became a foundation. **Noesis** joined as a member on December 13.\n\nColors show each repository\u2019s role just before each stretch closed or at the pin for the open stretch. **Status** follows the [December 16 register](https://github.com/ajreynol/kanon/blob/456fa03e37da5f2c3f886e6eeec4df444b36bad0/scripts/ecosystem/ecosystem.json). **All** includes commits before Stretch 1. Repository names link to the counted commits.",
     "stats": [
       {
         "measure": "stretch3",

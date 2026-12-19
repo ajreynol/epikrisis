@@ -113,7 +113,17 @@ def slug(h):
                                       .strip().lower()))
 
 
-def convert(text, where, rel):
+def census_cell(cell, rel):
+    """Replace a Markdown status marker with a shape and an accessible label."""
+    mark, _, count = cell.partition(" ")
+    for role, (symbol, label) in figures.ROLES.items():
+        if mark == symbol:
+            return (f'<span class="reading {role}" title="{label}">'
+                    f'<span class="sr-only">{label}, </span>{html.escape(count)}</span>')
+    return inline(cell, rel)
+
+
+def convert(text, where, rel, chart=""):
     out, lines, i = [], text.split("\n"), 0
     while i < len(lines):
         ln, start = lines[i], i
@@ -121,7 +131,12 @@ def convert(text, where, rel):
             if pat.search(ln):
                 raise Unsupported(f"{where}:{i+1}: {what} -- teach the converter "
                                   f"or change the document: {ln.strip()[:60]}")
-        if ln.startswith("```"):
+        if ln == figures.STATUS_KEY:
+            legend = "".join(f'<span class="key {role}">{label}</span>'
+                             for role, (_, label) in figures.ROLES.items())
+            out.append(chart + f'<div class="legend">{legend}</div>')
+            i += 1
+        elif ln.startswith("```"):
             j = i + 1
             while j < len(lines) and not lines[j].startswith("```"):
                 j += 1
@@ -163,7 +178,8 @@ def convert(text, where, rel):
                     title = ' title="Whole history"'
                 return f"<th{title}>{inline(cell, rel)}</th>"
             th = "".join(heading(c) for c in head)
-            tb = "".join("<tr>" + "".join(f"<td>{inline(c, rel)}</td>" for c in r)
+            render_cell = census_cell if census else inline
+            tb = "".join("<tr>" + "".join(f"<td>{render_cell(c, rel)}</td>" for c in r)
                          + "</tr>" for r in body)
             # An empty header row means the table is a key/value block rather
             # than data, and is laid out as one.
@@ -278,6 +294,91 @@ text-align:right}
 #commit-overview tbody tr:last-child td,#commit-overview th:first-child,
 .loc-counts tfoot tr{background:var(--surface2)}
 #commit-overview td:nth-child(3){border-right:1px solid var(--rule)}
+/* A role keeps its colour and shape across the graph, key and census. */
+.president{--role:#cb6800}
+.member{--role:#246cda}
+.foundation{--role:#8651c4}
+.candidate{--role:#d23e58}
+.child{--role:#008467}
+.unlisted{--role:var(--ink3)}
+.before{--role:var(--ink3)}
+@media (prefers-color-scheme:dark){
+.president{--role:#ffb24d}
+.member{--role:#67abff}
+.foundation{--role:#c09aff}
+.candidate{--role:#ff7d91}
+.child{--role:#54d6ac}
+}
+.sr-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.legend,.key,.reading{display:flex;align-items:center}
+.legend{gap:7px 17px;flex-wrap:wrap;font-size:.79rem;color:var(--ink2);margin:16px 0}
+.key,.reading{gap:7px}
+.key::before,.reading::before{content:"";width:9px;height:9px;flex:none;
+background:var(--role);border-radius:1px}
+.president::before{transform:rotate(45deg)}
+.member::before{border-radius:50%}
+.candidate::before{clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0;width:11px;height:10px}
+.child::before{clip-path:polygon(0 33%,33% 33%,33% 0,67% 0,67% 33%,100% 33%,
+100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%)}
+.unlisted::before{background:none;border:2px solid var(--role);box-sizing:border-box;border-radius:50%}
+.before::before{height:2px}
+.reading{justify-content:space-between;background:color-mix(in srgb,var(--role) 10%,transparent);
+padding:4px 9px;border-radius:5px;min-width:4.6em}
+.reading.before{background:none;color:var(--ink2)}
+#commit-overview td:has(.reading){padding:2px 3px}
+.activity{scroll-margin-top:20px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;
+margin:1.5em 0 0;padding:20px 22px 17px;border:1px solid var(--rule);border-radius:12px;
+background:linear-gradient(140deg,var(--derived-soft),transparent 48%),var(--surface);
+font-variant-numeric:tabular-nums}
+.activity figcaption{font:600 1.5rem/1.2 var(--serif);letter-spacing:-.02em}
+.activity p{grid-column:1/-1;font-size:.84rem;color:var(--ink2);margin:0}
+.scale{display:flex;gap:2px;background:var(--surface2);padding:3px;border-radius:8px}
+.scale label{position:relative;font-size:.8rem;font-weight:600;cursor:pointer;
+border-radius:6px;color:var(--ink2);padding:5px 13px}
+.scale input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.scale label:has(:checked){background:var(--ink);color:var(--paper)}
+.scale label:has(:focus-visible){outline:2px solid var(--derived);outline-offset:2px}
+.activity .share,.activity:has([value=share]:checked) .volume{display:none}
+.activity:has([value=share]:checked) .share{display:inline}
+.panels{grid-column:1/-1;display:grid;gap:22px;margin-top:16px;
+grid-template-columns:repeat(4,minmax(0,1fr))}
+.stretch{display:flex;flex-direction:column;border-top:1px solid var(--rule2);padding-top:11px}
+.stretch strong{display:flex;align-items:center;gap:10px;font-size:1rem}
+.open{color:var(--ink2);border:1px solid var(--rule2);border-radius:12px;
+font:600 .63rem/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:0 7px}
+.stretch small,.subtotal{font-size:.76rem;color:var(--ink2)}
+.stretch ol{padding:0;margin:15px 0;list-style:none;flex:1}
+.stretch li{display:grid;grid-template-columns:1fr auto;align-items:center;
+font-size:.85rem;line-height:1.4;gap:5px;margin-bottom:12px}
+.stretch li:last-child{margin-bottom:0}
+.stretch li:first-child{font-weight:650}
+.track{height:8px;background:var(--surface2);border-radius:3px;grid-column:1/-1}
+.track::after{content:"";display:block;width:var(--volume);min-width:1px;height:100%;
+border-radius:inherit;background:var(--role)}
+.activity:has([value=share]:checked) .track::after{width:var(--share)}
+.subtotal{border-top:1px solid var(--rule);padding-top:10px}
+.subtotal span::before{content:" · "}
+@media (max-width:760px){
+.panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+}
+@media (max-width:600px){
+.activity{grid-template-columns:1fr;padding:14px}
+.scale{justify-self:start;margin:7px 0}
+.stretch li{font-size:.78rem;overflow-wrap:anywhere}
+.stretch small,.subtotal{font-size:.71rem}
+.reading{padding:4px;gap:4px;min-width:3.1em}
+#commit-overview td:has(.reading){padding:1px}
+.legend{gap:6px 13px}
+}
+@media (max-width:380px){
+.subtotal span{display:block}
+.subtotal span::before{content:none}
+}
+@media (max-width:355px){
+.panels{grid-template-columns:1fr}
+.reading{flex-direction:column;gap:3px;min-width:0;padding:3px 1px}
+#commit-overview :is(th,td):nth-child(n+4){text-align:center}
+}
 .loc-counts abbr,.loc-skipped abbr{display:none}
 .loc-counts td small{margin:0 .5em;color:var(--ink2)}
 .language-counts th,.language-counts td{padding:7px 8px;text-align:right}
@@ -467,9 +568,65 @@ def tracked_commits(c, detail=False):
             '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></div></aside>')
 
 
-def overview(corpus, spec, fig):
-    markdown, totals = figures.commit_table(corpus, spec, fig)
-    return convert(markdown, "commit overview", ""), totals
+def activity_chart(stretches, totals):
+    """Rank positive counts on a shared scale. Shares use every repo in the window."""
+    if not stretches:
+        return ""
+    def stamp(d):
+        return f"{d:%b} {d.day}"
+
+    peak = max(max(s["values"].values()) for s in stretches) or 1
+    panels = []
+    for s in stretches:
+        values, total = s["values"], totals[s["id"]]
+        active = sorted((n for n in values if values[n]), key=lambda n: (-values[n], n))
+        bars = []
+        for name in active[:5]:
+            count, role = values[name], s["roles"][name]
+            share = 100 * count / total
+            label = figures.ROLES[role][1]
+            bars.append(
+                f'<li class="{role}" title="{label}"><span class="key {role}">{html.escape(name)}'
+                f'<span class="sr-only">, {label}</span></span>'
+                f'<b class="volume">{count:,}</b><b class="share">{share:.1f}%</b>'
+                f'<div class="track" style="--volume:{100*count/peak:.3f}%;--share:{share:.3f}%"></div></li>')
+        start, end = stamp(s["start"]), s["end"]
+        dates = f"{start} – {stamp(end)}" if end else f"Since {start}"
+        badge = '' if end else '<span class="open">Open</span>'
+        title = html.escape(s["id"].replace("stretch", "Stretch "))
+        panels.append(
+            f'<div class="stretch"><strong>{title}{badge}</strong><small>{dates}</small>'
+            f'<ol>{"".join(bars)}</ol><div class="subtotal">{total:,} commits'
+            f'<span>{len(active)} active</span></div></div>')
+    return (
+        '<figure class="activity" id="activity"><figcaption>Most active repositories</figcaption>'
+        '<div class="scale" role="group" aria-label="Bar chart measure">'
+        '<label><input type="radio" name="scale" value="volume" checked>Commits</label>'
+        '<label><input type="radio" name="scale" value="share">Share</label></div>'
+        '<p>Top five per stretch by <span class="volume">commit count, on a common scale</span>'
+        '<span class="share">share of all commits in that stretch</span>.</p>'
+        f'<div class="panels">{"".join(panels)}</div></figure>')
+
+
+def overview(corpus, spec, fig, note=None, rel=""):
+    markdown, totals, stretches = figures.census(corpus, spec, fig)
+    if note is not None and markdown not in note:
+        raise SystemExit(f"site: {rel}/note.md is out of date; regenerate its table with bin/figures")
+    chart = activity_chart(stretches, totals)
+    return convert(note if note is not None else markdown, rel or "commit overview", rel, chart), totals
+
+
+def document(run, filename, rel):
+    with open(os.path.join(run["dir"], filename)) as f:
+        source = f.read()
+    path = os.path.join(run["dir"], "figures.json")
+    if filename == "note.md" and os.path.exists(path):
+        with open(path) as f:
+            spec = json.load(f)
+        for fig in spec.get("figures", []):
+            if fig.get("format") == "table":
+                return overview(run["corpus"], spec, fig, source, rel)[0]
+    return convert(source, os.path.join(rel, filename), rel)
 
 
 def main():
@@ -491,10 +648,9 @@ def main():
         n = sum(s["commits"] for s in c["sources"])
         links = []
         for f in r["prose"]:
-            src = os.path.join(r["dir"], f)
             crumb = (f'<div class="crumb"><a href="../../index.html">All runs</a> '
                      f'&nbsp;/&nbsp; <code>{html.escape(rel)}</code></div>')
-            body = ('<article>' + convert(open(src).read(), os.path.join(rel, f), rel)
+            body = ('<article>' + document(r, f, rel)
                     + '</article>' + tracked_commits(c, detail=True))
             name = f[:-3] + ".html"
             open(os.path.join(dst, name), "w").write(

@@ -139,25 +139,55 @@ class Site(unittest.TestCase):
         note = open(os.path.join(self.out, cfg["subject"], cfg["stamp"], "note.html")).read()
         table = re.search(r'<table id="commit-overview">.*?</table>', idx, re.S).group()
         self.assertIn(table, note)
+        chart = re.search(r'<figure class="activity".*?</figure>', idx, re.S).group()
+        self.assertIn(chart, note)
         self.assertNotIn("overview-light.svg", idx)
         self.assertEqual(table.count("<tr>"), len(sources) + 2)
         for w in windows:
             number = w.removeprefix("stretch")
             self.assertIn(f'<th title="Stretch {number}">S{number}</th>', table)
+        rows = {tr.find("td/a").text: tr.findall("td") for tr in ET.fromstring(table).findall("tbody/tr")
+                if tr.find("td/a") is not None}
         for src in sources:
             name = src["id"]
-            status = statuses[name]
-            label = status.title() if status in ("president", "member", "foundation") else "Other"
-            counts = [f'{src["commits"]:,}'] + [f'{v[name]:,}' for v in windows.values()]
-            link = f'<a href="{src["origin"]}/commit/{src["commit"]}">{name}</a>'
-            row = table.split(link + "</td>", 1)[1].split("</tr>", 1)[0]
-            self.assertEqual(re.findall(r'<td>(.*?)</td>', row), [label, *counts])
+            repo, status, history, *counts = rows[name]
+            self.assertEqual(repo.find("a").get("href"), f'{src["origin"]}/commit/{src["commit"]}')
+            self.assertEqual(status.text, statuses[name].title())
+            self.assertEqual(history.text, f'{src["commits"]:,}')
+            self.assertEqual(len(counts), len(windows))
+            for cell, series in zip(counts, spec["series"]):
+                w = series["id"]
+                reading = cell.find("span")
+                self.assertEqual(reading.find("span").tail, f'{windows[w][name]:,}')
+                role = series.get("registered_status", statuses)[name]
+                if role == "unlisted" and "--until=" in series["command"]:
+                    end = series["command"].split("--until=")[1][:10]
+                    if src["first_commit"] > end:
+                        role = "before"
+                label = site.figures.ROLES[role][1]
+                self.assertEqual(reading.get("class"), f"reading {role}")
+                self.assertEqual(reading.get("title"), label)
+                self.assertIn(label, reading.find("span").text)
         totals = {"all_time": sum(s["commits"] for s in sources),
                   **{w: sum(v.values()) for w, v in windows.items()}}
         for total in totals.values():
             self.assertIn(f"<strong>{total:,}</strong>", table)
         for tile in cfg["stats"]:
             self.assertIn(f'<b>{totals[tile["measure"]]:,}</b>', idx)
+        panels = ET.fromstring(chart[chart.index('<div class="panels">'):chart.index("</figure>")])
+        self.assertEqual(len(panels), len(windows))
+        peak = max(max(v.values()) for v in windows.values())
+        for panel, (window, values) in zip(panels, windows.items()):
+            bars = panel.findall("ol/li")
+            top = sorted((n for n, v in values.items() if v), key=lambda n: (-values[n], n))[:5]
+            self.assertEqual([bar.find("span").text for bar in bars], top)
+            for bar, name in zip(bars, top):
+                count = values[name]
+                share = 100 * count / totals[window]
+                self.assertEqual(bar.find('b[@class="volume"]').text, f"{count:,}")
+                self.assertEqual(bar.find('b[@class="share"]').text, f"{share:.1f}%")
+                self.assertEqual(bar.find("div").get("style"),
+                                 f"--volume:{100*count/peak:.3f}%;--share:{share:.3f}%")
 
     def test_archived_chart_themes_still_show_tracked_repositories(self):
         rel = "eunoia-ecosystem-s2/2026-12-08"
@@ -210,6 +240,44 @@ class Site(unittest.TestCase):
         site.main.__globals__["sys"].argv = ["site", os.path.join(site.RUNS, "x")]
         with self.assertRaises(SystemExit):
             site.main()
+
+
+class StretchHistory(unittest.TestCase):
+    def setUp(self):
+        rd = os.path.join(ROOT, "runs/eunoia-ecosystem-s2/2026-12-16")
+        with open(os.path.join(rd, "corpus.json")) as f:
+            self.corpus = json.load(f)
+        with open(os.path.join(rd, "figures.json")) as f:
+            self.spec = json.load(f)
+        self.fig = self.spec["figures"][0]
+
+    def test_handoffs_promotions_and_absence(self):
+        _, _, stretches = site.figures.census(self.corpus, self.spec, self.fig)
+        for name, expected in {
+            "anoieu": "president member member member",
+            "kanon": "member president president president",
+            "logos": "member member member foundation",
+            "kairos": "before member member foundation",
+            "ethos": "candidate candidate candidate foundation",
+            "noesis": "unlisted child member member",
+            "paideia": "before member unlisted unlisted",
+            "eikon": "before before member member",
+            "koine": "member member member member",
+        }.items():
+            self.assertEqual([s["roles"][name] for s in stretches], expected.split(), name)
+
+    def test_incomplete_history_and_stale_markdown_fail(self):
+        with self.assertRaisesRegex(SystemExit, "out of date"):
+            site.overview(self.corpus, self.spec, self.fig, note="stale")
+        del self.spec["series"][0]["registered_status"]["cvc5"]
+        with self.assertRaisesRegex(SystemExit, "register statuses for stretch1"):
+            site.overview(self.corpus, self.spec, self.fig)
+
+    def test_empty_stretch_has_no_leader(self):
+        self.spec["series"][-1]["values"].update(eikon=0, kanon=0)
+        page, totals = site.overview(self.corpus, self.spec, self.fig)
+        self.assertEqual(totals["stretch4"], 0)
+        self.assertIn('<ol></ol><div class="subtotal">0 commits<span>0 active</span>', page)
 
 
 class OverviewData(unittest.TestCase):

@@ -28,7 +28,9 @@ Stdlib only, no network.
 """
 import json
 import os
+import re
 import sys
+from datetime import date
 
 THEMES = {
     "light": dict(bg="#ffffff", ink="#15181d", ink2="#3e454f", ink3="#6b737f",
@@ -161,18 +163,58 @@ def figure_data(corpus, spec, fig):
     return order, series
 
 
-def commit_table(corpus, spec, fig):
-    """One compact, pin-linked Markdown table for the note and both indexes."""
+# The same key travels with the Markdown on GitHub and the chart on Pages.
+ROLES = {
+    "president": ("🔶", "President"), "member": ("🔵", "Member"),
+    "foundation": ("🟪", "Foundation"), "candidate": ("🔺", "Candidate"),
+    "child": ("🟢", "Child"), "unlisted": ("⚪", "Unlisted"),
+    "before": ("➖", "Before first commit"),
+}
+STATUS_KEY = " · ".join(f"{symbol} {label}" for symbol, label in ROLES.values())
+
+
+def stretch_data(sources, series, windows, snapshot):
+    """Attach the register in force just before each close, or at the open pin."""
+    if not any("register" in series[w] or "registered_status" in series[w] for w in windows):
+        return []  # Older figures have counts only.
+    names = {src["id"] for src in sources}
+    allowed = ROLES.keys() - {"before"}
+    stretches = []
+    for w in windows:
+        s = series[w]
+        start = re.search(r"--since-as-filter=(\d{4}-\d\d-\d\d)", s["command"])
+        end = re.search(r"--until=(\d{4}-\d\d-\d\d)", s["command"])
+        register = s.get("register")
+        if not start or not register or (end is None) != (register == "snapshot"):
+            raise SystemExit(f"figures: {w} needs a register matching its window")
+        closed = date.fromisoformat(end[1]) if end else None
+        roles = dict(s.get("registered_status", {}) if closed else snapshot)
+        if set(roles) != names or not set(roles.values()) <= allowed:
+            raise SystemExit(f"figures: invalid register statuses for {w}")
+        for src in sources:
+            name = src["id"]
+            if closed and roles[name] == "unlisted" and date.fromisoformat(src["first_commit"]) > closed:
+                if s["values"][name]:
+                    raise SystemExit(f"figures: {name} has commits before its first commit in {w}")
+                roles[name] = "before"
+        stretches.append(dict(id=w, start=date.fromisoformat(start[1]), end=closed,
+                              roles=roles, values={n: s["values"][n] for n in roles}))
+    return stretches
+
+
+def census(corpus, spec, fig):
+    """Make the Markdown, totals and activity chart data from the same counts."""
     sources, series = figure_data(corpus, spec, fig)
     windows = [p for p in fig["panels"] if p != "corpus"]
     statuses = corpus.get("source_selection", {}).get("registered_status", {})
     if fig.get("format") == "table" and set(statuses) != {s["id"] for s in sources}:
         raise SystemExit("figures: register statuses must match the census repositories")
-    groups = ("president", "member", "foundation", "other")
+    stretches = stretch_data(sources, series, windows, statuses)
+    roles = {s["id"]: s["roles"] for s in stretches}
+    groups = {name: i for i, name in enumerate(ROLES)}
 
-    def status(src):
-        value = statuses.get(src["id"])
-        return value if value in groups else "other"
+    def by_role(src):
+        return groups.get(statuses.get(src["id"]), len(groups)), src["id"]
 
     def row(cells):
         return "| " + " | ".join(cells) + " |"
@@ -182,21 +224,29 @@ def commit_table(corpus, spec, fig):
     header = labels + ["All"] + [p.replace("stretch", "S") for p in windows]
     rows = [row(header), row(["---"] * len(labels) + ["---:"] * len(measures))]
     totals = dict.fromkeys(measures, 0)
-    for src in sorted(sources, key=lambda s: (groups.index(status(s)), s["id"])):
+    for src in sorted(sources, key=by_role):
         name = src["id"]
         url = src["origin"].rstrip("/") + "/commit/" + src["commit"]
         cells = [f"[{name}]({url})"]
         if statuses:
-            cells.append(status(src).title())
+            cells.append(statuses[name].title())
         for key in measures:
             count = src["commits"] if key == "all_time" else series[key]["values"][name]
             totals[key] += count
-            cells.append(f"{count:,}")
+            mark = ROLES[roles[key][name]][0] + " " if key in roles else ""
+            cells.append(f"{mark}{count:,}")
         rows.append(row(cells))
     rows.append(row(["**Total**"] + ([""] if statuses else []) +
                     [f"**{totals[p]:,}**" for p in measures]))
     totals["repositories"] = len(sources)
-    return "\n".join(rows), totals
+    legend = STATUS_KEY + "\n\n" if stretches else ""
+    return legend + "\n".join(rows), totals, stretches
+
+
+def commit_table(corpus, spec, fig):
+    """Return the pin-linked Markdown table and its totals."""
+    markdown, totals, _ = census(corpus, spec, fig)
+    return markdown, totals
 
 
 def build_figure(corpus, spec, fig):

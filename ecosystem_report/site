@@ -41,8 +41,8 @@ def build(out):
                   f'{len(counts["sources"])} repositories</span></a></div></section>')
     mast = ('<div class="mast"><div class="eyebrow">Evidence for the Eunoia ecosystem</div>'
             '<h1>epikrisis — repository analyses</h1><div class="lede"><p>'
-            'Compare commit activity, implementation and documentation across the '
-            'Eunoia ecosystem. Both analyses use the same public main commits.'
+            'Compare <a href="#activity">commit activity by stretch</a>, implementation and '
+            'documentation across the Eunoia ecosystem. Both analyses use the same public main commits.'
             '</p></div></div>')
     body = "\n".join([mast, navigation, parts[1], loc_summary, *parts[2:]])
     (out / "index.html").write_text(history.page(

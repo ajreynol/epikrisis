@@ -15,8 +15,10 @@ where their recorded accounts differ from the work in their Git histories.
 
 **[Stretch 3 closed with 985 commits](history_analyzer/runs/eunoia-ecosystem-s2/2026-12-16/note.md).**
 Kanon opened Stretch 4 on December 16, 2026, when **logos and kairos** became
-foundations. The census shows three commits in Stretch 4 so far. Its table
-lists each repository's status and links to the `main` commit used for both
+foundations. The census shows three commits in Stretch 4 so far.
+[Compare the five most active repositories in each stretch](https://ajreynol.github.io/epikrisis/history.html#activity)
+by commit count or share. The table shows each repository's role in each
+stretch and links to the `main` commit used for both
 history and the [LOC snapshot](loc_analyzer/runs/eunoia-ecosystem/2026-12-16/report.md).
 
 Both analyses cover **18 repositories**. Kanon holds the presidency.
